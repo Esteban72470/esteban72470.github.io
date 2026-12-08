@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DataKy FX Studio is a Windows workshop for building, previewing and exporting visual effects to Roblox Studio. Try it free for 12 hours.">
+  <meta name="theme-color" content="#111216">
+  <title>DataKy FX Studio | VFX Workshop for Roblox Studio</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="shop.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" aria-label="DataKy FX Studio"><img src="mark.svg" width="32" height="32" alt=""><span>DataKy FX <small>Studio</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#fonctions" data-fr="Fonctions" data-en="Features">Features</a>
+        <a href="#etapes" data-fr="Comment ça marche" data-en="How it works">How it works</a>
+        <a href="#tarifs" data-fr="Tarifs" data-en="Pricing">Pricing</a>
+        <a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
+      </nav>
+      <button class="btn btn-ghost locale" id="locale" type="button" aria-label="Lire en français" hidden>FR</button>
+      <a class="btn btn-primary btn-sm" href="#essai" data-fr="Essai gratuit" data-en="Free trial">Free trial</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titre">
+      <div class="wrap hero-inner">
+        <p class="chip"><span class="chip-dot"></span><span data-fr="Pour Roblox Studio · Windows" data-en="For Roblox Studio · Windows">For Roblox Studio · Windows</span></p>
+        <h1 id="titre" data-fr="Crée tes VFX Roblox plus vite." data-en="Build Roblox VFX, faster.">Build Roblox VFX, faster.</h1>
+        <p class="intro" data-fr="DataKy FX Studio est un atelier pour composer des particules, des faisceaux et des traînées. Prévisualise-les, règle le timing, puis exporte-les directement dans Roblox Studio." data-en="DataKy FX Studio is a workshop for building particles, beams and trails. Preview them, tune the timing, then export them straight into Roblox Studio.">DataKy FX Studio is a workshop for building particles, beams and trails. Preview them, tune the timing, then export them straight into Roblox Studio.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="#essai" data-fr="Essayer 12 h gratuitement" data-en="Try 12 hours free">Try 12 hours free</a>
+          <a class="btn btn-secondary btn-lg" href="#achat" data-fr="Acheter · 19,90 $" data-en="Buy · $19.90">Buy · $19.90</a>
+        </div>
+        <ul class="facts">
+          <li data-fr="Achat unique" data-en="One-time purchase">One-time purchase</li>
+          <li data-fr="Export .rbxmx" data-en=".rbxmx export">.rbxmx export</li>
+          <li data-fr="Clé envoyée par e-mail" data-en="Key delivered by email">Key delivered by email</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="fonctions" aria-labelledby="titre-fonctions">
+      <div class="wrap">
+        <h2 id="titre-fonctions" data-fr="Tout ce qu’il faut pour tes effets" data-en="Everything your effects need">Everything your effects need</h2>
+        <p class="section-sub" data-fr="Les briques que tu utilises déjà dans Studio, réunies dans un seul atelier." data-en="The building blocks you already use in Studio, in one workshop.">The building blocks you already use in Studio, in one workshop.</p>
+        <div class="grid grid-3">
+          <article class="tile">
+            <span class="icon icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.2"/><circle cx="16" cy="6" r="1.6"/><circle cx="12" cy="13" r="2.6"/><circle cx="18" cy="15" r="1.8"/><circle cx="7" cy="18" r="1.5"/></svg></span>
+            <h3 data-fr="Particules, faisceaux, traînées" data-en="Particles, beams, trails">Particles, beams, trails</h3>
+            <p data-fr="Combine ParticleEmitter, Beam, Trail et lumières dans une recette modifiable." data-en="Layer ParticleEmitters, Beams, Trails and lights in one editable recipe.">Layer ParticleEmitters, Beams, Trails and lights in one editable recipe.</p>
+          </article>
+          <article class="tile">
+            <span class="icon icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg></span>
+            <h3 data-fr="Aperçu image par image" data-en="Frame-by-frame preview">Frame-by-frame preview</h3>
+            <p data-fr="Regarde l’effet évoluer à côté d’un mannequin de 5 studs pour juger l’échelle." data-en="Watch the effect play out next to a 5-stud dummy to judge the scale.">Watch the effect play out next to a 5-stud dummy to judge the scale.</p>
+          </article>
+          <article class="tile">
+            <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h6M4 17h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="7" r="2.4"/><circle cx="13" cy="12" r="2.4"/><circle cx="19" cy="17" r="2.4"/></svg></span>
+            <h3 data-fr="Réglages fins" data-en="Fine tuning">Fine tuning</h3>
+            <p data-fr="Règle le timing, l’Alpha Erosion, le Detail et le Warp de chaque émetteur." data-en="Tune timing, Alpha Erosion, Detail and Warp on every emitter.">Tune timing, Alpha Erosion, Detail and Warp on every emitter.</p>
+          </article>
+          <article class="tile">
+            <span class="icon icon-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            <h3 data-fr="Export .rbxmx" data-en=".rbxmx export">.rbxmx export</h3>
+            <p data-fr="Un modèle à glisser dans Studio, avec son lecteur inclus. Prêt à jouer." data-en="A model to drop into Studio, player script included. Ready to play.">A model to drop into Studio, player script included. Ready to play.</p>
+          </article>
+          <article class="tile">
+            <span class="icon icon-red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3 data-fr="Pont Roblox Studio" data-en="Roblox Studio bridge">Roblox Studio bridge</h3>
+            <p data-fr="Envoie l’effet dans ta scène ouverte pour le vérifier en contexte." data-en="Send the effect into your open scene to check it in context.">Send the effect into your open scene to check it in context.</p>
+          </article>
+          <article class="tile">
+            <span class="icon icon-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="12.5" r="1.5"/><circle cx="14.5" cy="12.5" r="1.5"/><path d="M12 7V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3 data-fr="30 outils MCP" data-en="30 MCP tools">30 MCP tools</h3>
+            <p data-fr="Pilote l’atelier depuis un assistant IA compatible." data-en="Drive the workshop from a compatible AI assistant.">Drive the workshop from a compatible AI assistant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="etapes" aria-labelledby="titre-etapes">
+      <div class="wrap">
+        <h2 id="titre-etapes" data-fr="De la recette à Roblox Studio" data-en="From recipe to Roblox Studio">From recipe to Roblox Studio</h2>
+        <ol class="steps">
+          <li class="step"><span class="step-num">1</span><div><h3 data-fr="Compose" data-en="Build">Build</h3><p data-fr="Pars d’une brique (flash, étincelles, onde, slash, aura…) ou écris ta recette." data-en="Start from a block (flash, sparks, shockwave, slash, aura…) or write your own recipe.">Start from a block (flash, sparks, shockwave, slash, aura…) or write your own recipe.</p></div></li>
+          <li class="step"><span class="step-num">2</span><div><h3 data-fr="Ajuste" data-en="Tune">Tune</h3><p data-fr="Prévisualise et corrige couleurs, tailles et durées jusqu’au bon rendu." data-en="Preview and fix colors, sizes and durations until it looks right.">Preview and fix colors, sizes and durations until it looks right.</p></div></li>
+          <li class="step"><span class="step-num">3</span><div><h3 data-fr="Exporte" data-en="Export">Export</h3><p data-fr="Glisse le modèle dans Studio ou envoie-le par le pont." data-en="Drop the model into Studio or send it through the bridge.">Drop the model into Studio or send it through the bridge.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="tarifs" aria-labelledby="titre-tarifs">
+      <div class="wrap">
+        <h2 id="titre-tarifs" data-fr="Essaie, puis garde-le" data-en="Try it, then keep it">Try it, then keep it</h2>
+        <p class="section-sub" data-fr="Pas d’abonnement. Une licence pour un PC Windows." data-en="No subscription. One license for one Windows PC.">No subscription. One license for one Windows PC.</p>
+        <div class="grid grid-2 plans">
+          <article class="plan" id="essai">
+            <p class="badge badge-green" data-fr="Gratuit" data-en="Free">Free</p>
+            <h3 data-fr="Essai de 12 heures" data-en="12-hour trial">12-hour trial</h3>
+            <p class="plan-price">$0</p>
+            <p class="plan-text" data-fr="Télécharge l’installateur Windows et colle le code dans l’écran d’activation. Les 12 heures commencent à ta première activation." data-en="Download the Windows installer and paste the code into the activation screen. The 12 hours start on first activation.">Download the Windows installer and paste the code into the activation screen. The 12 hours start on first activation.</p>
+            <div class="code" id="trial-code-block" hidden>
+              <label for="trial-code" data-fr="Code d’essai" data-en="Trial code">Trial code</label>
+              <input readonly id="trial-code" spellcheck="false">
+              <button class="btn btn-primary btn-sm" type="button" id="copy-code" data-fr="Copier" data-en="Copy">Copy</button>
+            </div>
+            <a class="btn btn-secondary btn-block" href="https://github.com/Esteban72470/Dataky-FX-Studio/releases/download/render-1.0.5/DataKy-FX-Installer-Web.exe" data-fr="Télécharger pour Windows" data-en="Download for Windows">Download for Windows</a>
+            <p class="fine" id="trial-status" aria-live="polite" data-fr="Le code public sera disponible à l’ouverture de la boutique." data-en="The public trial code will be available when the store opens.">The public trial code will be available when the store opens.</p>
+          </article>
+
+          <article class="plan plan-featured" id="achat">
+            <p class="badge badge-blue" data-fr="Licence individuelle" data-en="Individual license">Individual license</p>
+            <h3 data-fr="DataKy FX Studio" data-en="DataKy FX Studio">DataKy FX Studio</h3>
+            <p class="plan-price price">$19.90 <span class="currency">USD</span></p>
+            <p class="terms" data-fr="Achat unique · 1 PC Windows" data-en="One-time purchase · 1 Windows PC">One-time purchase · 1 Windows PC</p>
+            <ul class="checks">
+              <li data-fr="Atelier complet et export Roblox Studio" data-en="Full workshop and Roblox Studio export">Full workshop and Roblox Studio export</li>
+              <li data-fr="Clé et installateur envoyés par e-mail" data-en="License key and installer link by email">License key and installer link by email</li>
+              <li data-fr="30 outils MCP pour un assistant compatible" data-en="30 MCP tools for compatible assistants">30 MCP tools for compatible assistants</li>
+            </ul>
+            <form id="checkout" method="post" action="https://dataky-fx-commercial.onrender.com/shop/checkout">
+              <input type="hidden" name="language" id="checkout-language" value="en">
+              <button class="btn btn-primary btn-block btn-lg" type="submit" id="buy" disabled data-fr="Acheter DataKy FX" data-en="Buy DataKy FX">Buy DataKy FX</button>
+            </form>
+            <p class="fine" id="checkout-status" aria-live="polite" data-fr="Les paiements ouvriront bientôt." data-en="Payments will open soon.">Payments will open soon.</p>
+            <a class="fine terms-link" href="conditions.html" data-fr="Conditions de vente" data-en="Terms of sale">Terms of sale</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq" aria-labelledby="titre-faq">
+      <div class="wrap narrow">
+        <h2 id="titre-faq" data-fr="Avant d’installer" data-en="Before you install">Before you install</h2>
+        <div class="faq">
+          <details><summary data-fr="Qu’est-ce qu’il me faut ?" data-en="What do I need?">What do I need?</summary><p data-fr="Un PC Windows avec TPM, une connexion Internet pour l’activation et Roblox Studio pour intégrer tes effets." data-en="A Windows PC with TPM, an internet connection for activation and Roblox Studio to integrate your effects.">A Windows PC with TPM, an internet connection for activation and Roblox Studio to integrate your effects.</p></details>
+          <details><summary data-fr="Je peux passer de l’essai à la licence ?" data-en="Can I upgrade from the trial?">Can I upgrade from the trial?</summary><p data-fr="Oui. Saisis ta clé d’achat dans l’application Windows déjà installée. Tes projets restent sur ton PC." data-en="Yes. Enter the key you purchased in the Windows app you already installed. Your projects stay on your PC.">Yes. Enter the key you purchased in the Windows app you already installed. Your projects stay on your PC.</p></details>
+          <details><summary data-fr="Où sont stockés mes projets ?" data-en="Where are my projects stored?">Where are my projects stored?</summary><p data-fr="L’éditeur enregistre tes recettes et tes exports localement. Les aperçus du catalogue peuvent être téléchargés à la demande." data-en="The editor saves recipes and exports locally. Catalog previews may download on demand.">The editor saves recipes and exports locally. Catalog previews may download on demand.</p></details>
+          <details><summary data-fr="Les effets marchent sur mobile ?" data-en="Do the effects work on mobile?">Do the effects work on mobile?</summary><p data-fr="Les effets exportés sont des instances Roblox standard : ils s’affichent sur toutes les plateformes où tourne ton jeu. L’atelier, lui, s’installe sur Windows." data-en="Exported effects are standard Roblox instances, so they show on every platform your game runs on. The workshop itself installs on Windows.">Exported effects are standard Roblox instances, so they show on every platform your game runs on. The workshop itself installs on Windows.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <a class="brand" href="#"><img src="mark.svg" width="26" height="26" alt=""><span>DataKy FX <small>Studio</small></span></a>
+      <a class="foot-link" href="conditions.html" data-fr="Conditions de vente" data-en="Terms of sale">Terms of sale</a>
+      <p data-fr="Outil indépendant pour Roblox Studio. Non affilié à Roblox Corporation, ni approuvé par elle. Roblox et Roblox Studio sont des marques de Roblox Corporation." data-en="An independent tool for Roblox Studio. Not affiliated with or endorsed by Roblox Corporation. Roblox and Roblox Studio are trademarks of Roblox Corporation.">An independent tool for Roblox Studio. Not affiliated with or endorsed by Roblox Corporation. Roblox and Roblox Studio are trademarks of Roblox Corporation.</p>
+    </div>
+  </footer>
+</body>
+</html>
