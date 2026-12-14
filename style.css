@@ -142,3 +142,5 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.01em;li
 }
 .foot-link,.terms-link{color:var(--muted);font-size:.88rem;font-weight:600;width:max-content}
 .foot-link:hover,.terms-link:hover{color:var(--ink)}
+.showcase{padding-top:0}
+.showcase-video{display:block;width:100%;margin-top:24px;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:var(--radius);object-fit:cover}
