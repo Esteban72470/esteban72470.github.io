@@ -223,7 +223,16 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.01em;li
 .faq details[open] p{animation:rise-in .35s ease-out}
 @keyframes rise-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
-@media(max-width:760px){.gallery{grid-template-columns:1fr}}
+/* Support */
+.support{display:flex;align-items:center;gap:22px;padding:28px;border-radius:var(--radius);background:linear-gradient(120deg,#5865f21f,#a36bff14 60%,transparent),var(--surface);border:1px solid #5865f255}
+.support-icon{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:#5865f2;color:#fff;box-shadow:0 12px 30px -12px #5865f2}
+.support-icon svg{width:32px;height:32px;fill:currentColor}
+.support-text{flex:1}
+.support-text p{margin-top:6px;color:var(--muted);max-width:60ch}
+.btn-discord{background:#5865f2;color:#fff;box-shadow:0 10px 30px -12px #5865f2cc}
+.btn-discord:hover{background:#4752c4}
+.btn-icon svg{width:20px;height:20px;fill:currentColor;display:block}
+@media(max-width:760px){.gallery{grid-template-columns:1fr}.support{flex-direction:column;align-items:flex-start;text-align:left}.support .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){
   .hero-sparks,.hero-glow{display:none}
   .js .hero-inner>*,.js .reveal{opacity:1;transform:none;animation:none}
