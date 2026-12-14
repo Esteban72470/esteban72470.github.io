@@ -142,5 +142,92 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.01em;li
 }
 .foot-link,.terms-link{color:var(--muted);font-size:.88rem;font-weight:600;width:max-content}
 .foot-link:hover,.terms-link:hover{color:var(--ink)}
+
+/* ---------- Motion & polish ---------- */
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+/* Hero: drifting glows + spark canvas + staggered entrance */
+.hero-sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.hero-glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-glow span{position:absolute;width:42vmax;height:42vmax;border-radius:50%;filter:blur(70px);opacity:.28;mix-blend-mode:screen}
+.hero-glow span:nth-child(1){background:#335fff;left:-12vmax;top:-18vmax;animation:drift 18s ease-in-out infinite alternate}
+.hero-glow span:nth-child(2){background:#a36bff;right:-14vmax;top:-10vmax;animation:drift 22s ease-in-out -6s infinite alternate-reverse}
+.hero-glow span:nth-child(3){background:#ff8a2b;left:30%;bottom:-30vmax;opacity:.14;animation:drift 26s ease-in-out -12s infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
+.hero-inner{position:relative;z-index:1}
+.hero h1{background:linear-gradient(100deg,#fff 0%,#fff 38%,#b9c8ff 46%,#e3cfff 52%,#fff 60%,#fff 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out 1.2s infinite}
+@keyframes sheen{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+.js .hero-inner>*{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero-inner>:nth-child(2){animation-delay:.08s}.js .hero-inner>:nth-child(3){animation-delay:.18s}
+.js .hero-inner>:nth-child(4){animation-delay:.28s}.js .hero-inner>:nth-child(5){animation-delay:.38s}
+@keyframes rise{to{opacity:1;transform:none}}
+.chip-dot{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px #00b06f33}50%{box-shadow:0 0 0 7px #00b06f10}}
+
+/* Scroll reveal (only when JS runs, so content never stays hidden) */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Top bar gains depth once scrolled */
+.topbar{transition:box-shadow .25s,background-color .25s}
+.topbar.scrolled{box-shadow:0 10px 30px -18px #000;background:#16171bf2}
+
+/* Buttons: light sweep */
+.btn-primary{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn-primary:hover:not(:disabled)::after{transform:translateX(120%)}
+.btn-lg.btn-primary{box-shadow:0 10px 30px -12px #335fffcc}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+
+/* Showcase gallery: 4fr/3fr keeps a 16:9 and a 4:3 clip the same height */
 .showcase{padding-top:0}
-.showcase-video{display:block;width:100%;margin-top:24px;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:var(--radius);object-fit:cover}
+.gallery{display:grid;grid-template-columns:4fr 3fr;gap:14px;margin-top:26px}
+.clip{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;background:#000;border:1px solid var(--line);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.clip:hover{transform:translateY(-3px);border-color:#4a4f5c;box-shadow:0 24px 60px -28px #335fffaa}
+.clip:nth-child(2):hover{box-shadow:0 24px 60px -28px #a36bffcc}
+.clip-video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.clip-video.clip-43{aspect-ratio:4/3}
+.clip figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:28px 16px 14px;
+  background:linear-gradient(transparent,#000000c8);font-weight:700;font-size:.92rem;color:#e9e9ee}
+.clip-tag{border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:#ff8a2b33;color:#ffb27a}
+.clip-tag-violet{background:#a36bff33;color:#d2b6ff}
+
+/* Feature tiles: lift + cursor spotlight + icon glow */
+.tile{position:relative;overflow:hidden;transition:border-color .2s,background-color .2s,transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.tile::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#ffffff12,transparent 60%)}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px #000}
+.tile:hover::before{opacity:1}
+.icon{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.tile:hover .icon{transform:scale(1.08) rotate(-4deg);box-shadow:0 0 22px -4px currentColor}
+
+/* Steps */
+.step{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .2s}
+.step:hover{transform:translateY(-3px);border-color:#41444d}
+.step-num{box-shadow:0 0 0 0 #335fff66;transition:box-shadow .3s}
+.step:hover .step-num{box-shadow:0 0 0 6px #335fff22}
+
+/* Featured plan: rotating glow border */
+.plan-featured{position:relative;isolation:isolate}
+.plan-featured::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;
+  background:conic-gradient(from var(--spin),#335fff,#a36bff,#2bc8ff,#335fff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spin 6s linear infinite}
+@keyframes spin{to{--spin:360deg}}
+.plan{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.plan:hover{transform:translateY(-3px)}
+
+/* FAQ answers slide in */
+.faq details[open] p{animation:rise-in .35s ease-out}
+@keyframes rise-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+@media(max-width:760px){.gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .hero-sparks,.hero-glow{display:none}
+  .js .hero-inner>*,.js .reveal{opacity:1;transform:none;animation:none}
+  .hero h1{animation:none}
+  .chip-dot,.plan-featured::before{animation:none}
+  .tile:hover,.step:hover,.plan:hover,.clip:hover,.btn:hover:not(:disabled){transform:none}
+}
