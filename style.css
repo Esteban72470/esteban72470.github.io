@@ -193,6 +193,8 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.01em;li
   background:linear-gradient(transparent,#000000c8);font-weight:700;font-size:.92rem;color:#e9e9ee}
 .clip-tag{border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:#ff8a2b33;color:#ffb27a}
 .clip-tag-violet{background:#a36bff33;color:#d2b6ff}
+.gallery-solo{grid-template-columns:minmax(0,560px);justify-content:center;margin-top:14px}
+.clip-tag-pink{background:#ff7ab833;color:#ffc2df}
 
 /* Feature tiles: lift + cursor spotlight + icon glow */
 .tile{position:relative;overflow:hidden;transition:border-color .2s,background-color .2s,transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
@@ -232,7 +234,7 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.01em;li
 .btn-discord{background:#5865f2;color:#fff;box-shadow:0 10px 30px -12px #5865f2cc}
 .btn-discord:hover{background:#4752c4}
 .btn-icon svg{width:20px;height:20px;fill:currentColor;display:block}
-@media(max-width:760px){.gallery{grid-template-columns:1fr}.support{flex-direction:column;align-items:flex-start;text-align:left}.support .btn{width:100%}}
+@media(max-width:760px){.gallery,.gallery-solo{grid-template-columns:1fr}.support{flex-direction:column;align-items:flex-start;text-align:left}.support .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){
   .hero-sparks,.hero-glow{display:none}
   .js .hero-inner>*,.js .reveal{opacity:1;transform:none;animation:none}
