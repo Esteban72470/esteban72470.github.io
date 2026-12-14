@@ -105,6 +105,13 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.01em;li
 .code{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;width:100%;margin:4px 0 6px}
 .code label{grid-column:1/-1;font-weight:700;font-size:.82rem;color:var(--muted)}
 .code input{background:#121317;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;min-width:0;font-family:Consolas,"Cascadia Mono",monospace;font-size:.82rem}
+.promo{margin:0 0 12px}
+.promo input{text-transform:uppercase;font-size:.9rem}
+.promo input[aria-invalid="true"]{border-color:var(--red)}
+.promo-status{grid-column:1/-1;min-height:1.2em}
+.promo-status.ok{color:var(--green)}
+.promo-status.error{color:var(--red)}
+.price .was{font-size:.55em;color:var(--faint);font-weight:700;margin-right:6px}
 
 /* FAQ */
 .faq{display:grid;gap:10px;margin-top:26px}

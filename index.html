@@ -154,7 +154,7 @@
           <article class="plan plan-featured reveal" id="achat">
             <p class="badge badge-blue" data-fr="Licence individuelle" data-en="Individual license">Individual license</p>
             <h3 data-fr="DataKy FX Studio" data-en="DataKy FX Studio">DataKy FX Studio</h3>
-            <p class="plan-price price">$19.90 <span class="currency">USD</span></p>
+            <p class="plan-price price" id="price"><span id="price-amount">$19.90</span> <span class="currency">USD</span></p>
             <p class="terms" data-fr="Achat unique · 1 PC Windows" data-en="One-time purchase · 1 Windows PC">One-time purchase · 1 Windows PC</p>
             <ul class="checks">
               <li data-fr="Atelier complet et export Roblox Studio" data-en="Full workshop and Roblox Studio export">Full workshop and Roblox Studio export</li>
@@ -163,6 +163,12 @@
             </ul>
             <form id="checkout" method="post" action="https://dataky-fx-commercial.onrender.com/shop/checkout">
               <input type="hidden" name="language" id="checkout-language" value="en">
+              <div class="code promo" id="promo-block" hidden>
+                <label for="promo-code" data-fr="Code promo" data-en="Promo code">Promo code</label>
+                <input id="promo-code" name="promo" maxlength="32" autocomplete="off" spellcheck="false" autocapitalize="characters">
+                <button class="btn btn-secondary btn-sm" type="button" id="promo-apply" data-fr="Appliquer" data-en="Apply">Apply</button>
+                <p class="fine promo-status" id="promo-status" aria-live="polite"></p>
+              </div>
               <button class="btn btn-primary btn-block btn-lg" type="submit" id="buy" disabled data-fr="Acheter DataKy FX" data-en="Buy DataKy FX">Buy DataKy FX</button>
             </form>
             <p class="fine" id="checkout-status" aria-live="polite" data-fr="Les paiements ouvriront bientôt." data-en="Payments will open soon.">Payments will open soon.</p>
