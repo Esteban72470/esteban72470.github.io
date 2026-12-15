@@ -201,6 +201,7 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.01em;li
 .clip-tag{border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:#ff8a2b33;color:#ffb27a}
 .clip-tag-violet{background:#a36bff33;color:#d2b6ff}
 .gallery-flip{grid-template-columns:3fr 4fr;margin-top:14px}
+.gallery-solo{grid-template-columns:1fr}
 .clip-tag-pink{background:#ff7ab833;color:#ffc2df}
 .clip-tag-red{background:#ff2b4a33;color:#ff9aa8}
 .collection-title{margin:44px 0 0;font-size:1.25rem}
