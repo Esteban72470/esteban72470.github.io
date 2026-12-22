@@ -204,6 +204,7 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.01em;li
 .gallery-solo{grid-template-columns:1fr}
 .clip-tag-pink{background:#ff7ab833;color:#ffc2df}
 .clip-tag-red{background:#ff2b4a33;color:#ff9aa8}
+.clip-tag-green{background:#1fe07a33;color:#8ff5bd}
 .collection-title{margin:44px 0 0;font-size:1.25rem}
 .collection{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
 .clip-mini figcaption{padding:22px 12px 10px;gap:4px 8px}
