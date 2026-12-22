@@ -7,10 +7,11 @@
   <meta name="theme-color" content="#111216">
   <title>DataKy FX Studio | VFX Workshop for Roblox Studio</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.3.0-lanza">
+  <link rel="stylesheet" href="style.css?v=1.3.0-galerie">
   <script>document.documentElement.classList.add("js")</script>
   <script defer src="config.js"></script>
   <script defer src="shop.js"></script>
+  <script defer src="gallery.js"></script>
   <script defer src="anim.js"></script>
   <script defer src="stats.js"></script>
 </head>
@@ -19,6 +20,7 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#" aria-label="DataKy FX Studio"><img src="mark.svg" width="32" height="32" alt=""><span>DataKy FX <small>Studio</small></span></a>
       <nav aria-label="Main navigation">
+        <a href="#demo" data-fr="Effets" data-en="Effects">Effects</a>
         <a href="#nouveautes" data-fr="Nouveautés" data-en="What’s new">What’s new</a>
         <a href="#fonctions" data-fr="Fonctions" data-en="Features">Features</a>
         <a href="#etapes" data-fr="Comment ça marche" data-en="How it works">How it works</a>
@@ -54,84 +56,45 @@
     <section class="section showcase" id="demo" aria-labelledby="titre-demo">
       <div class="wrap">
         <h2 id="titre-demo" class="reveal" data-fr="Des VFX de cinématique, prêts pour Roblox" data-en="Cinematic VFX, ready for Roblox">Cinematic VFX, ready for Roblox</h2>
-        <p class="section-sub reveal" data-fr="Textures générées, meshes qui tournent, ciel qui s’éteint, impact frames, coupes de caméra." data-en="Generated textures, spinning meshes, a sky that goes dark, impact frames, camera cuts.">Generated textures, spinning meshes, a sky that goes dark, impact frames, camera cuts.</p>
-        <div class="gallery gallery-solo">
-          <figure class="clip reveal">
-            <video class="clip-video" src="assets/enuma-elish.mp4" poster="assets/enuma-elish.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Enuma Elish, cinématique de 28 secondes créée avec DataKy FX Studio"></video>
-            <figcaption><span class="clip-tag">Enuma Elish</span><span data-fr="Cinématique de 28 s : 399 objets, coupes de caméra, impact frames" data-en="28-second cinematic: 399 objects, camera cuts, impact frames">28-second cinematic: 399 objects, camera cuts, impact frames</span></figcaption>
+        <p class="section-sub reveal" data-fr="Choisis une catégorie, puis un effet. Tous ont été créés avec l’atelier." data-en="Pick a category, then an effect. Each one was made with the workshop.">Pick a category, then an effect. Each one was made with the workshop.</p>
+        <div class="fx reveal">
+          <div class="fx-tabs" role="tablist" aria-label="Effect categories">
+            <button class="fx-tab" type="button" role="tab" id="tab-slashes" aria-controls="panel-slashes" aria-selected="true"><span data-fr="Slashs" data-en="Slashes">Slashes</span> <span class="fx-count">3</span></button>
+            <button class="fx-tab" type="button" role="tab" id="tab-cinematics" aria-controls="panel-cinematics" aria-selected="false" tabindex="-1"><span data-fr="Cinématiques" data-en="Cinematics">Cinematics</span> <span class="fx-count">4</span></button>
+            <button class="fx-tab" type="button" role="tab" id="tab-explosions" aria-controls="panel-explosions" aria-selected="false" tabindex="-1"><span data-fr="Explosions" data-en="Explosions">Explosions</span> <span class="fx-count">2</span></button>
+            <button class="fx-tab" type="button" role="tab" id="tab-powers" aria-controls="panel-powers" aria-selected="false" tabindex="-1"><span data-fr="Pouvoirs et gameplay" data-en="Powers and gameplay">Powers and gameplay</span> <span class="fx-count">8</span></button>
+          </div>
+          <figure class="fx-player" id="fx-player" style="--accent:#5dff3b">
+            <video class="clip-video" id="fx-video" src="assets/limbo-slash.mp4" poster="assets/limbo-slash.jpg" autoplay muted loop playsinline preload="metadata" aria-labelledby="fx-name"></video>
+            <figcaption aria-live="polite"><strong id="fx-name" data-fr="Limbo Slash" data-en="Limbo Slash">Limbo Slash</strong><span id="fx-desc" data-fr="Enchaînement de trois coups verts et noirs, d’après un VFX de L1mboVFX" data-en="Three-hit green and black combo, after a VFX by L1mboVFX">Three-hit green and black combo, after a VFX by L1mboVFX</span></figcaption>
           </figure>
-        </div>
-        <div class="gallery gallery-solo" style="margin-top:14px">
-          <figure class="clip reveal">
-            <video class="clip-video" src="assets/lanza-del-relampago.mp4" poster="assets/lanza-del-relampago.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Lanza del Relámpago, lance de foudre verte recréée avec DataKy FX Studio d’après un VFX de VoxyDev"></video>
-            <figcaption><span class="clip-tag clip-tag-green">Lanza del Relámpago</span><span data-fr="Effet de 14 s : lancer, colonne de foudre et déflagration, d’après un VFX de VoxyDev" data-en="14-second effect: throw, lightning pillar and final blast, after a VFX by VoxyDev">14-second effect: throw, lightning pillar and final blast, after a VFX by VoxyDev</span></figcaption>
-          </figure>
-        </div>
-        <div class="gallery" style="margin-top:14px">
-          <figure class="clip reveal">
-            <video class="clip-video" src="assets/explosion-v2.mp4" poster="assets/explosion-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Explosion style anime créée avec DataKy FX Studio"></video>
-            <figcaption><span class="clip-tag" data-fr="Explosion" data-en="Explosion">Explosion</span><span data-fr="Style anime, faite entièrement dans l’atelier" data-en="Anime style, built entirely in the workshop">Anime style, built entirely in the workshop</span></figcaption>
-          </figure>
-          <figure class="clip reveal">
-            <video class="clip-video clip-43" src="assets/astra-divina.mp4" poster="assets/astra-divina.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Astra Divina, invocation divine créée avec DataKy FX Studio"></video>
-            <figcaption><span class="clip-tag clip-tag-violet">Astra Divina</span><span data-fr="Invocation divine, faite avec l’atelier" data-en="Divine summon, built with the workshop">Divine summon, built with the workshop</span></figcaption>
-          </figure>
-        </div>
-        <div class="gallery gallery-flip">
-          <figure class="clip reveal">
-            <video class="clip-video clip-43" src="assets/sakura-slash.mp4" poster="assets/sakura-slash.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sakura Slash, coup d’épée aux pétales créé avec DataKy FX Studio"></video>
-            <figcaption><span class="clip-tag clip-tag-pink">Sakura Slash</span><span data-fr="Coup d’épée et pétales de cerisier" data-en="Sword slash with cherry petals">Sword slash with cherry petals</span></figcaption>
-          </figure>
-          <figure class="clip reveal">
-            <video class="clip-video" src="assets/crimson-slam.mp4" poster="assets/crimson-slam.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Slam cramoisi, impacts au sol et rayons créés avec DataKy FX Studio"></video>
-            <figcaption><span class="clip-tag clip-tag-red" data-fr="Slam cramoisi" data-en="Crimson slam">Crimson slam</span><span data-fr="Impacts en chaîne, fissures et rayons" data-en="Chained impacts, ground cracks and beams">Chained impacts, ground cracks and beams</span></figcaption>
-          </figure>
-        </div>
-        <div class="gallery" style="margin-top:14px">
-          <figure class="clip reveal">
-            <video class="clip-video" src="assets/sillage-vortex.mp4" poster="assets/sillage-vortex.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sillage, orbes et vortex bleu créés avec DataKy FX Studio"></video>
-            <figcaption><span class="clip-tag clip-tag-violet">Sillage</span><span data-fr="Effet de 20 s : orbes, flash et vortex bleu" data-en="20-second effect: orbs, flash and a blue vortex">20-second effect: orbs, flash and a blue vortex</span></figcaption>
-          </figure>
-          <figure class="clip reveal">
-            <video class="clip-video clip-43" src="assets/crimson-slash.mp4" poster="assets/crimson-slash.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Crimson Slash, croissant d’énergie rouge créé avec DataKy FX Studio"></video>
-            <figcaption><span class="clip-tag clip-tag-red">Crimson Slash</span><span data-fr="Croissant d’énergie et impact sur le mannequin" data-en="Energy crescent and hit on the dummy">Energy crescent and hit on the dummy</span></figcaption>
-          </figure>
-        </div>
-        <h3 class="collection-title reveal" data-fr="Collection 01 : pouvoirs et gameplay" data-en="Collection 01: powers and gameplay">Collection 01: powers and gameplay</h3>
-        <p class="section-sub reveal" data-fr="Auras, projectiles, glace, foudre, impacts, dash, soin, collecte : huit effets courts prêts pour ton jeu." data-en="Auras, projectiles, ice, lightning, hits, dashes, heals and pickups: eight short effects ready for your game.">Auras, projectiles, ice, lightning, hits, dashes, heals and pickups: eight short effects ready for your game.</p>
-        <div class="collection">
-          <figure class="clip clip-mini reveal" style="--accent:#4d8dff">
-            <video class="clip-video" src="assets/collection/ion.mp4" poster="assets/collection/ion.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ion, aura électrique, créé avec DataKy FX Studio"></video>
-            <figcaption><span class="mini-num">01</span><span class="mini-name">Ion</span><span class="mini-kind" data-fr="Aura électrique" data-en="Electric aura">Electric aura</span></figcaption>
-          </figure>
-          <figure class="clip clip-mini reveal" style="--accent:#3fc6ff">
-            <video class="clip-video" src="assets/collection/impulse.mp4" poster="assets/collection/impulse.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Impulse, projectile et impact, créé avec DataKy FX Studio"></video>
-            <figcaption><span class="mini-num">02</span><span class="mini-name">Impulse</span><span class="mini-kind" data-fr="Projectile et impact" data-en="Projectile and impact">Projectile and impact</span></figcaption>
-          </figure>
-          <figure class="clip clip-mini reveal" style="--accent:#9fe3ff">
-            <video class="clip-video" src="assets/collection/givre.mp4" poster="assets/collection/givre.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Givre, cristaux de glace, créé avec DataKy FX Studio"></video>
-            <figcaption><span class="mini-num">03</span><span class="mini-name">Givre</span><span class="mini-kind" data-fr="Cristaux de glace" data-en="Ice crystals">Ice crystals</span></figcaption>
-          </figure>
-          <figure class="clip clip-mini reveal" style="--accent:#b07bff">
-            <video class="clip-video" src="assets/collection/fulgur.mp4" poster="assets/collection/fulgur.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Fulgur, foudre ramifiée, créé avec DataKy FX Studio"></video>
-            <figcaption><span class="mini-num">04</span><span class="mini-name">Fulgur</span><span class="mini-kind" data-fr="Foudre ramifiée" data-en="Forked lightning">Forked lightning</span></figcaption>
-          </figure>
-          <figure class="clip clip-mini reveal" style="--accent:#ff8a2b">
-            <video class="clip-video" src="assets/collection/impact.mp4" poster="assets/collection/impact.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Impact, impact de coup, créé avec DataKy FX Studio"></video>
-            <figcaption><span class="mini-num">05</span><span class="mini-name">Impact</span><span class="mini-kind" data-fr="Impact de coup" data-en="Hit impact">Hit impact</span></figcaption>
-          </figure>
-          <figure class="clip clip-mini reveal" style="--accent:#2fe0b0">
-            <video class="clip-video" src="assets/collection/sillage.mp4" poster="assets/collection/sillage.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sillage, dash et traînées, créé avec DataKy FX Studio"></video>
-            <figcaption><span class="mini-num">06</span><span class="mini-name">Sillage</span><span class="mini-kind" data-fr="Dash et traînées" data-en="Dash and trails">Dash and trails</span></figcaption>
-          </figure>
-          <figure class="clip clip-mini reveal" style="--accent:#4be37a">
-            <video class="clip-video" src="assets/collection/essor.mp4" poster="assets/collection/essor.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Essor, soin, créé avec DataKy FX Studio"></video>
-            <figcaption><span class="mini-num">07</span><span class="mini-name">Essor</span><span class="mini-kind" data-fr="Soin" data-en="Heal">Heal</span></figcaption>
-          </figure>
-          <figure class="clip clip-mini reveal" style="--accent:#ffc233">
-            <video class="clip-video" src="assets/collection/prime.mp4" poster="assets/collection/prime.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Prime, collecte de pièce, créé avec DataKy FX Studio"></video>
-            <figcaption><span class="mini-num">08</span><span class="mini-name">Prime</span><span class="mini-kind" data-fr="Collecte de pièce" data-en="Coin pickup">Coin pickup</span></figcaption>
-          </figure>
+          <div class="fx-panels">
+            <ul class="fx-list" role="tabpanel" id="panel-slashes" aria-labelledby="tab-slashes">
+              <li><a class="fx-item" href="assets/limbo-slash.mp4" style="--accent:#5dff3b" aria-current="true"><img src="assets/limbo-slash.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Limbo Slash" data-en="Limbo Slash">Limbo Slash</strong><span data-fr="Enchaînement de trois coups verts et noirs, d’après un VFX de L1mboVFX" data-en="Three-hit green and black combo, after a VFX by L1mboVFX">Three-hit green and black combo, after a VFX by L1mboVFX</span></span></a></li>
+              <li><a class="fx-item" href="assets/sakura-slash.mp4" style="--accent:#ff7ab8"><img src="assets/sakura-slash.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Sakura Slash" data-en="Sakura Slash">Sakura Slash</strong><span data-fr="Coup d’épée et pétales de cerisier" data-en="Sword slash with cherry petals">Sword slash with cherry petals</span></span></a></li>
+              <li><a class="fx-item" href="assets/crimson-slash.mp4" style="--accent:#ff2b4a"><img src="assets/crimson-slash.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Crimson Slash" data-en="Crimson Slash">Crimson Slash</strong><span data-fr="Croissant d’énergie et impact sur le mannequin" data-en="Energy crescent and hit on the dummy">Energy crescent and hit on the dummy</span></span></a></li>
+            </ul>
+            <ul class="fx-list" role="tabpanel" id="panel-cinematics" aria-labelledby="tab-cinematics" hidden>
+              <li><a class="fx-item" href="assets/enuma-elish.mp4" style="--accent:#ff8a2b"><img src="assets/enuma-elish.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Enuma Elish" data-en="Enuma Elish">Enuma Elish</strong><span data-fr="Cinématique de 28 s : 399 objets, coupes de caméra, impact frames" data-en="28-second cinematic: 399 objects, camera cuts, impact frames">28-second cinematic: 399 objects, camera cuts, impact frames</span></span></a></li>
+              <li><a class="fx-item" href="assets/lanza-del-relampago.mp4" style="--accent:#1fe07a"><img src="assets/lanza-del-relampago.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Lanza del Relámpago" data-en="Lanza del Relámpago">Lanza del Relámpago</strong><span data-fr="Effet de 14 s : lancer, colonne de foudre et déflagration, d’après un VFX de VoxyDev" data-en="14-second effect: throw, lightning pillar and final blast, after a VFX by VoxyDev">14-second effect: throw, lightning pillar and final blast, after a VFX by VoxyDev</span></span></a></li>
+              <li><a class="fx-item" href="assets/sillage-vortex.mp4" style="--accent:#4d8dff"><img src="assets/sillage-vortex.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Sillage" data-en="Sillage">Sillage</strong><span data-fr="Effet de 20 s : orbes, flash et vortex bleu" data-en="20-second effect: orbs, flash and a blue vortex">20-second effect: orbs, flash and a blue vortex</span></span></a></li>
+              <li><a class="fx-item" href="assets/astra-divina.mp4" style="--accent:#a36bff"><img src="assets/astra-divina.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Astra Divina" data-en="Astra Divina">Astra Divina</strong><span data-fr="Invocation divine, faite avec l’atelier" data-en="Divine summon, built with the workshop">Divine summon, built with the workshop</span></span></a></li>
+            </ul>
+            <ul class="fx-list" role="tabpanel" id="panel-explosions" aria-labelledby="tab-explosions" hidden>
+              <li><a class="fx-item" href="assets/explosion-v2.mp4" style="--accent:#ff8a2b"><img src="assets/explosion-v2.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Explosion" data-en="Explosion">Explosion</strong><span data-fr="Style anime, faite entièrement dans l’atelier" data-en="Anime style, built entirely in the workshop">Anime style, built entirely in the workshop</span></span></a></li>
+              <li><a class="fx-item" href="assets/crimson-slam.mp4" style="--accent:#ff2b4a"><img src="assets/crimson-slam.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Slam cramoisi" data-en="Crimson slam">Crimson slam</strong><span data-fr="Impacts en chaîne, fissures et rayons" data-en="Chained impacts, ground cracks and beams">Chained impacts, ground cracks and beams</span></span></a></li>
+            </ul>
+            <ul class="fx-list fx-dense" role="tabpanel" id="panel-powers" aria-labelledby="tab-powers" hidden>
+              <li><a class="fx-item" href="assets/collection/ion.mp4" style="--accent:#4d8dff"><img src="assets/collection/ion.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Ion" data-en="Ion">Ion</strong><span data-fr="Aura électrique" data-en="Electric aura">Electric aura</span></span></a></li>
+              <li><a class="fx-item" href="assets/collection/impulse.mp4" style="--accent:#3fc6ff"><img src="assets/collection/impulse.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Impulse" data-en="Impulse">Impulse</strong><span data-fr="Projectile et impact" data-en="Projectile and impact">Projectile and impact</span></span></a></li>
+              <li><a class="fx-item" href="assets/collection/givre.mp4" style="--accent:#9fe3ff"><img src="assets/collection/givre.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Givre" data-en="Givre">Givre</strong><span data-fr="Cristaux de glace" data-en="Ice crystals">Ice crystals</span></span></a></li>
+              <li><a class="fx-item" href="assets/collection/fulgur.mp4" style="--accent:#b07bff"><img src="assets/collection/fulgur.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Fulgur" data-en="Fulgur">Fulgur</strong><span data-fr="Foudre ramifiée" data-en="Forked lightning">Forked lightning</span></span></a></li>
+              <li><a class="fx-item" href="assets/collection/impact.mp4" style="--accent:#ff8a2b"><img src="assets/collection/impact.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Impact" data-en="Impact">Impact</strong><span data-fr="Impact de coup" data-en="Hit impact">Hit impact</span></span></a></li>
+              <li><a class="fx-item" href="assets/collection/sillage.mp4" style="--accent:#2fe0b0"><img src="assets/collection/sillage.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Sillage" data-en="Sillage">Sillage</strong><span data-fr="Dash et traînées" data-en="Dash and trails">Dash and trails</span></span></a></li>
+              <li><a class="fx-item" href="assets/collection/essor.mp4" style="--accent:#4be37a"><img src="assets/collection/essor.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Essor" data-en="Essor">Essor</strong><span data-fr="Soin" data-en="Heal">Heal</span></span></a></li>
+              <li><a class="fx-item" href="assets/collection/prime.mp4" style="--accent:#ffc233"><img src="assets/collection/prime.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Prime" data-en="Prime">Prime</strong><span data-fr="Collecte de pièce" data-en="Coin pickup">Coin pickup</span></span></a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -141,13 +104,7 @@
         <p class="reveal"><span class="badge badge-blue" data-fr="Version 1.3.0" data-en="Version 1.3.0">Version 1.3.0</span></p>
         <h2 class="reveal" id="titre-nouveautes" data-fr="Nouveau : de vrais volumes texturés" data-en="New: real textured volumes">New: real textured volumes</h2>
         <p class="section-sub reveal" data-fr="Déjà installé ? L’éditeur se met à jour tout seul. Pour les nouvelles textures, l’écran d’activation et la connexion IA, retélécharge l’installateur une fois : tes projets et ta licence restent." data-en="Already installed? The editor updates itself. For the new textures, activation screen and AI connection, download the installer again once: your projects and licence stay.">Already installed? The editor updates itself. For the new textures, activation screen and AI connection, download the installer again once: your projects and licence stay.</p>
-        <div class="gallery gallery-solo">
-          <figure class="clip reveal">
-            <video class="clip-video" src="assets/boule-de-feu.mp4" poster="assets/boule-de-feu.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Boule de feu texturée créée avec DataKy FX Studio"></video>
-            <figcaption><span class="clip-tag" data-fr="Boule de feu" data-en="Fireball">Fireball</span><span data-fr="Trois meshes Blender, trois textures de la bibliothèque, aperçu de l’atelier" data-en="Three Blender meshes, three library textures, workshop preview">Three Blender meshes, three library textures, workshop preview</span></figcaption>
-          </figure>
-        </div>
-        <div class="grid grid-3" style="margin-top:14px">
+        <div class="grid grid-3">
           <article class="tile reveal">
             <span class="icon icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <h3 data-fr="Des volumes faits dans Blender" data-en="Volumes made in Blender">Volumes made in Blender</h3>
@@ -274,7 +231,7 @@
             <ul class="checks">
               <li data-fr="Atelier complet et export Roblox Studio" data-en="Full workshop and Roblox Studio export">Full workshop and Roblox Studio export</li>
               <li data-fr="Clé et installateur envoyés par e-mail" data-en="License key and installer link by email">License key and installer link by email</li>
-              <li data-fr="37 outils MCP pour un assistant compatible" data-en="37 MCP tools for compatible assistants">37 MCP tools for compatible assistants</li>
+              <li data-fr="51 outils MCP pour un assistant compatible" data-en="51 MCP tools for compatible assistants">51 MCP tools for compatible assistants</li>
             </ul>
             <form id="checkout" method="post" action="https://dataky-fx-commercial.onrender.com/shop/checkout">
               <input type="hidden" name="language" id="checkout-language" value="en">
