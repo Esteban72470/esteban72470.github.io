@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#111216">
   <title>DataKy FX Studio | VFX Workshop for Roblox Studio</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.4.1">
+  <link rel="stylesheet" href="style.css?v=community1">
   <script>document.documentElement.classList.add("js")</script>
   <script defer src="config.js"></script>
-  <script defer src="shop.js"></script>
+  <script defer src="shop.js?v=community1"></script>
   <script defer src="gallery.js"></script>
   <script defer src="anim.js"></script>
   <script defer src="stats.js"></script>
@@ -246,6 +246,7 @@
               <button class="btn btn-primary btn-block btn-lg" type="submit" id="buy" disabled data-fr="Acheter DataKy FX" data-en="Buy DataKy FX">Buy DataKy FX</button>
             </form>
             <p class="fine" id="checkout-status" aria-live="polite" data-fr="Les paiements ouvriront bientôt." data-en="Payments will open soon.">Payments will open soon.</p>
+            <a hidden id="join-paid" href="https://discord.gg/3S8X4wAFzt" target="_blank" rel="noopener" data-fr="Rejoindre DatakyPlace sur Discord ↗" data-en="Join DatakyPlace on Discord ↗">Join DatakyPlace on Discord ↗</a>
             <a class="fine terms-link" href="conditions.html" data-fr="Conditions de vente" data-en="Terms of sale">Terms of sale</a>
           </article>
         </div>
@@ -266,11 +267,33 @@
     </section>
     <section class="section" id="support" aria-labelledby="titre-support">
       <div class="wrap">
+        <form id="ticket" method="post" action="https://dataky-fx-commercial.onrender.com/shop/ticket">
+          <h2 id="titre-support" data-fr="Ouvrir un ticket" data-en="Open a ticket">Open a ticket</h2>
+          <div class="fields">
+            <label><span data-fr="Sujet" data-en="Topic">Topic</span>
+              <select name="category">
+                <option value="Support">Support</option>
+                <option value="Bug" data-fr="Signaler un bug" data-en="Bug report">Bug report</option>
+                <option value="Suggestion">Suggestion</option>
+                <option value="Showcase" data-fr="Montrer mes VFX" data-en="VFX showcase">VFX showcase</option>
+              </select>
+            </label>
+            <label><span data-fr="E-mail de réponse" data-en="Reply email">Reply email</span>
+              <input name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+          </div>
+          <input hidden name="company" autocomplete="off">
+          <label>Message<textarea name="message" rows="5" required minlength="10" maxlength="750" aria-describedby="hint"></textarea></label>
+          <p id="hint" class="fine" data-fr="10 à 750 caractères. Pour un bug, indique les étapes. Pour une création, ajoute un lien. Envoi privé au support par Discord ou e-mail. Ne partage jamais ta clé." data-en="10–750 characters. Include steps for a bug or a link for a showcase. Sent privately to support via Discord or email. Never share your key.">10–750 characters. Include steps for a bug or a link for a showcase. Sent privately to support via Discord or email. Never share your key.</p>
+          <button class="btn btn-primary" data-fr="Envoyer le ticket" data-en="Send ticket">Send ticket</button>
+          <output aria-live="polite"></output>
+        </form>
         <div class="support reveal">
           <span class="support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 5.3A17 17 0 0 0 15.1 4l-.5 1a15.7 15.7 0 0 0-5.2 0L8.9 4a17 17 0 0 0-4.2 1.3C2 9.3 1.3 13.2 1.6 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></span>
           <div class="support-text">
-            <h2 id="titre-support" data-fr="Besoin d’aide ?" data-en="Need help?">Need help?</h2>
-            <p data-fr="Un souci d’activation, d’installation ou d’export ? Rejoins le Discord DatakyPlace et ouvre un ticket : on s’en occupe." data-en="Trouble with activation, install or export? Join the DatakyPlace Discord and open a ticket: we will sort it out.">Trouble with activation, install or export? Join the DatakyPlace Discord and open a ticket: we will sort it out.</p>
+            <h2>DatakyPlace</h2>
+            <a hidden id="vouch" target="_blank" rel="noopener" data-fr="Lire les avis des clients sur Discord ↗" data-en="Read customer reviews on Discord ↗">Read customer reviews on Discord ↗</a>
+            <p data-fr="Partage tes effets, discute des bugs et propose tes idées à la communauté." data-en="Share your effects, discuss bugs and suggest ideas with the community.">Share your effects, discuss bugs and suggest ideas with the community.</p>
           </div>
           <a class="btn btn-discord btn-lg" href="https://discord.gg/3S8X4wAFzt" target="_blank" rel="noopener"><span class="btn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 5.3A17 17 0 0 0 15.1 4l-.5 1a15.7 15.7 0 0 0-5.2 0L8.9 4a17 17 0 0 0-4.2 1.3C2 9.3 1.3 13.2 1.6 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></span><span data-fr="Rejoindre le Discord" data-en="Join the Discord">Join the Discord</span></a>
         </div>

@@ -267,3 +267,25 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.01em;li
   .chip-dot,.plan-featured::before{animation:none}
   .tile:hover,.step:hover,.plan:hover,.btn:hover:not(:disabled){transform:none}
 }
+
+#ticket{padding:clamp(18px,4vw,42px);background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:22px}
+#ticket .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0 20px}
+#ticket label{display:grid;gap:8px;margin-top:20px;font-weight:650;min-width:0}
+#ticket :is(input,textarea,select){min-width:0;width:100%;border:1px solid #535766;background:#111216;color:var(--ink);border-radius:9px;padding:12px;font-weight:400;line-height:1.5;font-family:inherit;font-size:1rem}
+#ticket textarea{resize:vertical}
+#ticket :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#ticket .fine{margin:8px 0 20px;text-align:left;color:var(--muted)}
+#ticket output:not(:empty){display:block;margin-top:14px;overflow-wrap:anywhere}
+#join-paid{color:var(--cyan);font-weight:700}
+#vouch:not([hidden]){display:inline-block;margin-top:8px;color:var(--cyan)}
+@media(max-width:980px){
+  .topbar nav{display:flex;margin-left:auto}
+  .topbar nav a:not([href="#support"]){display:none}
+  .topbar nav a[href="#support"]{display:block;color:var(--ink);padding-inline:6px}
+  .topbar-inner .locale{margin-left:0}
+  .topbar-inner{gap:8px}
+}
+@media(max-width:480px){
+  .topbar .brand span{display:none}
+  .topbar .btn{padding-inline:9px;font-size:.84rem}
+}

@@ -121,6 +121,11 @@ fetch(`${API}/shop/status`, {credentials:"omit", cache:"no-store"})
   .then(response => response.ok ? response.json() : null)
   .then(status => {
     if (status && (status.mode === "test" || status.mode === "live") && status.amount === 1990 && status.currency === "usd") {
+      if (/^[0-9]{17,20}$/.test(status.vouch)) {
+        const reviews = document.querySelector("#vouch");
+        reviews.href = "https://discord.com/channels/605539604602552351/" + status.vouch;
+        reviews.hidden = false;
+      }
       paymentMode = status.mode;
       buy.disabled = false;
       promoBlock.hidden = false;
@@ -128,3 +133,31 @@ fetch(`${API}/shop/status`, {credentials:"omit", cache:"no-store"})
     }
   }).catch(() => {});
 translate();
+
+document.querySelector("#join-paid").hidden = checkoutResult !== "pending";
+const ticket = document.querySelector("#ticket");
+ticket.addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = ticket.querySelector("button");
+  const output = ticket.querySelector("output");
+  const say = (fr, en) => { output.textContent = language === "fr" ? fr : en; };
+  if (button.disabled) return;
+  button.disabled = true;
+  say("Envoi en cours…", "Sending…");
+  try {
+    const result = await fetch(ticket.action, {
+      method:"POST", body:new URLSearchParams(new FormData(ticket)), credentials:"omit",
+      signal:AbortSignal.timeout(90000)
+    });
+    if (result.status === 429) return say("Trop de demandes. Réessaie plus tard.", "Too many requests. Try later.");
+    if (result.status === 400) return say("Vérifie ton e-mail et ton message. Retire toute clé.", "Check your email and message. Remove any key.");
+    if (!result.ok) throw Error();
+    const {reference} = await result.json();
+    if (!reference) throw Error();
+    ticket.reset();
+    say("Ticket envoyé. Référence #" + reference, "Ticket sent. Reference #" + reference);
+  } catch {
+    say("Envoi non confirmé. Contacte datakyfx.sales@gmail.com ou rejoins le Discord.",
+        "Delivery unconfirmed. Email datakyfx.sales@gmail.com or join Discord.");
+  } finally { button.disabled = false; }
+});
