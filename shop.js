@@ -123,7 +123,7 @@ fetch(`${API}/shop/status`, {credentials:"omit", cache:"no-store"})
     if (status && (status.mode === "test" || status.mode === "live") && status.amount === 1990 && status.currency === "usd") {
       if (/^[0-9]{17,20}$/.test(status.vouch)) {
         const reviews = document.querySelector("#vouch");
-        reviews.href = "https://discord.com/channels/605539604602552351/" + status.vouch;
+        reviews.href = "https://discord.com/channels/1585522822514614324/" + status.vouch;
         reviews.hidden = false;
       }
       paymentMode = status.mode;
