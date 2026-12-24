@@ -19,6 +19,7 @@ const LIEN = demandes.get("offer"); /* lien de paiement privé */
 let offre = null;          /* réponse de /shop/offer */
 let boutique = null;       /* réponse de /shop/status */
 let etat = "attente";      /* attente, pret, secours, ferme */
+let rapide = false;        /* bouton Google Pay ou Apple Pay affiché */
 let actions = null, total = "", tour = 0, occupe = false, erreur = null, bilan = null;
 
 if (FORMULES[demandes.get("plan")]) radios("plan").find(r => r.value === demandes.get("plan")).checked = true;
@@ -51,6 +52,8 @@ function textes() {
   $("recap-fin").textContent = passe ? dit("Aucun renouvellement automatique", "No automatic renewal") : dit("Renouvelé chaque mois, résiliable quand tu veux", "Renews every month, cancel anytime");
   if (offre?.amount) textesOffre();
   $("carte-zone").hidden = passe || etat === "secours" || etat === "ferme";
+  $("rapide-zone").hidden = passe || etat !== "pret" || !rapide;
+  $("rapide").inert = !$("accord").checked || occupe;
   $("passe-info").hidden = !passe && etat !== "secours";
   $("passe-info").textContent = passe
     ? dit(`Tu choisis PayPal, Litecoin ou Bitcoin dans la fenêtre suivante. Ta clé s’affiche dès que le paiement est confirmé et marche ${jours} jours à partir de son activation.`,
@@ -75,7 +78,7 @@ const APPARENCE = { theme: "night", labels: "above", variables: {
     ".Tab": { border: "0", boxShadow: "none" }, ".Tab--selected, .Tab--selected:hover, .Tab--selected:focus": { backgroundColor: "#26262B", color: "#FFFFFF", boxShadow: "0 0 0 2px #A896FF" }, ".TabIcon--selected, .TabIcon--selected:hover": { fill: "#FFFFFF" }, ".TabLabel--selected": { color: "#FFFFFF" }, ".Block": { border: "0", boxShadow: "none" }, ".AccordionItem": { border: "0", boxShadow: "none" }, ".Label": { fontWeight: "600" } } };
 async function formulaireCarte() {
   const moi = ++tour, plan = choix("plan");
-  actions = null; total = ""; etat = "attente"; textes();
+  actions = null; total = ""; rapide = false; etat = "attente"; textes();
   try {
     if (!boutique.page) throw Error("page");
     const [reponse] = await Promise.all([
@@ -98,7 +101,26 @@ async function formulaireCarte() {
     element.on("loaderror", () => { if (moi === tour) { etat = "secours"; textes(); } });
     element.mount("#carte");
     actions = charge.actions; etat = "pret"; textes();
+    boutonRapide(paiement, moi);
   } catch { if (moi === tour) { etat = "secours"; textes(); } }
+}
+/* Google Pay reste visible même sans être connecté à Google : le client se connecte en cliquant. L'e-mail de la clé vient de son compte. */
+function boutonRapide(paiement, moi) {
+  try {
+    const bouton = paiement.createExpressCheckoutElement({ buttonHeight: 52, buttonType: { googlePay: "pay" }, layout: { maxColumns: 1, overflow: "never" },
+      paymentMethods: { googlePay: "always", applePay: "auto", amazonPay: "never", link: "never", klarna: "never", paypal: "never" } });
+    const voir = moyens => { if (moi === tour) { rapide = Object.values(moyens || {}).some(Boolean); textes(); } };
+    bouton.on("ready", e => voir(e.availablePaymentMethods));
+    bouton.on("loaderror", () => voir());
+    bouton.on("confirm", async e => {
+      if (moi !== tour || occupe) return;
+      erreur = null; occupe = true; textes();
+      try { const r = await actions.confirm({ expressCheckoutConfirmEvent: e }); if (r.type === "error") dire(r.error.message, r.error.message); }
+      catch { dire("Le paiement n’a pas pu aboutir. Réessaie ou paie par carte.", "The payment could not be completed. Try again or pay by card."); }
+      occupe = false; textes();
+    });
+    $("rapide").replaceChildren(); bouton.mount("#rapide");
+  } catch { /* le formulaire de carte suffit */ }
 }
 async function payerCarte(email) {
   const resultat = await actions.confirm({ email });
@@ -135,6 +157,7 @@ $("payer").addEventListener("submit", async e => {
 });
 $("courriel").addEventListener("input", () => { if ($("courriel").getAttribute("aria-invalid") === "true") { $("courriel").setAttribute("aria-invalid", "false"); $("courriel-aide").hidden = true; } });
 $("accord").addEventListener("change", () => dire());
+$("rapide-clic").addEventListener("click", () => { if (!$("accord").checked) { dire("Coche la case des conditions de vente pour continuer.", "Tick the terms of sale box to continue."); $("accord").focus(); } });
 radios("plan").forEach(r => r.addEventListener("change", () => {
   const u = new URL(location.href); u.searchParams.set("plan", r.value); try { history.replaceState(null, "", u); } catch {}
   dire(); if (boutique && etat !== "ferme") formulaireCarte();
