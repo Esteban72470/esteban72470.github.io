@@ -25,6 +25,5 @@
     else if (href.includes("discord.gg")) send("discord");
     else if (link.id === "copy-code") send("trial_copy");
   }, {capture: true});
-  const checkout = document.getElementById("checkout");
-  if (checkout) checkout.addEventListener("submit", () => send("buy"));
+  document.querySelectorAll(".souscrire").forEach(form => form.addEventListener("submit", () => send("buy")));
 })();

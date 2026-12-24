@@ -145,61 +145,30 @@ $("onde").innerHTML = Array.from({ length: 34 }, (_, i) => { const h = Math.abs(
   if (!joue) t = .35; icone(); apresTraduction.push(() => { valeurs(); dessiner(); });
 }
 
-/* ---------- Boutique : essai, code promo, paiement, ticket ---------- */
+/* ---------- Boutique : abonnements, ticket ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  const API = "https://dataky-fx-commercial.onrender.com", BASE = 1990;
-  const autres = $("buy-more");
+  const API = "https://dataky-fx-commercial.onrender.com", FORMULES = { plus: 990, pro: 1990 };
   const M = {
-    fr: { copied: "Code copié.", select: "Le code est sélectionné. Copie-le avec ton clavier.", codeOff: "Le code d’essai ne s’affiche pas. Demande-le sur le Discord.", wait: "Connexion à la boutique…", local: "Le paiement s’active quand la page est en ligne.", get ready() { return autres.hidden ? "Paiement sécurisé via Stripe." : "Carte via Stripe. PayPal et le reste via SellAuth."; }, cancelled: "Paiement annulé. Tu peux reprendre quand tu veux.", pending: "Merci. Ta clé sera envoyée par e-⁠mail dès confirmation du paiement.", unavailable: "Le paiement est temporairement indisponible. Réessaie dans quelques minutes.", sandbox: "Paiement de test. Aucune somme réelle ne sera débitée.", promoChecking: "Vérification du code…", promoApplied: (c, l, p) => `Code ${c} appliqué (${l}) : tu paies ${p}.`, promoOffline: "Impossible de vérifier le code pour le moment. Réessaie.", promo_unknown: "Ce code promo n’existe pas. Vérifie l’orthographe.", promo_disabled: "Ce code promo n’est plus actif.", promo_expired: "Ce code promo a expiré.", promo_used_up: "Ce code promo a atteint son nombre maximum d’utilisations.", promo_unavailable: "Ce code promo ne s’applique pas au prix actuel.", promo_rate_limited: "Trop d’essais. Réessaie dans quelques minutes." },
-    en: { copied: "Code copied.", select: "Code selected. Use your keyboard to copy it.", codeOff: "The trial code is not showing. Ask for it on Discord.", wait: "Connecting to the store…", local: "Checkout turns on once the page is online.", get ready() { return autres.hidden ? "Secure payment via Stripe." : "Card via Stripe. PayPal and the rest via SellAuth."; }, cancelled: "Checkout cancelled. You can try again at any time.", pending: "Thanks. We will email your key when the payment is confirmed.", unavailable: "Checkout is temporarily unavailable. Try again in a few minutes.", sandbox: "Test checkout. No real money will be charged.", promoChecking: "Checking the code…", promoApplied: (c, l, p) => `Code ${c} applied (${l}): you pay ${p}.`, promoOffline: "The code cannot be checked right now. Try again.", promo_unknown: "This promo code does not exist. Check the spelling.", promo_disabled: "This promo code is no longer active.", promo_expired: "This promo code has expired.", promo_used_up: "This promo code has reached its maximum number of uses.", promo_unavailable: "This promo code does not apply to the current price.", promo_rate_limited: "Too many attempts. Try again in a few minutes." }
+    fr: { wait: "Connexion à la boutique…", local: "Le paiement s’active quand la page est en ligne.", ready: "Paiement sécurisé par Stripe.", cancelled: "Paiement annulé. Tu peux reprendre quand tu veux.", pending: "Merci. Ta clé sera envoyée par e-⁠mail dès confirmation du paiement.", unavailable: "Le paiement est temporairement indisponible. Réessaie dans quelques minutes.", sandbox: "Paiement de test. Aucune somme réelle ne sera débitée." },
+    en: { wait: "Connecting to the store…", local: "Checkout turns on once the page is online.", ready: "Secure payment by Stripe.", cancelled: "Checkout cancelled. You can try again at any time.", pending: "Thanks. We will email your key when the payment is confirmed.", unavailable: "Checkout is temporarily unavailable. Try again in a few minutes.", sandbox: "Test checkout. No real money will be charged." }
   };
-  const params = new URLSearchParams(location.search), resultat = params.get("checkout"), erreurPromo = params.get("promo_error");
-  const ERREURS = ["promo_unknown", "promo_disabled", "promo_expired", "promo_used_up", "promo_unavailable", "promo_rate_limited"];
-  const code = $("trial-code"), etat = $("trial-status"), acheter = $("buy"), form = $("checkout"), champ = $("promo-code");
-  let mode = "", boutique = "wait", etatCode = "", promo = { code: "", quote: null, error: "" };
-  const prix = cts => langue === "fr" ? (cts / 100).toFixed(2).replace(".", ",") + " $" : "$" + (cts / 100).toFixed(2);
-
-  function afficherPromo() {
-    const q = promo.quote, bloc = $("price-amount"), msg = $("promo-status"); bloc.textContent = "";
-    if (q) { const s = document.createElement("s"); s.textContent = prix(q.original); bloc.append(s, prix(q.amount)); } else bloc.textContent = prix(BASE);
-    champ.setAttribute("aria-invalid", promo.error ? "true" : "false"); msg.classList.toggle("erreur", !!promo.error);
-    msg.textContent = q ? M[langue].promoApplied(q.code, q.label, prix(q.amount)) : promo.error ? M[langue][promo.error] || M[langue].promoOffline : promo.checking ? M[langue].promoChecking : "";
-  }
-  /* Le serveur revérifie le code au paiement : ici on montre seulement le prix à payer. */
-  async function verifierPromo() {
-    const c = champ.value.trim().toUpperCase(); promo = { code: c, quote: null, error: "", checking: !!c }; afficherPromo(); if (!c) return null;
-    try {
-      const r = await fetch(`${API}/shop/quote?${new URLSearchParams({ code: c, lang: langue })}`, { credentials: "omit", cache: "no-store" }), d = await r.json();
-      if (champ.value.trim().toUpperCase() !== c) return null;
-      promo = d.valid && d.currency === "usd" && d.original === BASE ? { code: c, quote: d, error: "" } : { code: c, quote: null, error: ERREURS.includes(d.error_code) ? d.error_code : "promoOffline" };
-    } catch { promo = { code: c, quote: null, error: "promoOffline" }; }
-    afficherPromo(); return promo.quote;
-  }
+  const resultat = new URLSearchParams(location.search).get("checkout"), formulaires = document.querySelectorAll(".souscrire");
+  let mode = "", boutique = "wait";
+  const activer = oui => formulaires.forEach(f => { f.querySelector("button").disabled = !oui; });
   function textes() {
-    $("checkout-language").value = langue; etat.textContent = etatCode ? M[langue][etatCode] : "";
-    const cle = { cancelled: "cancelled", pending: "pending", unavailable: "unavailable" }[resultat] || (resultat === "promo" ? ERREURS.includes(erreurPromo) ? erreurPromo : "unavailable" : mode === "test" ? "sandbox" : mode ? "ready" : boutique);
-    $("checkout-status").textContent = M[langue][cle];
-    if (mode === "test") acheter.textContent = langue === "fr" ? "Tester le paiement" : "Test checkout";
-    afficherPromo();
+    formulaires.forEach(f => { f.elements.language.value = langue; });
+    $("checkout-status").textContent = M[langue][["cancelled", "pending", "unavailable"].includes(resultat) ? resultat : mode === "test" ? "sandbox" : mode ? "ready" : boutique];
   }
-  const publie = (window.DATAKY_SHOP || {}).trialCode || "";
-  if (/^DKFX-[A-Za-z0-9_-]{43}$/.test(publie)) { code.value = publie; $("trial-code-block").hidden = false; } else etatCode = "codeOff";
-  $("copy-code").addEventListener("click", async () => { try { await navigator.clipboard.writeText(code.value); etatCode = "copied"; } catch { code.select(); etatCode = "select"; } textes(); });
-  $("promo-apply").addEventListener("click", verifierPromo);
-  champ.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); verifierPromo(); } });
-  champ.addEventListener("input", () => { if (promo.code && champ.value.trim().toUpperCase() !== promo.code) { promo = { code: "", quote: null, error: "" }; afficherPromo(); } });
-  form.addEventListener("submit", async e => {
-    /* SellAuth a sa propre page de paiement, avec son propre champ de code promo. */
-    if (e.submitter === autres) return;
-    const c = champ.value.trim().toUpperCase(); champ.value = c; acheter.disabled = true;
-    if (c && !(promo.code === c && promo.quote)) { e.preventDefault(); const q = await verifierPromo(); acheter.disabled = !mode; if (q) { acheter.disabled = true; form.submit(); } }
-  });
-  addEventListener("pageshow", () => { acheter.disabled = !mode; });
+  formulaires.forEach(f => f.addEventListener("submit", () => activer(false)));
+  addEventListener("pageshow", () => activer(mode));
   $("join-paid").hidden = resultat !== "pending";
+  const portail = (window.DATAKY_SHOP || {}).portail || "";
+  if (/^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9]+$/.test(portail)) { $("portail").href = portail; $("portail").hidden = false; }
   fetch(`${API}/shop/status`, { credentials: "omit", cache: "no-store" }).then(r => r.ok ? r.json() : null).then(s => {
-    if (!s || !["test", "live"].includes(s.mode) || s.amount !== BASE || s.currency !== "usd") throw 0;
-    if (/^[0-9]{17,20}$/.test(s.vouch)) $("vouch").href = `https://discord.com/channels/${/^[0-9]{17,20}$/.test(s.guild) ? s.guild : "1585522822514614324"}/${s.vouch}`;
-    mode = s.mode; autres.hidden = s.sellauth !== true; acheter.disabled = false; $("promo-block").hidden = false; textes();
+    if (s && /^[0-9]{17,20}$/.test(s.vouch)) $("vouch").href = `https://discord.com/channels/${/^[0-9]{17,20}$/.test(s.guild) ? s.guild : "1585522822514614324"}/${s.vouch}`;
+    /* Les prix affichés doivent être ceux que le serveur vend. */
+    if (!s || !["test", "live"].includes(s.mode) || s.currency !== "usd" || !s.plans || Object.keys(FORMULES).some(f => s.plans[f] !== FORMULES[f])) throw 0;
+    mode = s.mode; activer(true); textes();
   }).catch(() => { boutique = location.protocol === "file:" ? "local" : "unavailable"; textes(); });
   apresTraduction.push(textes); textes();
 
