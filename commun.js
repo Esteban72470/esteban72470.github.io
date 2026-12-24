@@ -1,6 +1,6 @@
-"use strict";/* Langue : ?lang=fr ou ?lang=en, sinon celle du navigateur. Rien n'est enregistré, comme promis dans les conditions. */
+"use strict";/* Langue : anglais par défaut, ?lang=fr ou le bouton FR pour le français. Rien n'est enregistré, comme promis dans les conditions. */
 const demande = new URLSearchParams(location.search).get("lang");
-let langue = demande === "fr" || demande === "en" ? demande : /^fr/i.test(navigator.language) ? "fr" : "en";
+let langue = demande === "fr" ? "fr" : "en";
 const ACCUEIL = location.protocol === "file:" ? "index.html" : "./";
 const boutonLangue = document.getElementById("locale");
 const apresTraduction = [];
@@ -9,6 +9,7 @@ function traduire() {
   document.querySelectorAll("[data-fr][data-en]").forEach(n => { n.textContent = n.dataset[langue]; });
   document.querySelectorAll("[data-aria-fr]").forEach(n => { n.setAttribute("aria-label", langue === "fr" ? n.dataset.ariaFr : n.dataset.ariaEn); });
   document.querySelectorAll("[data-conditions]").forEach(a => { a.href = "conditions.html?lang=" + langue; });
+  document.querySelectorAll('a[href^="atelier.html"]').forEach(a => { a.href = "atelier.html?lang=" + langue; });
   document.querySelectorAll("[data-retour]").forEach(a => { a.href = ACCUEIL + "?lang=" + langue + a.dataset.retour; });
   boutonLangue.textContent = langue === "en" ? "FR" : "EN";
   boutonLangue.setAttribute("aria-label", langue === "en" ? "Lire en français" : "Read in English");

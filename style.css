@@ -175,3 +175,52 @@ h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
 .texte p,.texte li{color:#C8C8D0;overflow-wrap:anywhere}.texte strong{color:#fff;font-weight:650}.texte ul{list-style:disc;padding-left:1.2em}.texte li+li{margin-top:8px}.texte a{color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.legal{grid-template-columns:minmax(0,1fr);gap:36px}.sommaire{display:none}.legal .maj{margin-top:-16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Mascotte animée : mêmes proportions que l'image d'origine (1040 × 660) */
+.mascotte{display:block;aspect-ratio:1040/660;-webkit-user-select:none;user-select:none}
+.mascotte img{position:absolute;max-width:none;height:auto}
+.m-cadre{position:absolute;inset:0;clip-path:inset(-60% -10% 27% -10%)}
+.m-corps,.m-tete,.m-yeux{position:absolute;inset:0;transform-origin:50% 73%}
+.m-tete img{left:19.52%;top:3.48%;width:59.9%;pointer-events:auto}
+.m-corps{animation:m-souffle 3.6s ease-in-out infinite}
+.m-main.g{left:1.63%;top:55.3%;width:17.88%}.m-main.d{left:80.1%;top:55.3%;width:18.27%}
+.m-oeil{position:absolute;left:32.69%;top:36.97%;width:5.48%;height:17.88%;transition:transform 80ms ease-out}.m-oeil+.m-oeil{left:52.02%;top:38.03%}
+.m-oeil b{position:absolute;inset:0;border-radius:99px;background:radial-gradient(circle at 52% 13%,#6f6f78 0 7%,transparent 12%),linear-gradient(90deg,#08080a,#17171b 60%,#0b0b0e)}
+.m-oeil::after{content:"";position:absolute;left:-25%;right:-25%;top:30%;aspect-ratio:1.5;border:solid #0b0b0e;border-width:.42em .42em 0;border-radius:99px 99px 0 0;opacity:0}
+.mascotte.cligne .m-oeil{transform:scaleY(.08)}
+.mascotte[data-etat=dort] .m-oeil{transform:translateY(22%) scaleY(.07);transition-duration:.6s}.mascotte[data-etat=dort] .m-corps{animation-duration:6s}
+.mascotte[data-etat=heureux] .m-oeil b{opacity:0}.mascotte[data-etat=heureux] .m-oeil::after{opacity:1}.mascotte[data-etat=heureux] .m-oeil{transform:none}
+.mascotte[data-etat=parle] .m-corps{animation:m-parle .42s ease-in-out infinite}
+.mascotte[data-etat=pense] .m-main.d{animation:m-tape .9s ease-in-out infinite}
+.mascotte.arret *{animation-play-state:paused}
+@keyframes m-souffle{50%{transform:translateY(1.6%)}}
+@keyframes m-parle{50%{transform:translateY(-2.4%) scale(.995,1.012)}}
+@keyframes m-tape{0%,50%,100%{transform:none}25%,75%{transform:translateY(-9%) rotate(-3deg)}}
+
+/* Assistant */
+.aide{--sortie:cubic-bezier(.22,1,.36,1);position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:25}
+.aide-perso{position:absolute;left:50%;top:0;width:132px;translate:-50% -72.5%;font-size:5px;pointer-events:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+.aide-bouton{position:relative;display:flex;align-items:center;min-height:52px;padding:0 24px;border:0;border-radius:18px;background:var(--violet);font-weight:650;font-size:16px;touch-action:manipulation;box-shadow:0 12px 32px rgba(0,0,0,.45);transition:transform .18s var(--sortie),opacity .15s ease,background .15s}
+.aide-bouton .aide-perso{width:104px;font-size:4px}
+.aide-bouton:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.aide-bouton:hover{background:#6A48F5}}
+.ouverte .aide-bouton{opacity:0;transform:scale(.94)}
+.aide-panneau{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;width:392px;height:min(600px,calc(100dvh - 190px));min-height:300px;border-radius:28px;background:#1C1C1F;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 70px rgba(0,0,0,.65);transform-origin:82% 100%;opacity:0;visibility:hidden;transform:translateY(12px) scale(.96);transition:transform .16s var(--sortie),opacity .12s ease,visibility 0s .16s}
+.ouverte .aide-panneau{opacity:1;visibility:visible;transform:none;transition:transform .28s var(--sortie),opacity .16s ease,visibility 0s}
+.aide-panneau>.aide-perso{width:168px;font-size:6px}
+.aide-panneau header{display:flex;align-items:center;justify-content:space-between;padding:18px 14px 8px 24px}.aide-panneau h2{font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.aide-fermer{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:14px;background:none;color:var(--gris)}.aide-fermer:hover{background:rgba(255,255,255,.08);color:#fff}
+.aide-fil{flex:1;display:flex;flex-direction:column;gap:10px;padding:8px 20px 16px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4a4a52 transparent;outline-offset:-3px}
+.aide-bulle{max-width:88%;padding:12px 16px;border-radius:8px 20px 20px 20px;background:var(--bout);font-size:16px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;align-self:flex-start}
+.aide-bulle.moi{align-self:flex-end;border-radius:20px 20px 8px 20px;background:var(--violet)}
+.aide-bulle a{text-decoration:underline;text-underline-offset:3px}.aide-bulle small{display:block;margin-top:8px;color:var(--gris);font-size:13px}
+.aide-liens{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}.aide-liens a{padding:6px 0;font-weight:600}
+.aide-bulle.attente{color:var(--gris)}.aide-bulle.attente::after{content:"…"}
+.aide-idees{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:4px}
+.aide-idees button{min-height:44px;padding:9px 16px;border:0;border-radius:16px;background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-size:15px;line-height:1.35;text-align:left}.aide-idees button:hover{background:rgba(255,255,255,.07)}
+.aide form{display:flex;align-items:flex-end;gap:8px;margin:0 14px;padding:6px;border-radius:20px;background:#2A2A2F}.aide form:focus-within{outline:2px solid var(--clair)}
+.aide textarea{flex:1;min-width:0;height:44px;padding:10px 12px;border:0;outline:0;background:none;resize:none;font-size:16px;line-height:1.5}.aide textarea::placeholder{color:var(--gris);opacity:1}
+.aide form button{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:15px;background:#fff;color:var(--noir)}.aide form button:hover{background:#DDD5FF}.aide form button:disabled{opacity:.5}
+.aide-note{padding:10px 22px 16px;color:var(--gris);font-size:13px;line-height:1.4;text-align:center;text-wrap:balance}
+@media(max-width:480px){.aide{right:12px;bottom:12px}.aide-panneau{width:calc(100vw - 24px);height:min(560px,calc(100dvh - 130px))}.aide-bouton{min-height:48px;padding:0 18px;font-size:15px}.aide-bouton .aide-perso{width:88px;font-size:3.5px}}
+@media print{.aide{display:none}}

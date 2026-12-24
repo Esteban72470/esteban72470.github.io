@@ -106,7 +106,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <img src="assets/ui/8ad5c55f50.webp" alt="" style="position: absolute; left: -640px; top: -110px; width: 1280px; height: 569px; max-width: none; opacity: .62">
 <div style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 20px 24px">
 <div style="display: flex; align-items: center; gap: 10px"><svg width="29" height="27" viewBox="0 -4 652 608" aria-hidden="true"><g fill="#fff"><path d="M44 0H206Q222 0 222 16V134Q222 150 206 150H166Q150 150 150 166V434Q150 450 166 450H240A150 150 0 0 0 388 326Q390 312 406 312H524Q541 312 540 332A300 300 0 0 1 240 600H44Q0 600 0 556V44Q0 0 44 0Z"/><rect x="245.0" y="13.0" width="134" height="134" rx="32.2"/><rect x="393.0" y="125.0" width="106" height="106" rx="25.4"/><rect x="419.0" y="7.0" width="66" height="66" rx="15.8"/><rect x="541.0" y="89.0" width="58" height="58" rx="13.9"/><rect x="536.0" y="212.0" width="40" height="40" rx="9.6"/><rect x="530.0" y="-4.0" width="36" height="36" rx="8.6"/><rect x="628.0" y="36.0" width="24" height="24" rx="5.8"/></g></svg><span style="font-family: 'Funnel Display', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.02em">DustFX</span></div>
-<button data-todo="Le choix de la langue" style="height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; font-weight: 500">Français</button>
+<button type="button" data-autre-langue="long" style="height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; font-weight: 500">Français</button>
 </div>
 <div style="position: relative; margin: 138px 24px 0">
 <div style="padding: 48px 28px 28px; border-radius: 28px; background: rgba(24,24,27,.82); -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.14)">
@@ -147,7 +147,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <div style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; flex: 1 1 200px">
 <button class="ic" aria-label="Rechercher" data-go="bibliotheque" data-focus="b-q"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.500"></circle><path d="M13.200 13.200L17 17"></path></svg></button>
 <button class="ic" aria-label="Réglages" data-todo="Les réglages"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"></path><circle cx="13" cy="6" r="2"></circle><circle cx="7" cy="14" r="2"></circle></svg></button>
-<button class="nav" data-todo="La version anglaise" style="border: 0; background: none; height: 44px">FR</button>
+<button class="nav" type="button" data-autre-langue style="border: 0; background: none; height: 44px">FR</button>
 </div>
 </header>
 
@@ -256,7 +256,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </nav>
 <div style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; flex: 1 1 200px">
 <button class="ic" aria-label="Réglages" data-todo="Les réglages"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"></path><circle cx="13" cy="6" r="2"></circle><circle cx="7" cy="14" r="2"></circle></svg></button>
-<button class="nav" data-todo="La version anglaise" style="border: 0; background: none; height: 44px">FR</button>
+<button class="nav" type="button" data-autre-langue style="border: 0; background: none; height: 44px">FR</button>
 </div>
 </header>
 
@@ -288,11 +288,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </div>
 
 <div id="mot" role="status" aria-live="polite"></div>
+<script src="atelier-en.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const fr = (n) => n.toFixed(2).replace('.', ',');
+const fr = (n) => EN ? n.toFixed(2) : n.toFixed(2).replace('.', ',');
 const CALME = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- Bibliothèque d'éléments ---------- */
@@ -410,7 +411,7 @@ const PAGES = 378;
 const liste = () => {
   const src = TOUT[L.type], k = ((L.page - 10) * 5 % src.length + src.length) % src.length;
   const tour = [...src.slice(k), ...src.slice(0, k)], net = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  return L.q ? src.filter((a) => net(a.label).includes(net(L.q.trim()))) : tour;
+  return L.q ? src.filter((a) => net(dit(a.label)).includes(net(L.q.trim()))) : tour;
 };
 const biblio = () => {
   const l = liste(); if (L.i >= l.length) L.i = 0; const a = l[L.i];
@@ -475,7 +476,7 @@ const temps = () => {
   const v = $('r-voile'); if (v) v.style.transform = `translateX(${Math.sin(p.t * 1.1) * 26}px) scaleY(${1 + .05 * Math.sin(p.t * .8)})`;
   document.querySelectorAll('#ecran .cal').forEach((b) => { const c = p.calques.find((x) => x.id === b.dataset.c); if (!c) return; const s = 1 + .09 * Math.sin(p.t * 2.2); b.firstChild.style.transform = `scale(${s})`; b.firstChild.style.opacity = Math.min(1, c.gain); b.firstChild.style.filter = `brightness(${Math.max(1, c.gain)})`; b.querySelector('.tourne').style.transform = c.beam ? '' : `rotate(${p.t * 42}deg)`; });
 };
-const recette = () => JSON.stringify({ nom: proj().nom, duree: proj().duree, elements: proj().calques.map((c) => ({ nom: c.label, teinte: c.teinte, taille: Math.round(c.taille), position: [Math.round(c.x), Math.round(c.y)], intensite: +c.gain.toFixed(2) })) }, null, 2);
+const recette = () => EN ? JSON.stringify({ name: dit(proj().nom), duration: proj().duree, elements: proj().calques.map((c) => ({ name: dit(c.label), tint: c.teinte, size: Math.round(c.taille), position: [Math.round(c.x), Math.round(c.y)], intensity: +c.gain.toFixed(2) })) }, null, 2) : JSON.stringify({ nom: proj().nom, duree: proj().duree, elements: proj().calques.map((c) => ({ nom: c.label, teinte: c.teinte, taille: Math.round(c.taille), position: [Math.round(c.x), Math.round(c.y)], intensite: +c.gain.toFixed(2) })) }, null, 2);
 const tiroir = () => {
   const d = E.drawer, t = $('e-tiroir'); t.hidden = !d; if (!d) return;
   let h = `<div style="display:flex;align-items:baseline;justify-content:space-between"><h2>${d}</h2></div>`;
