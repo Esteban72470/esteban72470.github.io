@@ -1,0 +1,164 @@
+"use strict";
+/* Paiement sur le site. Carte : formulaire Stripe à nos couleurs, abonnement mensuel. PayPal et crypto : passe de 30 jours par SellAuth.
+   Si le formulaire ne peut pas s'afficher, le bouton mène à la page hébergée par Stripe : on peut toujours payer. */
+const $ = id => document.getElementById(id);
+const API = "https://dataky-fx-commercial.onrender.com";
+const STRIPE_JS = "https://js.stripe.com/endive/stripe.js"; /* même version que billing.PAGE_VERSION */
+const SELLAUTH_JS = "https://static.sellauth.com/embed/v3.min.js";
+const INSTALLEUR = "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.6.1/DataKy-FX-Installer-Web.exe";
+const FORMULES = { plus: { prix: 990, requetes: 7500, effets: 250 }, pro: { prix: 1990, requetes: 25000, effets: 830 } };
+const demandes = new URLSearchParams(location.search);
+const dit = (fr, en) => langue === "fr" ? fr : en;
+const nombre = n => n.toLocaleString(langue === "fr" ? "fr-FR" : "en-US");
+const argent = cents => langue === "fr" ? (cents / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 }) + " $" : "$" + (cents / 100).toFixed(2);
+const radios = nom => [...document.querySelectorAll(`input[name=${nom}]`)];
+const choix = nom => radios(nom).find(r => r.checked).value;
+
+let boutique = null;       /* réponse de /shop/status */
+let etat = "attente";      /* attente, pret, secours, ferme */
+let actions = null, total = "", tour = 0, occupe = false, erreur = null, bilan = null;
+
+if (FORMULES[demandes.get("plan")]) radios("plan").find(r => r.value === demandes.get("plan")).checked = true;
+
+function script(src) {
+  return new Promise((oui, non) => { const s = document.createElement("script"); s.src = src; s.onload = oui; s.onerror = () => { s.remove(); non(Error("script")); }; document.head.append(s); });
+}
+function dire(fr, en) { erreur = fr ? [fr, en] : null; textes(); if (erreur) $("erreur").scrollIntoView({ block: "nearest" }); }
+
+function textes() {
+  const plan = choix("plan"), f = FORMULES[plan], passe = choix("moyen") === "passe", jours = boutique?.passes?.days || 30;
+  document.title = dit("Paiement", "Checkout") + " | DustFX";
+  $("recap-nom").textContent = "DustFX " + (plan === "pro" ? "Pro" : "Plus");
+  $("recap-prix").textContent = argent(f.prix);
+  $("recap-periode").textContent = passe ? dit(`USD pour ${jours} jours`, `USD for ${jours} days`) : dit("USD par mois", "USD per month");
+  $("recap-quota").textContent = dit(`${nombre(f.requetes)} requêtes par semaine`, `${nombre(f.requetes)} requests per week`);
+  $("recap-effets").textContent = dit(`Environ ${f.effets} gros effets`, `About ${f.effets} large effects`);
+  $("recap-fin").textContent = passe ? dit("Aucun renouvellement automatique", "No automatic renewal") : dit("Renouvelé chaque mois, résiliable quand tu veux", "Renews every month, cancel anytime");
+  $("carte-zone").hidden = passe || etat === "secours" || etat === "ferme";
+  $("passe-info").hidden = !passe && etat !== "secours";
+  $("passe-info").textContent = passe
+    ? dit(`Tu choisis PayPal, Litecoin ou Bitcoin dans la fenêtre suivante. Ta clé s’affiche dès que le paiement est confirmé et marche ${jours} jours à partir de son activation.`,
+          `Pick PayPal, Litecoin or Bitcoin in the next window. Your key shows as soon as the payment is confirmed and works for ${jours} days from its activation.`)
+    : dit("Tu termines sur la page sécurisée de Stripe.", "You finish on Stripe’s secure page.");
+  const montant = passe ? argent(f.prix) : (total && langue === "en" ? total : argent(f.prix));
+  $("valider").textContent = occupe ? dit("Un instant…", "One moment…") : etat === "attente" && !passe ? dit("Connexion à la boutique…", "Connecting to the store…")
+    : passe || etat === "secours" ? dit(`Continuer · ${montant}`, `Continue · ${montant}`) : dit(`Payer ${montant} par mois`, `Pay ${montant} per month`);
+  $("valider").disabled = occupe || etat === "ferme" || etat === "attente" && !passe;
+  $("securite").textContent = passe ? dit("Paiement géré par SellAuth.", "Payment handled by SellAuth.") : dit("Paiement sécurisé par Stripe. Nous ne voyons jamais ta carte.", "Secure payment by Stripe. We never see your card.");
+  $("erreur").hidden = !erreur; $("erreur").textContent = erreur ? dit(...erreur) : "";
+  $("secours").elements.language.value = langue; $("secours").elements.plan.value = plan;
+  if (bilan) montrer();
+}
+
+/* ---------- Carte ---------- */
+const APPARENCE = { theme: "night", labels: "above", variables: {
+  colorPrimary: "#A896FF", colorBackground: "#26262B", colorText: "#FFFFFF", colorTextSecondary: "#B4B4BC", colorTextPlaceholder: "#8B8B95",
+  colorDanger: "#FFB4A8", fontFamily: "system-ui, sans-serif", fontSizeBase: "16px", borderRadius: "14px", spacingUnit: "5px" },
+  rules: { ".Input": { border: "0", boxShadow: "none", padding: "15px 16px" }, ".Input:focus": { boxShadow: "0 0 0 2px #A896FF" }, ".Input--invalid": { boxShadow: "0 0 0 2px #FFB4A8" },
+    ".Tab": { border: "0", boxShadow: "none" }, ".Tab--selected, .Tab--selected:hover, .Tab--selected:focus": { backgroundColor: "#26262B", color: "#FFFFFF", boxShadow: "0 0 0 2px #A896FF" }, ".TabIcon--selected, .TabIcon--selected:hover": { fill: "#FFFFFF" }, ".TabLabel--selected": { color: "#FFFFFF" }, ".Block": { border: "0", boxShadow: "none" }, ".AccordionItem": { border: "0", boxShadow: "none" }, ".Label": { fontWeight: "600" } } };
+async function formulaireCarte() {
+  const moi = ++tour, plan = choix("plan");
+  actions = null; total = ""; etat = "attente"; textes();
+  try {
+    if (!boutique.page) throw Error("page");
+    const [reponse] = await Promise.all([
+      fetch(API + "/shop/session", { method: "POST", credentials: "omit", body: new URLSearchParams({ plan, language: langue }), signal: AbortSignal.timeout(60000) }),
+      window.Stripe || script(STRIPE_JS)]);
+    if (!reponse.ok) throw Error("session");
+    const { client_secret, key } = await reponse.json();
+    if (moi !== tour) return;
+    const paiement = window.Stripe(key, { locale: langue }).initCheckoutElementsSdk({ clientSecret: client_secret, elementsOptions: { appearance: APPARENCE } });
+    const charge = await paiement.loadActions();
+    if (moi !== tour) return;
+    if (charge.type !== "success") throw Error("actions");
+    /* Le montant du bouton vient de Stripe : c'est celui qui sera débité. */
+    const session = charge.actions.getSession();
+    if (session.total.total.minorUnitsAmount !== FORMULES[plan].prix || session.currency !== "usd") throw Error("prix");
+    total = session.total.total.amount;
+    $("carte").replaceChildren();
+    const element = paiement.createPaymentElement({ layout: "tabs" });
+    element.on("loaderror", () => { if (moi === tour) { etat = "secours"; textes(); } });
+    element.mount("#carte");
+    actions = charge.actions; etat = "pret"; textes();
+  } catch { if (moi === tour) { etat = "secours"; textes(); } }
+}
+async function payerCarte(email) {
+  const resultat = await actions.confirm({ email });
+  if (resultat.type === "error") dire(resultat.error.message, resultat.error.message);
+}
+
+/* ---------- PayPal et crypto ---------- */
+async function payerPasse(email) {
+  const o = boutique.passes, plan = choix("plan"), [productId, variantId] = o.variants[plan];
+  const lien = o.url + "/checkout-link?" + new URLSearchParams({ "cart[0][productId]": productId, "cart[0][variantId]": variantId, "cart[0][quantity]": 1, currency: "USD", email });
+  try {
+    /* Pas de cookie de suivi : le site n'en pose aucun. */
+    window.sellAuthConfig = { attributionCapture: false, affiliateCapture: false };
+    if (!window.sellAuth) await script(SELLAUTH_JS);
+    window.sellAuth.open({ shopId: o.shop, shopUrl: o.url, cart: [{ productId, variantId, quantity: 1 }], theme: "dark", skipCart: true, currency: "USD", email, locale: langue });
+  } catch { location.href = lien; }
+}
+
+$("payer").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (occupe || $("valider").disabled) return;
+  const champ = $("courriel"), email = champ.value.trim(), passe = choix("moyen") === "passe", bon = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  champ.setAttribute("aria-invalid", String(!bon)); $("courriel-aide").hidden = bon;
+  $("courriel-aide").textContent = dit("Écris une adresse e-mail valide : ta clé y sera envoyée.", "Enter a valid email address: your key will be sent there.");
+  if (!bon) { champ.focus(); return; }
+  if (!$("accord").checked) { dire("Coche la case des conditions de vente pour continuer.", "Tick the terms of sale box to continue."); $("accord").focus(); return; }
+  erreur = null; occupe = true; textes();
+  try {
+    if (passe) await payerPasse(email);
+    else if (etat === "secours") { $("secours").submit(); return; }
+    else await payerCarte(email);
+  } catch { dire("Le paiement n’a pas pu démarrer. Rien n’a été débité. Réessaie.", "The payment could not start. Nothing was charged. Try again."); }
+  occupe = false; textes();
+});
+$("courriel").addEventListener("input", () => { if ($("courriel").getAttribute("aria-invalid") === "true") { $("courriel").setAttribute("aria-invalid", "false"); $("courriel-aide").hidden = true; } });
+$("accord").addEventListener("change", () => dire());
+radios("plan").forEach(r => r.addEventListener("change", () => {
+  const u = new URL(location.href); u.searchParams.set("plan", r.value); try { history.replaceState(null, "", u); } catch {}
+  dire(); if (boutique && etat !== "ferme") formulaireCarte();
+}));
+radios("moyen").forEach(r => r.addEventListener("change", () => dire()));
+addEventListener("pageshow", e => { if (e.persisted) { occupe = false; textes(); } });
+
+/* ---------- Retour après le paiement ---------- */
+function montrer() {
+  const T = {
+    paye: ["Paiement reçu. Merci !", "Payment received. Thank you!", "Ta clé arrive par e-mail d’ici quelques minutes. Regarde aussi tes spams. En attendant, installe DustFX.", "Your key arrives by email within a few minutes. Check your spam folder too. Meanwhile, install DustFX."],
+    encours: ["Paiement en cours", "Payment in progress", "Ta banque n’a pas encore confirmé. Ta clé partira par e-mail dès que ce sera fait. Ne paie pas une deuxième fois.", "Your bank has not confirmed yet. Your key will be emailed as soon as it does. Do not pay a second time."],
+    rate: ["Paiement non terminé", "Payment not completed", "Rien n’a été débité. Tu peux réessayer ou choisir un autre moyen de paiement.", "Nothing was charged. You can try again or pick another payment method."],
+    inconnu: ["On vérifie ton paiement", "Checking your payment", "Si ton paiement est passé, ta clé arrivera par e-mail. Sans nouvelle dans 15 minutes, écris-nous sur Discord avant de repayer.", "If your payment went through, your key will arrive by email. If you hear nothing within 15 minutes, message us on Discord before paying again."]
+  }[bilan], b = $("resultat-action");
+  $("resultat-titre").textContent = dit(T[0], T[1]); $("resultat-texte").textContent = dit(T[2], T[3]);
+  b.href = bilan === "rate" ? `checkout.html?plan=${choix("plan")}&lang=${langue}` : INSTALLEUR;
+  b.textContent = bilan === "rate" ? dit("Réessayer", "Try again") : dit("Télécharger pour Windows", "Download for Windows");
+}
+function conclure(r) { bilan = r; $("caisse").hidden = $("titre-caisse").hidden = true; $("resultat").hidden = false; montrer(); $("resultat-titre").focus({ preventScroll: true }); }
+
+async function demarrer() {
+  const paye = demandes.get("paid");
+  if (paye) {
+    try {
+      const r = await fetch(API + "/shop/session?" + new URLSearchParams({ id: paye }), { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(60000) });
+      if (!r.ok) throw 0;
+      const s = await r.json();
+      return conclure(s.paid ? "paye" : s.complete ? "encours" : "rate");
+    } catch { return conclure("inconnu"); }
+  }
+  try {
+    const r = await fetch(API + "/shop/status", { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(90000) }), s = r.ok ? await r.json() : null;
+    /* Les prix affichés doivent être ceux que le serveur vend. */
+    if (!s || s.currency !== "usd" || !s.plans || Object.keys(FORMULES).some(f => s.plans[f] !== FORMULES[f].prix)) throw 0;
+    const p = s.passes, valide = p && /^https:\/\/[a-z0-9-]+\.mysellauth\.com$/.test(p.url) && Object.keys(FORMULES).every(f => Array.isArray(p.variants?.[f]));
+    boutique = { page: s.page === true, passes: valide ? p : null };
+    $("moyens").hidden = !boutique.passes;
+    if (boutique.passes && demandes.get("pay") === "pass") radios("moyen")[1].checked = true;
+    await formulaireCarte();
+  } catch { etat = "ferme"; dire("La boutique ne répond pas. Réessaie dans une minute.", "The store is not answering. Try again in a minute."); }
+}
+apresTraduction.push(textes);
+traduire();
+demarrer();

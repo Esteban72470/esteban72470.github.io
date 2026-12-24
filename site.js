@@ -149,18 +149,15 @@ $("onde").innerHTML = Array.from({ length: 34 }, (_, i) => { const h = Math.abs(
 document.addEventListener("DOMContentLoaded", () => {
   const API = "https://dataky-fx-commercial.onrender.com", FORMULES = { plus: 990, pro: 1990 };
   const M = {
-    fr: { wait: "Connexion à la boutique…", local: "Le paiement s’active quand la page est en ligne.", ready: "Paiement sécurisé par Stripe.", cancelled: "Paiement annulé. Tu peux reprendre quand tu veux.", pending: "Merci. Ta clé sera envoyée par e-⁠mail dès confirmation du paiement.", unavailable: "Le paiement est temporairement indisponible. Réessaie dans quelques minutes.", sandbox: "Paiement de test. Aucune somme réelle ne sera débitée." },
-    en: { wait: "Connecting to the store…", local: "Checkout turns on once the page is online.", ready: "Secure payment by Stripe.", cancelled: "Checkout cancelled. You can try again at any time.", pending: "Thanks. We will email your key when the payment is confirmed.", unavailable: "Checkout is temporarily unavailable. Try again in a few minutes.", sandbox: "Test checkout. No real money will be charged." }
+    fr: { wait: "Connexion à la boutique…", local: "Le paiement s’active quand la page est en ligne.", ready: "Paiement sécurisé par carte.", passes: "Carte chaque mois, ou PayPal et crypto pour 30 jours.", cancelled: "Paiement annulé. Tu peux reprendre quand tu veux.", pending: "Merci. Ta clé sera envoyée par e-⁠mail dès confirmation du paiement.", unavailable: "Le paiement est temporairement indisponible. Réessaie dans quelques minutes.", sandbox: "Paiement de test. Aucune somme réelle ne sera débitée." },
+    en: { wait: "Connecting to the store…", local: "Checkout turns on once the page is online.", ready: "Secure card payment.", passes: "Card every month, or PayPal and crypto for 30 days.", cancelled: "Checkout cancelled. You can try again at any time.", pending: "Thanks. We will email your key when the payment is confirmed.", unavailable: "Checkout is temporarily unavailable. Try again in a few minutes.", sandbox: "Test checkout. No real money will be charged." }
   };
   const resultat = new URLSearchParams(location.search).get("checkout"), formulaires = document.querySelectorAll(".souscrire");
   let mode = "", boutique = "wait";
-  const activer = oui => formulaires.forEach(f => { f.querySelector("button").disabled = !oui; });
   function textes() {
-    formulaires.forEach(f => { f.elements.language.value = langue; });
+    formulaires.forEach(f => { f.elements.lang.value = langue; });
     $("checkout-status").textContent = M[langue][["cancelled", "pending", "unavailable"].includes(resultat) ? resultat : mode === "test" ? "sandbox" : mode ? "ready" : boutique];
   }
-  formulaires.forEach(f => f.addEventListener("submit", () => activer(false)));
-  addEventListener("pageshow", () => activer(mode));
   $("join-paid").hidden = resultat !== "pending";
   const portail = (window.DATAKY_SHOP || {}).portail || "";
   if (/^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9]+$/.test(portail)) { $("portail").href = portail; $("portail").hidden = false; }
@@ -168,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (s && /^[0-9]{17,20}$/.test(s.vouch)) $("vouch").href = `https://discord.com/channels/${/^[0-9]{17,20}$/.test(s.guild) ? s.guild : "1585522822514614324"}/${s.vouch}`;
     /* Les prix affichés doivent être ceux que le serveur vend. */
     if (!s || !["test", "live"].includes(s.mode) || s.currency !== "usd" || !s.plans || Object.keys(FORMULES).some(f => s.plans[f] !== FORMULES[f])) throw 0;
-    mode = s.mode; activer(true); textes();
+    mode = s.mode; if (s.passes) for (const l of ["fr", "en"]) M[l].ready = M[l].passes; textes();
   }).catch(() => { boutique = location.protocol === "file:" ? "local" : "unavailable"; textes(); });
   apresTraduction.push(textes); textes();
 
