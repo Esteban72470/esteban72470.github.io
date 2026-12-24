@@ -1,5 +1,6 @@
 "use strict";
 /* Paiement sur le site. Carte : formulaire Stripe à nos couleurs, abonnement mensuel. PayPal et crypto : passe de 30 jours par SellAuth.
+   Lien privé (?offer=…) : prix et formule choisis par le vendeur, payés une seule fois.
    Si le formulaire ne peut pas s'afficher, le bouton mène à la page hébergée par Stripe : on peut toujours payer. */
 const $ = id => document.getElementById(id);
 const API = "https://dataky-fx-commercial.onrender.com";
@@ -14,6 +15,8 @@ const argent = cents => langue === "fr" ? (cents / 100).toLocaleString("fr-FR", 
 const radios = nom => [...document.querySelectorAll(`input[name=${nom}]`)];
 const choix = nom => radios(nom).find(r => r.checked).value;
 
+const LIEN = demandes.get("offer"); /* lien de paiement privé */
+let offre = null;          /* réponse de /shop/offer */
 let boutique = null;       /* réponse de /shop/status */
 let etat = "attente";      /* attente, pret, secours, ferme */
 let actions = null, total = "", tour = 0, occupe = false, erreur = null, bilan = null;
@@ -25,8 +28,19 @@ function script(src) {
 }
 function dire(fr, en) { erreur = fr ? [fr, en] : null; textes(); if (erreur) $("erreur").scrollIntoView({ block: "nearest" }); }
 
+/* Le récapitulatif d'un lien privé. */
+function textesOffre() {
+  const f = FORMULES[offre.plan], jours = offre.days;
+  $("recap-nom").textContent = "DustFX " + (f ? (offre.plan === "pro" ? "Pro" : "Plus") : dit("Illimité", "Unlimited"));
+  $("recap-prix").textContent = argent(offre.amount);
+  $("recap-periode").textContent = dit("USD, une seule fois", "USD, one time");
+  $("recap-quota").textContent = f ? dit(`${nombre(f.requetes)} requêtes par semaine`, `${nombre(f.requetes)} requests per week`) : dit("Requêtes illimitées", "Unlimited requests");
+  if (f) $("recap-effets").textContent = dit(`Environ ${f.effets} gros effets`, `About ${f.effets} large effects`);
+  $("ligne-effets").hidden = !f;
+  $("recap-fin").textContent = jours ? dit(`${jours} jour${jours > 1 ? "s" : ""} dès l’activation, sans renouvellement`, `${jours} day${jours > 1 ? "s" : ""} from activation, no renewal`) : dit("À vie, sans abonnement", "Lifetime, no subscription");
+}
 function textes() {
-  const plan = choix("plan"), f = FORMULES[plan], passe = choix("moyen") === "passe", jours = boutique?.passes?.days || 30;
+  const plan = choix("plan"), f = offre?.amount ? { ...FORMULES.plus, prix: offre.amount } : FORMULES[plan], passe = choix("moyen") === "passe", jours = boutique?.passes?.days || 30;
   document.title = dit("Paiement", "Checkout") + " | DustFX";
   $("recap-nom").textContent = "DustFX " + (plan === "pro" ? "Pro" : "Plus");
   $("recap-prix").textContent = argent(f.prix);
@@ -34,6 +48,7 @@ function textes() {
   $("recap-quota").textContent = dit(`${nombre(f.requetes)} requêtes par semaine`, `${nombre(f.requetes)} requests per week`);
   $("recap-effets").textContent = dit(`Environ ${f.effets} gros effets`, `About ${f.effets} large effects`);
   $("recap-fin").textContent = passe ? dit("Aucun renouvellement automatique", "No automatic renewal") : dit("Renouvelé chaque mois, résiliable quand tu veux", "Renews every month, cancel anytime");
+  if (offre?.amount) textesOffre();
   $("carte-zone").hidden = passe || etat === "secours" || etat === "ferme";
   $("passe-info").hidden = !passe && etat !== "secours";
   $("passe-info").textContent = passe
@@ -42,11 +57,12 @@ function textes() {
     : dit("Tu termines sur la page sécurisée de Stripe.", "You finish on Stripe’s secure page.");
   const montant = passe ? argent(f.prix) : (total && langue === "en" ? total : argent(f.prix));
   $("valider").textContent = occupe ? dit("Un instant…", "One moment…") : etat === "attente" && !passe ? dit("Connexion à la boutique…", "Connecting to the store…")
-    : passe || etat === "secours" ? dit(`Continuer · ${montant}`, `Continue · ${montant}`) : dit(`Payer ${montant} par mois`, `Pay ${montant} per month`);
+    : passe || etat === "secours" ? dit(`Continuer · ${montant}`, `Continue · ${montant}`) : offre ? dit(`Payer ${montant}`, `Pay ${montant}`) : dit(`Payer ${montant} par mois`, `Pay ${montant} per month`);
   $("valider").disabled = occupe || etat === "ferme" || etat === "attente" && !passe;
   $("securite").textContent = passe ? dit("Paiement géré par SellAuth.", "Payment handled by SellAuth.") : dit("Paiement sécurisé par Stripe. Nous ne voyons jamais ta carte.", "Secure payment by Stripe. We never see your card.");
   $("erreur").hidden = !erreur; $("erreur").textContent = erreur ? dit(...erreur) : "";
   $("secours").elements.language.value = langue; $("secours").elements.plan.value = plan;
+  if (offre) { const s = $("secours"); s.action = API + "/shop/offer"; s.elements.plan.disabled = true; s.elements.offer.disabled = false; s.elements.offer.value = LIEN; }
   if (bilan) montrer();
 }
 
@@ -62,8 +78,9 @@ async function formulaireCarte() {
   try {
     if (!boutique.page) throw Error("page");
     const [reponse] = await Promise.all([
-      fetch(API + "/shop/session", { method: "POST", credentials: "omit", body: new URLSearchParams({ plan, language: langue }), signal: AbortSignal.timeout(60000) }),
+      fetch(API + "/shop/session", { method: "POST", credentials: "omit", body: new URLSearchParams({ ...(offre ? { offer: LIEN } : { plan }), language: langue }), signal: AbortSignal.timeout(60000) }),
       window.Stripe || script(STRIPE_JS)]);
+    if (offre && reponse.status === 409) { const { error } = await reponse.json(); return conclure(error === "paid" ? "utilise" : "annule"); }
     if (!reponse.ok) throw Error("session");
     const { client_secret, key } = await reponse.json();
     if (moi !== tour) return;
@@ -73,7 +90,7 @@ async function formulaireCarte() {
     if (charge.type !== "success") throw Error("actions");
     /* Le montant du bouton vient de Stripe : c'est celui qui sera débité. */
     const session = charge.actions.getSession();
-    if (session.total.total.minorUnitsAmount !== FORMULES[plan].prix || session.currency !== "usd") throw Error("prix");
+    if (session.total.total.minorUnitsAmount !== (offre ? offre.amount : FORMULES[plan].prix) || session.currency !== "usd") throw Error("prix");
     total = session.total.total.amount;
     $("carte").replaceChildren();
     const element = paiement.createPaymentElement({ layout: "tabs" });
@@ -130,10 +147,13 @@ function montrer() {
     paye: ["Paiement reçu. Merci !", "Payment received. Thank you!", "Ta clé arrive par e-mail d’ici quelques minutes. Regarde aussi tes spams. En attendant, installe DustFX.", "Your key arrives by email within a few minutes. Check your spam folder too. Meanwhile, install DustFX."],
     encours: ["Paiement en cours", "Payment in progress", "Ta banque n’a pas encore confirmé. Ta clé partira par e-mail dès que ce sera fait. Ne paie pas une deuxième fois.", "Your bank has not confirmed yet. Your key will be emailed as soon as it does. Do not pay a second time."],
     rate: ["Paiement non terminé", "Payment not completed", "Rien n’a été débité. Tu peux réessayer ou choisir un autre moyen de paiement.", "Nothing was charged. You can try again or pick another payment method."],
-    inconnu: ["On vérifie ton paiement", "Checking your payment", "Si ton paiement est passé, ta clé arrivera par e-mail. Sans nouvelle dans 15 minutes, écris-nous sur Discord avant de repayer.", "If your payment went through, your key will arrive by email. If you hear nothing within 15 minutes, message us on Discord before paying again."]
+    inconnu: ["On vérifie ton paiement", "Checking your payment", "Si ton paiement est passé, ta clé arrivera par e-mail. Sans nouvelle dans 15 minutes, écris-nous sur Discord avant de repayer.", "If your payment went through, your key will arrive by email. If you hear nothing within 15 minutes, message us on Discord before paying again."],
+    utilise: ["Ce lien a déjà servi", "This link was already used", "Son paiement est passé ou en cours. La clé arrive par e-mail : regarde aussi tes spams. Un souci ? Écris-nous sur Discord.", "Its payment went through or is in progress. The key arrives by email: check your spam folder too. A problem? Message us on Discord."],
+    annule: ["Ce lien n’est plus valable", "This link is no longer valid", "Demande un nouveau lien à la personne qui te l’a envoyé.", "Ask the person who sent it to you for a new one."]
   }[bilan], b = $("resultat-action");
   $("resultat-titre").textContent = dit(T[0], T[1]); $("resultat-texte").textContent = dit(T[2], T[3]);
-  b.href = bilan === "rate" ? `checkout.html?plan=${choix("plan")}&lang=${langue}` : INSTALLEUR;
+  b.hidden = bilan === "annule";
+  b.href = bilan === "rate" ? `checkout.html?${LIEN ? new URLSearchParams({ offer: LIEN }) : "plan=" + choix("plan")}&lang=${langue}` : INSTALLEUR;
   b.textContent = bilan === "rate" ? dit("Réessayer", "Try again") : dit("Télécharger pour Windows", "Download for Windows");
 }
 function conclure(r) { bilan = r; $("caisse").hidden = $("titre-caisse").hidden = true; $("resultat").hidden = false; montrer(); $("resultat-titre").focus({ preventScroll: true }); }
@@ -148,6 +168,18 @@ async function demarrer() {
       return conclure(s.paid ? "paye" : s.complete ? "encours" : "rate");
     } catch { return conclure("inconnu"); }
   }
+  if (LIEN) {
+    try {
+      const r = await fetch(API + "/shop/offer?" + new URLSearchParams({ id: LIEN }), { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(90000) });
+      if (!r.ok) throw 0;
+      const o = await r.json();
+      if (o.state !== "open") return conclure(o.state === "paid" ? "utilise" : "annule");
+      if (o.currency !== "usd" || !(o.amount > 0)) throw 0;
+      offre = o; boutique = { page: true, passes: null };
+      $("formules").hidden = true; $("recap-nom").classList.remove("invisible"); $("caisse").classList.remove("en-attente");
+      return formulaireCarte();
+    } catch { etat = "ferme"; return dire("La boutique ne répond pas. Réessaie dans une minute.", "The store is not answering. Try again in a minute."); }
+  }
   try {
     const r = await fetch(API + "/shop/status", { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(90000) }), s = r.ok ? await r.json() : null;
     /* Les prix affichés doivent être ceux que le serveur vend. */
@@ -160,5 +192,7 @@ async function demarrer() {
   } catch { etat = "ferme"; dire("La boutique ne répond pas. Réessaie dans une minute.", "The store is not answering. Try again in a minute."); }
 }
 apresTraduction.push(textes);
+/* Jamais le prix des formules publiques, même un instant, sur un lien privé. */
+if (LIEN) $("caisse").classList.add("en-attente");
 traduire();
 demarrer();

@@ -28,14 +28,14 @@
 <h1 id="titre-caisse" class="caisse-titre" data-fr="Paiement" data-en="Checkout">Checkout</h1>
 <div class="caisse-grille" id="caisse">
 <section class="panneau violet recap" aria-labelledby="recap-nom">
-<fieldset class="bascule"><legend class="invisible" data-fr="Formule" data-en="Plan">Plan</legend>
+<fieldset class="bascule" id="formules"><legend class="invisible" data-fr="Formule" data-en="Plan">Plan</legend>
 <label><input type="radio" name="plan" value="plus" checked><span>Plus</span></label>
 <label><input type="radio" name="plan" value="pro"><span>Pro</span></label></fieldset>
-<h2 class="invisible" id="recap-nom">DustFX Plus</h2>
+<h2 class="invisible recap-nom" id="recap-nom">DustFX Plus</h2>
 <p class="prix"><span id="recap-prix">$9.90</span> <span class="devise" id="recap-periode">USD per month</span></p>
 <ul class="faits colonne">
 <li><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.500l3.500 3.500 7.500-8"/></svg><span id="recap-quota"></span></li>
-<li><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.500l3.500 3.500 7.500-8"/></svg><span id="recap-effets"></span></li>
+<li id="ligne-effets"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.500l3.500 3.500 7.500-8"/></svg><span id="recap-effets"></span></li>
 <li><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.500l3.500 3.500 7.500-8"/></svg><span data-fr="Clé pour 1 PC Windows" data-en="Key for 1 Windows PC">Key for 1 Windows PC</span></li>
 <li><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.500l3.500 3.500 7.500-8"/></svg><span id="recap-fin"></span></li>
 </ul>
@@ -59,7 +59,7 @@
 <h2 id="resultat-titre" tabindex="-1"></h2><p class="chapo" id="resultat-texte"></p>
 <div class="actions"><a class="bouton blanc" id="resultat-action" href="#"></a><a class="bouton gris" href="https://discord.gg/jjjh46dxhR" data-discord target="_blank" rel="noopener" data-fr="Rejoindre le Discord" data-en="Join the Discord">Join the Discord</a></div>
 </section>
-<form id="secours" method="post" action="https://dataky-fx-commercial.onrender.com/shop/subscribe" hidden><input type="hidden" name="language"><input type="hidden" name="plan"></form>
+<form id="secours" method="post" action="https://dataky-fx-commercial.onrender.com/shop/subscribe" hidden><input type="hidden" name="language"><input type="hidden" name="plan"><input type="hidden" name="offer" disabled></form>
 </div>
 </main>
 <footer class="pied">
