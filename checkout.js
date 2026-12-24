@@ -42,6 +42,7 @@ function textesOffre() {
 function textes() {
   const plan = choix("plan"), f = offre?.amount ? { ...FORMULES.plus, prix: offre.amount } : FORMULES[plan], passe = choix("moyen") === "passe", jours = boutique?.passes?.days || 30;
   document.title = dit("Paiement", "Checkout") + " | DustFX";
+  $("courriel").placeholder = dit("toi@exemple.com", "you@example.com");
   $("recap-nom").textContent = "DustFX " + (plan === "pro" ? "Pro" : "Plus");
   $("recap-prix").textContent = argent(f.prix);
   $("recap-periode").textContent = passe ? dit(`USD pour ${jours} jours`, `USD for ${jours} days`) : dit("USD par mois", "USD per month");
