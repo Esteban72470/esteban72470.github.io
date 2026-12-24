@@ -217,6 +217,7 @@ h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
 .aide-liens{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}.aide-liens a{padding:6px 0;font-weight:600}
 .aide-bulle.attente{color:var(--gris)}.aide-bulle.attente::after{content:"…"}
 .aide-idees{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:4px}
+.aide-idees small{margin:4px 0 2px 4px;color:var(--gris);font-size:13px}
 .aide-idees button{min-height:44px;padding:9px 16px;border:0;border-radius:16px;background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-size:15px;line-height:1.35;text-align:left}.aide-idees button:hover{background:rgba(255,255,255,.07)}
 .aide form{display:flex;align-items:flex-end;gap:8px;margin:0 14px;padding:6px;border-radius:20px;background:#2A2A2F}.aide form:focus-within{outline:2px solid var(--clair)}
 .aide textarea{flex:1;min-width:0;height:44px;padding:10px 12px;border:0;outline:0;background:none;resize:none;font-size:16px;line-height:1.5}.aide textarea::placeholder{color:var(--gris);opacity:1}

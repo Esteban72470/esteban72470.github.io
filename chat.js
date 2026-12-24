@@ -9,30 +9,33 @@
       note: "Assistant automatique, il peut se tromper. Ne partage jamais ta clé.", bonjour: "Salut ! Je peux t’aider à choisir une formule, à installer DustFX ou à trouver de l’aide.",
       ia: "Réponse par IA", faq: "Réponse de la FAQ", attente: "Je réfléchis", reveil: "Le serveur se réveille, encore quelques secondes",
       cle: "On dirait une clé de licence. Je ne l’ai pas envoyée : garde-la pour toi.", hors: "Je peux seulement t’aider sur DustFX et tes effets Roblox.",
-      rien: "Je n’ai pas la réponse à cette question. L’équipe peut t’aider dans un ticket sur Discord ou avec le formulaire de contact.", trop: "Tu vas vite ! Attends quelques minutes avant ta prochaine question.",
+      voir: "Voir sur la page", aussi: "Voir aussi", essaie: "Tu peux aussi me demander",
+      rien: "Je n’ai pas la réponse à cette question. Essaie avec d’autres mots, ou demande à l’équipe.", trop: "Tu vas vite ! Attends quelques minutes avant ta prochaine question.",
       discord: "Ouvrir Discord", contact: "Écrire à l’équipe" },
     en: { ouvrir: "Got a question?", titre: "DustFX assistant", fermer: "Close the assistant", champ: "Type your question", envoyer: "Send",
       note: "Automatic assistant, it can be wrong. Never share your key.", bonjour: "Hi! I can help you pick a plan, install DustFX or find support.",
       ia: "AI answer", faq: "From the FAQ", attente: "Thinking", reveil: "The server is waking up, a few more seconds",
       cle: "That looks like a license key. I did not send it: keep it to yourself.", hors: "I can only help with DustFX and your Roblox effects.",
-      rien: "I do not have the answer to that one. The team can help in a Discord ticket or through the contact form.", trop: "That was quick! Wait a few minutes before your next question.",
+      voir: "See more", aussi: "See also", essaie: "You can also ask me",
+      rien: "I do not have the answer to that one. Try other words, or ask the team.", trop: "That was quick! Wait a few minutes before your next question.",
       discord: "Open Discord", contact: "Contact the team" }
   };
-  const t = cle => T[langue][cle], texte = n => n ? n.dataset[langue] || n.textContent : "";
+  const t = (cle, l = langue) => T[l][cle], texte = (n, l) => n ? n.dataset[l] || n.textContent : "";
   /* « Une question ? » ne laisse jamais le signe seul à la ligne. */
   const colle = s => s.replace(/ ([?!:;»])/g, "\u00a0$1");
-  const plat = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ");
 
-  /* La FAQ est lue dans la page : une seule version des réponses. data-mots contient des débuts de mots. */
-  const fiches = [...document.querySelectorAll("[data-mots]")].map(n => n.matches("details")
-    ? { mots: n.dataset.mots.split(" "), question: () => texte(n.querySelector("summary span")), reponse: () => texte(n.querySelector("p")), lien: n.dataset.lien }
-    : { mots: n.dataset.mots.split(" "), question: () => langue === "fr" ? n.dataset.questionFr : n.dataset.questionEn, lien: n.dataset.lien,
-        reponse: () => n.matches(".offres") ? [...n.querySelectorAll(".offre")].map(o => `${texte(o.querySelector("h3"))} : ${texte(o.querySelector(".prix span"))} (${texte(o.querySelector(".faits span"))}).`).join("\n").replace(/ : /g, langue === "fr" ? " : " : ": ") : texte(n) });
-  function chercher(question) {
-    const mots = plat(question).split(/[^a-z0-9]+/).filter(Boolean); let mieux = null, note = 0;
-    for (const f of fiches) { const n = f.mots.filter(d => mots.some(m => m.startsWith(d))).length; if (n > note) { note = n; mieux = f; } }
-    return mieux;
-  }
+  /* Les fiches de reponses.js, puis la FAQ et les prix lus dans la page : une seule version de ces réponses. */
+  const place = l => l === "fr" ? 0 : 1;
+  const fiches = [...Reponses.FICHES.map(f => ({ m: f.m, id: f.id, humeur: f.h, question: l => f.q ? f.q[place(l)] : "", reponse: l => f.r[place(l)],
+      liens: l => [...(f.l ? [[f.l, f.t ? f.t[place(l)] : t("voir", l)]] : []), ...(f.a ? aide(l) : [])] })),
+    ...[...document.querySelectorAll("[data-mots]")].map(n => {
+      const liens = l => n.dataset.lien ? [[n.dataset.lien, t("voir", l)]] : [];
+      if (n.matches("details")) return { m: n.dataset.mots, id: "", liens, question: l => texte(n.querySelector("summary span"), l), reponse: l => texte(n.querySelector("p"), l) };
+      if (n.matches(".offres")) return { m: n.dataset.mots, id: "prix", liens, question: l => l === "fr" ? n.dataset.questionFr : n.dataset.questionEn,
+        reponse: l => [...n.querySelectorAll(".offre")].map(o => `${texte(o.querySelector("h3"), l)}${l === "fr" ? " : " : ": "}${texte(o.querySelector(".prix span"), l)} (${texte(o.querySelector(".faits span"), l)}).`).join("\n") };
+      return { m: n.dataset.mots, id: "", liens, question: () => "", reponse: l => texte(n, l) };
+    })];
+  const parId = id => fiches.find(f => f.id === id);
 
   const boite = document.createElement("div"); boite.className = "aide";
   boite.innerHTML = `<button type="button" class="aide-bouton" aria-expanded="false" aria-controls="aide"><span class="aide-perso"></span><span class="aide-texte"></span></button>
@@ -63,11 +66,23 @@
     if (source) { const s = document.createElement("small"); s.textContent = source; p.append(s); }
     fil.append(p); fil.scrollTop = qui === "moi" ? fil.scrollHeight : Math.min(fil.scrollHeight, p.offsetTop - 60); return p;
   }
-  const aide = () => [[discord, t("discord")], ["#support", t("contact")]];
-  function depuisFaq(question) {
-    const f = chercher(question);
-    if (f) bulle("elle", f.reponse(), t("faq"), f.lien ? [[f.lien, langue === "fr" ? "Voir sur la page" : "See on the page"]] : []); else bulle("elle", t("rien"), "", aide());
-    return Boolean(f);
+  const aide = (l = langue) => [[discord, t("discord", l)], ["#support", t("contact", l)]];
+  const effacerIdees = () => fil.querySelectorAll(".aide-idees").forEach(n => n.remove());
+  function idees(liste, l, titre) {
+    effacerIdees(); if (!liste.length) return; const d = document.createElement("div"); d.className = "aide-idees";
+    if (titre) { const s = document.createElement("small"); s.textContent = titre; d.append(s); }
+    liste.forEach(f => { const b = document.createElement("button"); b.type = "button"; b.textContent = colle(f.question(l)); b.addEventListener("click", () => { if (occupe) return; effacerIdees(); bulle("moi", f.question(l)); repondre(f, l); perso.un("parle", 1600); if (matchMedia("(pointer: fine)").matches) champ.focus({ preventScroll: true }); }); d.append(b); });
+    fil.append(d);
+  }
+  const repondre = (f, l) => bulle("elle", f.reponse(l), f.humeur ? "" : t("faq", l), f.liens(l).map(([adresse, libelle]) => [/^\w+\.html$/.test(adresse) ? adresse + "?lang=" + l : adresse, libelle]));
+  function depuisFaq(question, l) {
+    const trouve = Reponses.chercher(question, fiches), tete = trouve[0];
+    if (!tete) { bulle("elle", t("rien", l), "", aide(l)); idees(["quoi", "prix", "installer"].map(parId), l, t("essaie", l)); return false; }
+    /* « Bonjour, combien ça coûte ? » : la vraie question passe avant la politesse. */
+    const choix = tete.f.humeur === 1 && trouve.find(x => !x.f.humeur && x.note >= 1.2) || tete; repondre(choix.f, l);
+    if (choix.f.humeur) idees(["quoi", "prix", "installer"].map(parId), l, t("essaie", l));
+    else idees(trouve.filter(x => x !== choix && x.f.question(l) && x.note >= Math.max(1.4, choix.note * .55)).slice(0, 2).map(x => x.f), l, t("aussi", l));
+    return true;
   }
   async function demander(question) {
     const r = await fetch(ROUTE, { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, signal: AbortSignal.timeout(60000),
@@ -78,25 +93,24 @@
   }
   async function poser(question) {
     question = question.trim().slice(0, MAX); if (!question || occupe) return;
-    if (CLE.test(question)) { bulle("elle", t("cle")); champ.value = ""; return; }
-    occupe = envoi.disabled = true; q(".aide-idees")?.remove(); bulle("moi", question); champ.value = ""; hauteur(); let ok = true;
-    if (ia) {
-      const attente = bulle("elle attente", t("attente")), lent = setTimeout(() => { attente.textContent = t("reveil"); }, 7000); perso.etat("pense");
+    const l = Reponses.langueDe(question, langue);
+    if (CLE.test(question)) { bulle("elle", t("cle", l)); champ.value = ""; return; }
+    occupe = envoi.disabled = true; effacerIdees(); bulle("moi", question); champ.value = ""; hauteur(); let ok = true;
+    try { if (ia) {
+      const attente = bulle("elle attente", t("attente", l)), lent = setTimeout(() => { attente.textContent = t("reveil", l); }, 7000); perso.etat("pense");
       try {
         const r = await demander(question); attente.remove();
-        if (r.trop) { bulle("elle", t("trop")); ok = false; }
-        else if (r.declined || !r.answer) bulle("elle", t("hors"));
-        else { bulle("elle", r.answer, t("ia")); echanges.push({ role: "user", content: question }, { role: "assistant", content: r.answer.slice(0, 4000) }); }
-      } catch { ia = false; attente.remove(); ok = depuisFaq(question); }
+        if (r.trop) { bulle("elle", t("trop", l)); ok = false; }
+        else if (r.declined || !r.answer) bulle("elle", t("hors", l));
+        else { bulle("elle", r.answer, t("ia", l)); echanges.push({ role: "user", content: question }, { role: "assistant", content: r.answer.slice(0, 4000) }); }
+      } catch { ia = false; attente.remove(); ok = depuisFaq(question, l); }
       clearTimeout(lent);
-    } else ok = depuisFaq(question);
-    perso.un(ok ? "parle" : "repos", 1600); occupe = envoi.disabled = false;
+    } else ok = depuisFaq(question, l); } finally { occupe = envoi.disabled = false; }
+    perso.un(ok ? "parle" : "repos", 1600);
   }
   function accueil() {
     if (fil.querySelector(".moi")) return;
-    fil.textContent = ""; bulle("elle", t("bonjour")); const d = document.createElement("div"); d.className = "aide-idees";
-    fiches.filter(f => f.question()).slice(0, 4).forEach(f => { const b = document.createElement("button"); b.type = "button"; b.textContent = colle(f.question()); b.addEventListener("click", () => { d.remove(); bulle("moi", f.question()); bulle("elle", f.reponse(), t("faq")); perso.un("parle", 1600); champ.focus({ preventScroll: true }); }); d.append(b); });
-    fil.append(d); fil.scrollTop = 0;
+    fil.textContent = ""; bulle("elle", t("bonjour")); idees(["quoi", "prix", "installer", "ia"].map(parId), langue); fil.scrollTop = 0;
   }
   function ouvrir(oui) {
     boite.classList.toggle("ouverte", oui); panneau.inert = !oui; bouton.inert = oui; bouton.setAttribute("aria-expanded", String(oui));
