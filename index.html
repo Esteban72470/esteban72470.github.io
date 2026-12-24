@@ -1,319 +1,305 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <link rel="canonical" href="https://dataky-fx.onrender.com/">
-  <script>
-    if (location.hostname === "esteban72470.github.io") {
-      location.replace("https://dataky-fx.onrender.com/" + location.search + location.hash);
-    }
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DataKy FX Studio is a Windows workshop for building, previewing and exporting visual effects to Roblox Studio. Try it free for 12 hours.">
-  <meta name="theme-color" content="#111216">
-  <title>DataKy FX Studio | VFX Workshop for Roblox Studio</title>
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=community1">
-  <script>document.documentElement.classList.add("js")</script>
-  <script defer src="config.js"></script>
-  <script defer src="shop.js?v=community1"></script>
-  <script defer src="gallery.js"></script>
-  <script defer src="anim.js"></script>
-  <script defer src="stats.js"></script>
+<meta charset="utf-8">
+<link rel="canonical" href="https://dataky-fx.onrender.com/">
+<script>if (location.hostname === "esteban72470.github.io") location.replace("https://dataky-fx.onrender.com/" + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DustFX is a Windows workshop for building, previewing and exporting visual effects to Roblox Studio. Try it free for 12 hours.">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:title" content="DustFX">
+<meta property="og:description" content="Build, preview and export VFX to Roblox Studio. Free for 12 hours.">
+<meta property="og:image" content="https://dataky-fx.onrender.com/assets/astra-divina.jpg">
+<meta property="og:type" content="website">
+<title>DustFX | VFX Workshop for Roblox Studio</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script defer src="stats.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#" aria-label="DataKy FX Studio"><img src="mark.svg" width="32" height="32" alt=""><span>DataKy FX <small>Studio</small></span></a>
-      <nav aria-label="Main navigation">
-        <a href="#demo" data-fr="Effets" data-en="Effects">Effects</a>
-        <a href="#nouveautes" data-fr="Nouveautés" data-en="What’s new">What’s new</a>
-        <a href="#fonctions" data-fr="Fonctions" data-en="Features">Features</a>
-        <a href="#etapes" data-fr="Comment ça marche" data-en="How it works">How it works</a>
-        <a href="#tarifs" data-fr="Tarifs" data-en="Pricing">Pricing</a>
-        <a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
-        <a href="#support" data-fr="Support" data-en="Support">Support</a>
-      </nav>
-      <button class="btn btn-ghost locale" id="locale" type="button" aria-label="Lire en français" hidden>FR</button>
-      <a class="btn btn-primary btn-sm" href="#essai" data-fr="Essai gratuit" data-en="Free trial">Free trial</a>
-    </div>
-  </header>
+<a class="saut" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Skip to content</a>
 
-  <main>
-    <section class="hero" aria-labelledby="titre">
-      <canvas class="hero-sparks" aria-hidden="true"></canvas>
-      <div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="wrap hero-inner">
-        <p class="chip"><span class="chip-dot"></span><span data-fr="Pour Roblox Studio · Windows" data-en="For Roblox Studio · Windows">For Roblox Studio · Windows</span></p>
-        <h1 id="titre" data-fr="Crée tes VFX Roblox plus vite." data-en="Build Roblox VFX, faster.">Build Roblox VFX, faster.</h1>
-        <p class="intro" data-fr="DataKy FX Studio est un atelier pour composer des particules, des faisceaux et des traînées. Prévisualise-les, règle le timing, puis exporte-les directement dans Roblox Studio." data-en="DataKy FX Studio is a workshop for building particles, beams and trails. Preview them, tune the timing, then export them straight into Roblox Studio.">DataKy FX Studio is a workshop for building particles, beams and trails. Preview them, tune the timing, then export them straight into Roblox Studio.</p>
-        <div class="actions">
-          <a class="btn btn-primary btn-lg" href="#essai" data-fr="Essayer 12 h gratuitement" data-en="Try 12 hours free">Try 12 hours free</a>
-          <a class="btn btn-secondary btn-lg" href="#achat" data-fr="Acheter · 19,90 $" data-en="Buy · $19.90">Buy · $19.90</a>
-        </div>
-        <ul class="facts">
-          <li data-fr="Achat unique" data-en="One-time purchase">One-time purchase</li>
-          <li data-fr="Export .rbxmx" data-en=".rbxmx export">.rbxmx export</li>
-          <li data-fr="Clé envoyée par e-mail" data-en="Key delivered by email">Key delivered by email</li>
-        </ul>
-      </div>
-    </section>
+<header class="tete">
+<div class="rail">
+<a class="marque" href="#haut" aria-label="DustFX"><svg width="36" height="34" viewBox="0 -4 652 608" aria-hidden="true"><g fill="#fff"><path d="M44 0H206Q222 0 222 16V134Q222 150 206 150H166Q150 150 150 166V434Q150 450 166 450H240A150 150 0 0 0 388 326Q390 312 406 312H524Q541 312 540 332A300 300 0 0 1 240 600H44Q0 600 0 556V44Q0 0 44 0Z"/><rect x="245.0" y="13.0" width="134" height="134" rx="32.2"/><rect x="393.0" y="125.0" width="106" height="106" rx="25.4"/><rect x="419.0" y="7.0" width="66" height="66" rx="15.8"/><rect x="541.0" y="89.0" width="58" height="58" rx="13.9"/><rect x="536.0" y="212.0" width="40" height="40" rx="9.6"/><rect x="530.0" y="-4.0" width="36" height="36" rx="8.6"/><rect x="628.0" y="36.0" width="24" height="24" rx="5.8"/></g></svg><span>DustFX</span></a>
+<nav class="liens" aria-label="Main navigation" data-aria-fr="Navigation principale" data-aria-en="Main navigation">
+<a href="#haut" aria-current="true" data-fr="Accueil" data-en="Home">Home</a>
+<a href="#demo" data-fr="Effets" data-en="Effects">Effects</a>
+<a href="#atelier" data-fr="Atelier" data-en="Workshop">Workshop</a>
+<a href="#nouveautes" data-fr="Nouveautés" data-en="What’s new">What’s new</a>
+<a href="#tarifs" data-fr="Tarifs" data-en="Pricing">Pricing</a>
+<a href="#support">Support</a>
+</nav>
+<div class="outils">
+<button class="langue" id="locale" type="button" hidden>FR</button>
+<a class="bouton blanc petit" href="#essai" data-fr="Essai gratuit" data-en="Free trial">Free trial</a>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+<nav aria-label="Menu">
+<a href="#demo" data-fr="Effets" data-en="Effects">Effects</a>
+<a href="#atelier" data-fr="Atelier" data-en="Workshop">Workshop</a>
+<a href="#fonctions" data-fr="Fonctions" data-en="Features">Features</a>
+<a href="#nouveautes" data-fr="Nouveautés" data-en="What’s new">What’s new</a>
+<a href="#tarifs" data-fr="Tarifs" data-en="Pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+<a href="#support">Support</a>
+</nav></details>
+</div>
+</div>
+</header>
 
-    <section class="section showcase" id="demo" aria-labelledby="titre-demo">
-      <div class="wrap">
-        <h2 id="titre-demo" class="reveal" data-fr="Des VFX de cinématique, prêts pour Roblox" data-en="Cinematic VFX, ready for Roblox">Cinematic VFX, ready for Roblox</h2>
-        <p class="section-sub reveal" data-fr="Choisis une catégorie, puis un effet. Tous ont été créés avec l’atelier." data-en="Pick a category, then an effect. Each one was made with the workshop.">Pick a category, then an effect. Each one was made with the workshop.</p>
-        <div class="fx reveal">
-          <div class="fx-tabs" role="tablist" aria-label="Effect categories">
-            <button class="fx-tab" type="button" role="tab" id="tab-slashes" aria-controls="panel-slashes" aria-selected="true"><span data-fr="Slashs" data-en="Slashes">Slashes</span> <span class="fx-count">3</span></button>
-            <button class="fx-tab" type="button" role="tab" id="tab-cinematics" aria-controls="panel-cinematics" aria-selected="false" tabindex="-1"><span data-fr="Cinématiques" data-en="Cinematics">Cinematics</span> <span class="fx-count">4</span></button>
-            <button class="fx-tab" type="button" role="tab" id="tab-explosions" aria-controls="panel-explosions" aria-selected="false" tabindex="-1"><span data-fr="Explosions" data-en="Explosions">Explosions</span> <span class="fx-count">2</span></button>
-            <button class="fx-tab" type="button" role="tab" id="tab-powers" aria-controls="panel-powers" aria-selected="false" tabindex="-1"><span data-fr="Pouvoirs et gameplay" data-en="Powers and gameplay">Powers and gameplay</span> <span class="fx-count">8</span></button>
-          </div>
-          <figure class="fx-player" id="fx-player" style="--accent:#5dff3b">
-            <video class="clip-video" id="fx-video" src="assets/limbo-slash.mp4" poster="assets/limbo-slash.jpg" autoplay muted loop playsinline preload="metadata" aria-labelledby="fx-name"></video>
-            <figcaption aria-live="polite"><strong id="fx-name" data-fr="Limbo Slash" data-en="Limbo Slash">Limbo Slash</strong><span id="fx-desc" data-fr="Enchaînement de trois coups verts et noirs, d’après un VFX de L1mboVFX" data-en="Three-hit green and black combo, after a VFX by L1mboVFX">Three-hit green and black combo, after a VFX by L1mboVFX</span></figcaption>
-          </figure>
-          <div class="fx-panels">
-            <ul class="fx-list" role="tabpanel" id="panel-slashes" aria-labelledby="tab-slashes">
-              <li><a class="fx-item" href="assets/limbo-slash.mp4" style="--accent:#5dff3b" aria-current="true"><img src="assets/limbo-slash.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Limbo Slash" data-en="Limbo Slash">Limbo Slash</strong><span data-fr="Enchaînement de trois coups verts et noirs, d’après un VFX de L1mboVFX" data-en="Three-hit green and black combo, after a VFX by L1mboVFX">Three-hit green and black combo, after a VFX by L1mboVFX</span></span></a></li>
-              <li><a class="fx-item" href="assets/sakura-slash.mp4" style="--accent:#ff7ab8"><img src="assets/sakura-slash.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Sakura Slash" data-en="Sakura Slash">Sakura Slash</strong><span data-fr="Coup d’épée et pétales de cerisier" data-en="Sword slash with cherry petals">Sword slash with cherry petals</span></span></a></li>
-              <li><a class="fx-item" href="assets/crimson-slash.mp4" style="--accent:#ff2b4a"><img src="assets/crimson-slash.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Crimson Slash" data-en="Crimson Slash">Crimson Slash</strong><span data-fr="Croissant d’énergie et impact sur le mannequin" data-en="Energy crescent and hit on the dummy">Energy crescent and hit on the dummy</span></span></a></li>
-            </ul>
-            <ul class="fx-list" role="tabpanel" id="panel-cinematics" aria-labelledby="tab-cinematics" hidden>
-              <li><a class="fx-item" href="assets/enuma-elish.mp4" style="--accent:#ff8a2b"><img src="assets/enuma-elish.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Enuma Elish" data-en="Enuma Elish">Enuma Elish</strong><span data-fr="Cinématique de 28 s : 399 objets, coupes de caméra, impact frames" data-en="28-second cinematic: 399 objects, camera cuts, impact frames">28-second cinematic: 399 objects, camera cuts, impact frames</span></span></a></li>
-              <li><a class="fx-item" href="assets/lanza-del-relampago.mp4" style="--accent:#1fe07a"><img src="assets/lanza-del-relampago.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Lanza del Relámpago" data-en="Lanza del Relámpago">Lanza del Relámpago</strong><span data-fr="Effet de 14 s : lancer, colonne de foudre et déflagration, d’après un VFX de VoxyDev" data-en="14-second effect: throw, lightning pillar and final blast, after a VFX by VoxyDev">14-second effect: throw, lightning pillar and final blast, after a VFX by VoxyDev</span></span></a></li>
-              <li><a class="fx-item" href="assets/sillage-vortex.mp4" style="--accent:#4d8dff"><img src="assets/sillage-vortex.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Sillage" data-en="Sillage">Sillage</strong><span data-fr="Effet de 20 s : orbes, flash et vortex bleu" data-en="20-second effect: orbs, flash and a blue vortex">20-second effect: orbs, flash and a blue vortex</span></span></a></li>
-              <li><a class="fx-item" href="assets/astra-divina.mp4" style="--accent:#a36bff"><img src="assets/astra-divina.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Astra Divina" data-en="Astra Divina">Astra Divina</strong><span data-fr="Invocation divine, faite avec l’atelier" data-en="Divine summon, built with the workshop">Divine summon, built with the workshop</span></span></a></li>
-            </ul>
-            <ul class="fx-list" role="tabpanel" id="panel-explosions" aria-labelledby="tab-explosions" hidden>
-              <li><a class="fx-item" href="assets/explosion-v2.mp4" style="--accent:#ff8a2b"><img src="assets/explosion-v2.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Explosion" data-en="Explosion">Explosion</strong><span data-fr="Style anime, faite entièrement dans l’atelier" data-en="Anime style, built entirely in the workshop">Anime style, built entirely in the workshop</span></span></a></li>
-              <li><a class="fx-item" href="assets/crimson-slam.mp4" style="--accent:#ff2b4a"><img src="assets/crimson-slam.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Slam cramoisi" data-en="Crimson slam">Crimson slam</strong><span data-fr="Impacts en chaîne, fissures et rayons" data-en="Chained impacts, ground cracks and beams">Chained impacts, ground cracks and beams</span></span></a></li>
-            </ul>
-            <ul class="fx-list fx-dense" role="tabpanel" id="panel-powers" aria-labelledby="tab-powers" hidden>
-              <li><a class="fx-item" href="assets/collection/ion.mp4" style="--accent:#4d8dff"><img src="assets/collection/ion.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Ion" data-en="Ion">Ion</strong><span data-fr="Aura électrique" data-en="Electric aura">Electric aura</span></span></a></li>
-              <li><a class="fx-item" href="assets/collection/impulse.mp4" style="--accent:#3fc6ff"><img src="assets/collection/impulse.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Impulse" data-en="Impulse">Impulse</strong><span data-fr="Projectile et impact" data-en="Projectile and impact">Projectile and impact</span></span></a></li>
-              <li><a class="fx-item" href="assets/collection/givre.mp4" style="--accent:#9fe3ff"><img src="assets/collection/givre.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Givre" data-en="Givre">Givre</strong><span data-fr="Cristaux de glace" data-en="Ice crystals">Ice crystals</span></span></a></li>
-              <li><a class="fx-item" href="assets/collection/fulgur.mp4" style="--accent:#b07bff"><img src="assets/collection/fulgur.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Fulgur" data-en="Fulgur">Fulgur</strong><span data-fr="Foudre ramifiée" data-en="Forked lightning">Forked lightning</span></span></a></li>
-              <li><a class="fx-item" href="assets/collection/impact.mp4" style="--accent:#ff8a2b"><img src="assets/collection/impact.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Impact" data-en="Impact">Impact</strong><span data-fr="Impact de coup" data-en="Hit impact">Hit impact</span></span></a></li>
-              <li><a class="fx-item" href="assets/collection/sillage.mp4" style="--accent:#2fe0b0"><img src="assets/collection/sillage.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Sillage" data-en="Sillage">Sillage</strong><span data-fr="Dash et traînées" data-en="Dash and trails">Dash and trails</span></span></a></li>
-              <li><a class="fx-item" href="assets/collection/essor.mp4" style="--accent:#4be37a"><img src="assets/collection/essor.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Essor" data-en="Essor">Essor</strong><span data-fr="Soin" data-en="Heal">Heal</span></span></a></li>
-              <li><a class="fx-item" href="assets/collection/prime.mp4" style="--accent:#ffc233"><img src="assets/collection/prime.jpg" width="160" height="90" loading="lazy" alt=""><span class="fx-text"><strong data-fr="Prime" data-en="Prime">Prime</strong><span data-fr="Collecte de pièce" data-en="Coin pickup">Coin pickup</span></span></a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+<main id="contenu">
+<section class="hero" id="haut" aria-labelledby="titre">
+<img class="lueur" src="assets/ui/8ad5c55f50.webp" alt="" width="1920" height="853" fetchpriority="high">
+<div class="cadre">
+<div class="accroche">
+<h1 id="titre" data-fr="Crée tes VFX Roblox plus vite" data-en="Build Roblox VFX, faster">Build Roblox VFX, faster</h1>
+<p class="chapo" data-fr="Compose, règle le timing, exporte dans Roblox Studio. Pour Windows." data-en="Build, tune the timing, export to Roblox Studio. For Windows.">Build, tune the timing, export to Roblox Studio. For Windows.</p>
+<div class="actions">
+<a class="bouton blanc" href="#essai" data-fr="Essayer 12 h gratuitement" data-en="Try 12 hours free">Try 12 hours free</a>
+<a class="bouton gris" href="#achat" data-fr="Acheter à 19,90 $" data-en="Buy for $19.90">Buy for $19.90</a>
+</div>
+</div>
+<div class="perchoir" id="etapes">
+<nav class="verre" aria-label="How it works" data-aria-fr="Comment ça marche" data-aria-en="How it works">
+<a href="#atelier"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5v16M5 13h16"/></svg><strong data-fr="Compose" data-en="Build">Build</strong><span data-fr="Pars d’une brique ou écris ta recette." data-en="Start from a block or write your own recipe.">Start from a block or write your own recipe.</span></a>
+<a href="#labo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M19 8h3M4 18h3M13 18h9"/><circle cx="16" cy="8" r="3"/><circle cx="10" cy="18" r="3"/></svg><strong data-fr="Ajuste" data-en="Tune">Tune</strong><span data-fr="Couleurs, tailles et durées, jusqu’au bon rendu." data-en="Colors, sizes and durations, until it looks right.">Colors, sizes and durations, until it looks right.</span></a>
+<a href="#fonctions"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3l9 5v10l-9 5-9-5V8zM4 8l9 5 9-5M13 13v10"/></svg><strong data-fr="Exporte" data-en="Export">Export</strong><span data-fr="Un modèle à glisser dans Studio." data-en="A model to drop into Studio.">A model to drop into Studio.</span></a>
+<a href="#nouveautes"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5-5 5M13 19h8"/></svg><strong data-fr="Avec ton IA" data-en="With your AI">With your AI</strong><span data-fr="70 outils MCP pour piloter l’atelier." data-en="70 MCP tools to drive the workshop.">70 MCP tools to drive the workshop.</span></a>
+</nav>
+<img class="perso" src="assets/ui/fcbe2f8f3a.webp" width="1040" height="660" alt="">
+</div>
+</div>
+</section>
 
-    <section class="section section-alt" id="nouveautes" aria-labelledby="titre-nouveautes">
-      <div class="wrap">
-        <p class="reveal"><span class="badge badge-blue" data-fr="Version 1.4.2" data-en="Version 1.4.2">Version 1.4.2</span></p>
-        <h2 class="reveal" id="titre-nouveautes" data-fr="Animations et maps simplifiées" data-en="Animations and maps made simple">Animations and maps made simple</h2>
-        <p class="section-sub reveal" data-fr="Décris la scène à ton IA avec une phrase : le personnage bouge, et ton effet se joue dans ta propre map Blender." data-en="Describe the scene to your AI in one sentence: the character moves, and your effect plays inside your own Blender map.">Describe the scene to your AI in one sentence: the character moves, and your effect plays inside your own Blender map.</p>
-        <p class="section-sub reveal" data-fr="La mise à jour automatique utilise l’ancienne fenêtre. Pour retrouver la nouvelle fenêtre et les sons, relance l’installateur 1.4.2 dans le même dossier." data-en="The automatic update uses the older window. To get the new window and sound library, run the 1.4.2 installer in the same folder.">The automatic update uses the older window. To get the new window and sound library, run the 1.4.2 installer in the same folder.</p>
-        <div class="grid grid-3">
-          <article class="tile reveal">
-            <span class="icon icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z M16 9a4 4 0 0 1 0 6 M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Des sons dans tes effets" data-en="Sounds in your effects">Sounds in your effects</h3>
-            <p data-fr="2 891 sons libres de droits à écouter dans l’atelier, et 58 997 sons Roblox à chercher par nom, audibles dans Studio." data-en="2,891 royalty-free sounds you can play in the workshop, plus 58,997 Roblox sounds to search by name and hear in Studio.">2,891 royalty-free sounds you can play in the workshop, plus 58,997 Roblox sounds to search by name and hear in Studio.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Tes maps Blender" data-en="Your Blender maps">Your Blender maps</h3>
-            <p data-fr="Importe ta map ou ton arme depuis Blender et joue ton effet dedans, directement dans l’aperçu." data-en="Import your map or weapon from Blender and play your effect inside it, right in the preview.">Import your map or weapon from Blender and play your effect inside it, right in the preview.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4c4 3 10-3 14 0v14c-4-3-10 3-14 0z M5 4v17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Tissus simulés" data-en="Simulated cloth">Simulated cloth</h3>
-            <p data-fr="Capes, écharpes, drapeaux et voiles réagissent au vent et à la gravité. Le mouvement est enregistré dans l’effet." data-en="Capes, scarves, flags and veils react to wind and gravity. The motion is baked into the effect.">Capes, scarves, flags and veils react to wind and gravity. The motion is baked into the effect.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5 M12 8v7 M6 11h12 M12 15l-4 6 M12 15l4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Personnages animés" data-en="Animated characters">Animated characters</h3>
-            <p data-fr="32 mouvements prêts : courir, frapper, donner un coup d’épée, lancer un sort… Les pas sont calculés, sans Roblox Studio." data-en="32 ready-made moves: run, punch, slash, cast… Steps are worked out for you, without Roblox Studio.">32 ready-made moves: run, punch, slash, cast… Steps are worked out for you, without Roblox Studio.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3z M15 11l6-3v8l-6-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Caméra et ambiance" data-en="Camera and mood">Camera and mood</h3>
-            <p data-fr="Mouvements de caméra, flou de profondeur et brume pour tes cinématiques." data-en="Camera moves, depth of field and haze for your cinematics.">Camera moves, depth of field and haze for your cinematics.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h8v12H3z M13 6h8v12h-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Comparaison avec une vidéo" data-en="Compare with a video">Compare with a video</h3>
-            <p data-fr="Place ton effet à côté d’une vidéo de référence, aux mêmes instants, pour voir ce qui manque." data-en="Put your effect next to a reference video, at the same moments, to see what is missing.">Put your effect next to a reference video, at the same moments, to see what is missing.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="apercu" id="demo" aria-labelledby="titre-demo">
+<div class="cadre">
+<div class="colonnes">
+<div class="vue">
+<h2 class="moyen" id="titre-demo" data-fr="Des VFX de cinématique, prêts pour Roblox" data-en="Cinematic VFX, ready for Roblox">Cinematic VFX, ready for Roblox</h2>
+<figure class="scene" id="fx-player">
+<img class="ambiance" id="fx-fond" src="assets/astra-divina.jpg" alt="">
+<video id="fx-video" muted loop playsinline preload="none" aria-labelledby="fx-name"></video>
+<span class="avance" aria-hidden="true"><span id="fx-avance"></span></span>
+</figure>
+<div class="legende">
+<div aria-live="polite"><strong id="fx-name"></strong><span id="fx-desc"></span></div>
+<div class="commandes">
+<button type="button" id="fx-avant" data-aria-fr="Effet précédent" data-aria-en="Previous effect"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button>
+<button type="button" id="fx-pause" data-aria-fr="Lecture ou pause" data-aria-en="Play or pause"><svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.500v12H5zM11.500 4H15v12h-3.500z"/></svg></button>
+<button type="button" id="fx-apres" data-aria-fr="Effet suivant" data-aria-en="Next effect"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+</div>
+</div>
+</div>
+<div class="choix">
+<h2 class="moyen" data-fr="17 effets faits avec l’atelier" data-en="17 effects made with the workshop">17 effects made with the workshop</h2>
+<div class="onglets" id="fx-tabs" role="group" data-aria-fr="Catégories d’effets" data-aria-en="Effect categories"></div>
+<ul class="liste" id="fx-liste"></ul>
+</div>
+</div>
+</div>
+</section>
 
-    <section class="section" id="fonctions" aria-labelledby="titre-fonctions">
-      <div class="wrap">
-        <h2 class="reveal" id="titre-fonctions" data-fr="Tout ce qu’il faut pour tes effets" data-en="Everything your effects need">Everything your effects need</h2>
-        <p class="section-sub reveal" data-fr="Les briques que tu utilises déjà dans Studio, réunies dans un seul atelier." data-en="The building blocks you already use in Studio, in one workshop.">The building blocks you already use in Studio, in one workshop.</p>
-        <div class="grid grid-3">
-          <article class="tile reveal">
-            <span class="icon icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.2"/><circle cx="16" cy="6" r="1.6"/><circle cx="12" cy="13" r="2.6"/><circle cx="18" cy="15" r="1.8"/><circle cx="7" cy="18" r="1.5"/></svg></span>
-            <h3 data-fr="Particules, faisceaux, traînées" data-en="Particles, beams, trails">Particles, beams, trails</h3>
-            <p data-fr="Combine ParticleEmitter, Beam, Trail et lumières dans une recette modifiable." data-en="Layer ParticleEmitters, Beams, Trails and lights in one editable recipe.">Layer ParticleEmitters, Beams, Trails and lights in one editable recipe.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg></span>
-            <h3 data-fr="Aperçu image par image" data-en="Frame-by-frame preview">Frame-by-frame preview</h3>
-            <p data-fr="Regarde l’effet évoluer à côté d’un mannequin de 5 studs pour juger l’échelle." data-en="Watch the effect play out next to a 5-stud dummy to judge the scale.">Watch the effect play out next to a 5-stud dummy to judge the scale.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h6M4 17h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="7" r="2.4"/><circle cx="13" cy="12" r="2.4"/><circle cx="19" cy="17" r="2.4"/></svg></span>
-            <h3 data-fr="Réglages fins" data-en="Fine tuning">Fine tuning</h3>
-            <p data-fr="Règle le timing, l’Alpha Erosion, le Detail et le Warp de chaque émetteur." data-en="Tune timing, Alpha Erosion, Detail and Warp on every emitter.">Tune timing, Alpha Erosion, Detail and Warp on every emitter.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
-            <h3 data-fr="Export .rbxmx" data-en=".rbxmx export">.rbxmx export</h3>
-            <p data-fr="Un modèle à glisser dans Studio, avec son lecteur inclus. Prêt à jouer." data-en="A model to drop into Studio, player script included. Ready to play.">A model to drop into Studio, player script included. Ready to play.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Pont Roblox Studio" data-en="Roblox Studio bridge">Roblox Studio bridge</h3>
-            <p data-fr="Envoie l’effet dans ta scène ouverte pour le vérifier en contexte." data-en="Send the effect into your open scene to check it in context.">Send the effect into your open scene to check it in context.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 15l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Textures et meshes générés" data-en="Generated textures and meshes">Generated textures and meshes</h3>
-            <p data-fr="Crée tes textures par calques (feu, anneaux, éclairs, texte runique, flipbooks) et tes meshes VFX : dômes, tornades, piliers torsadés, ondes de choc." data-en="Build textures from layers (fire, rings, lightning, rune text, flipbooks) and VFX meshes: domes, tornadoes, twisted pillars, shockwaves.">Build textures from layers (fire, rings, lightning, rune text, flipbooks) and VFX meshes: domes, tornadoes, twisted pillars, shockwaves.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h13l5-3v14l-5-3H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Mise en scène cinématique" data-en="Cinematic staging">Cinematic staging</h3>
-            <p data-fr="Anime l’éclairage, le bloom, la secousse et les plans de caméra, avec des impact frames façon manga." data-en="Animate lighting, bloom, camera shake and camera shots, with manga-style impact frames.">Animate lighting, bloom, camera shake and camera shots, with manga-style impact frames.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 3 3 3-1-2-1-4 0-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-            <h3 data-fr="Préréglages style anime" data-en="Anime-style presets">Anime-style presets</h3>
-            <p data-fr="Disques de feu, anneaux de flammes, éclats et gerbes à bords nets, prêts à combiner." data-en="Fire discs, flame rings, shards and bursts with crisp edges, ready to combine.">Fire discs, flame rings, shards and bursts with crisp edges, ready to combine.</p>
-          </article>
-          <article class="tile reveal">
-            <span class="icon icon-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="12.5" r="1.5"/><circle cx="14.5" cy="12.5" r="1.5"/><path d="M12 7V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <h3 data-fr="70 outils MCP" data-en="70 MCP tools">70 MCP tools</h3>
-            <p data-fr="Pilote l’atelier depuis un assistant IA compatible." data-en="Drive the workshop from a compatible AI assistant.">Drive the workshop from a compatible AI assistant.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="bloc" id="atelier" aria-labelledby="titre-atelier">
+<div class="cadre">
+<a class="ecran" href="atelier.html" aria-label="Open the workshop preview" data-aria-fr="Ouvrir l’aperçu de l’atelier" data-aria-en="Open the workshop preview"><img src="assets/atelier.webp" width="2400" height="1410" alt="" loading="lazy"></a>
+<div class="entete sous">
+<h2 id="titre-atelier" data-fr="L’effet au centre, tes outils autour" data-en="The effect in the center, your tools around it">The effect in the center, your tools around it</h2>
+<div><p class="chapo" data-fr="Les panneaux se replient quand tu n’en as pas besoin. Tu règles ce que tu regardes." data-en="Panels fold away when you do not need them. You tune what you are looking at.">Panels fold away when you do not need them. You tune what you are looking at.</p>
+<a class="bouton gris" href="atelier.html" data-fr="Ouvrir le mode édition" data-en="Open edit mode">Open edit mode</a></div>
+</div>
+</div>
+</section>
 
-    <section class="section section-alt" id="etapes" aria-labelledby="titre-etapes">
-      <div class="wrap">
-        <h2 class="reveal" id="titre-etapes" data-fr="De la recette à Roblox Studio" data-en="From recipe to Roblox Studio">From recipe to Roblox Studio</h2>
-        <ol class="steps">
-          <li class="step reveal"><span class="step-num">1</span><div><h3 data-fr="Compose" data-en="Build">Build</h3><p data-fr="Pars d’une brique (flash, étincelles, onde, slash, aura…) ou écris ta recette." data-en="Start from a block (flash, sparks, shockwave, slash, aura…) or write your own recipe.">Start from a block (flash, sparks, shockwave, slash, aura…) or write your own recipe.</p></div></li>
-          <li class="step reveal"><span class="step-num">2</span><div><h3 data-fr="Ajuste" data-en="Tune">Tune</h3><p data-fr="Prévisualise et corrige couleurs, tailles et durées jusqu’au bon rendu." data-en="Preview and fix colors, sizes and durations until it looks right.">Preview and fix colors, sizes and durations until it looks right.</p></div></li>
-          <li class="step reveal"><span class="step-num">3</span><div><h3 data-fr="Exporte" data-en="Export">Export</h3><p data-fr="Glisse le modèle dans Studio ou envoie-le par le pont." data-en="Drop the model into Studio or send it through the bridge.">Drop the model into Studio or send it through the bridge.</p></div></li>
-        </ol>
-      </div>
-    </section>
+<section class="bloc" id="fonctions" aria-labelledby="titre-fonctions">
+<div class="cadre">
+<div class="entete">
+<h2 id="titre-fonctions" data-fr="Tout ce qu’il faut pour tes effets" data-en="Everything your effects need">Everything your effects need</h2>
+<p class="chapo" data-fr="Les briques que tu utilises déjà dans Studio, réunies dans un seul atelier." data-en="The building blocks you already use in Studio, in one workshop.">The building blocks you already use in Studio, in one workshop.</p>
+</div>
+<div class="essai-direct" id="labo">
+<div class="labo-vue"><canvas id="labo-toile" role="img" data-aria-fr="Onde de choc autour d’un mannequin" data-aria-en="Shockwave around a dummy"></canvas>
+<div class="labo-temps">
+<button type="button" id="labo-lire" data-aria-fr="Lecture ou pause" data-aria-en="Play or pause"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" d="M4 2l9 6-9 6z"/></svg></button>
+<div class="piste"><span class="fait" id="labo-fait"></span><i style="left:2%"></i><i style="left:12%"></i><i style="left:46%"></i><i style="left:98%"></i><span class="tetel" id="labo-tete"></span><input type="range" id="labo-t" min="0" max="1" step="0.005" value="0" data-aria-fr="Instant de l’effet" data-aria-en="Effect time"></div>
+<output id="labo-sec">0.00 s</output>
+</div></div>
+<form class="labo-regl" onsubmit="return false">
+<h3 data-fr="Essaie : règle cette onde de choc" data-en="Try it: tune this shockwave">Try it: tune this shockwave</h3>
+<label><span data-fr="Taille" data-en="Size">Size</span><output id="v-taille"></output><input type="range" id="p-taille" min="0.5" max="1.6" step="0.01" value="1"></label>
+<label><span data-fr="Durée" data-en="Duration">Duration</span><output id="v-duree"></output><input type="range" id="p-duree" min="0.4" max="2.5" step="0.05" value="1.2"></label>
+<label><span data-fr="Étincelles" data-en="Sparks">Sparks</span><output id="v-grains"></output><input type="range" id="p-grains" min="0" max="220" step="5" value="110"></label>
+<label><span data-fr="Érosion" data-en="Erosion">Erosion</span><output id="v-erosion"></output><input type="range" id="p-erosion" min="0" max="1" step="0.01" value="0.45"></label>
+<div class="teintes" id="labo-teintes" role="group" data-aria-fr="Teinte" data-aria-en="Tint"><span data-fr="Teinte" data-en="Tint">Tint</span></div>
+<p class="fin" data-fr="Version simplifiée, dans ton navigateur. L’atelier va beaucoup plus loin." data-en="A simplified version in your browser. The workshop goes much further.">A simplified version in your browser. The workshop goes much further.</p>
+</form>
+</div>
+<div class="trois">
+<article><h3 data-fr="Particules, faisceaux, traînées" data-en="Particles, beams, trails">Particles, beams, trails</h3><p data-fr="Combine ParticleEmitter, Beam, Trail et lumières dans une recette modifiable." data-en="Layer ParticleEmitters, Beams, Trails and lights in one editable recipe.">Layer ParticleEmitters, Beams, Trails and lights in one editable recipe.</p></article>
+<article><h3 data-fr="Aperçu image par image" data-en="Frame-by-frame preview">Frame-by-frame preview</h3><p data-fr="Regarde l’effet évoluer à côté d’un mannequin de 5 studs pour juger l’échelle." data-en="Watch the effect play out next to a 5-stud dummy to judge the scale.">Watch the effect play out next to a 5-stud dummy to judge the scale.</p></article>
+<article><h3 data-fr="Réglages fins" data-en="Fine tuning">Fine tuning</h3><p data-fr="Règle le timing, l’Alpha Erosion, le Detail et le Warp de chaque émetteur." data-en="Tune timing, Alpha Erosion, Detail and Warp on every emitter.">Tune timing, Alpha Erosion, Detail and Warp on every emitter.</p></article>
+<article><h3 data-fr="Export .rbxmx" data-en=".rbxmx export">.rbxmx export</h3><p data-fr="Un modèle à glisser dans Studio, avec son lecteur inclus. Prêt à jouer." data-en="A model to drop into Studio, player script included. Ready to play.">A model to drop into Studio, player script included. Ready to play.</p></article>
+<article><h3 data-fr="Pont Roblox Studio" data-en="Roblox Studio bridge">Roblox Studio bridge</h3><p data-fr="Envoie l’effet dans ta scène ouverte pour le vérifier en contexte." data-en="Send the effect into your open scene to check it in context.">Send the effect into your open scene to check it in context.</p></article>
+<article><h3 data-fr="Textures et meshes générés" data-en="Generated textures and meshes">Generated textures and meshes</h3><p data-fr="Crée tes textures par calques (feu, anneaux, éclairs, texte runique, flipbooks) et tes meshes VFX : dômes, tornades, piliers torsadés, ondes de choc." data-en="Build textures from layers (fire, rings, lightning, rune text, flipbooks) and VFX meshes: domes, tornadoes, twisted pillars, shockwaves.">Build textures from layers (fire, rings, lightning, rune text, flipbooks) and VFX meshes: domes, tornadoes, twisted pillars, shockwaves.</p></article>
+<article><h3 data-fr="Mise en scène cinématique" data-en="Cinematic staging">Cinematic staging</h3><p data-fr="Anime l’éclairage, le bloom, la secousse et les plans de caméra, avec des impact frames façon manga." data-en="Animate lighting, bloom, camera shake and camera shots, with manga-style impact frames.">Animate lighting, bloom, camera shake and camera shots, with manga-style impact frames.</p></article>
+<article><h3 data-fr="Préréglages style anime" data-en="Anime-style presets">Anime-style presets</h3><p data-fr="Disques de feu, anneaux de flammes, éclats et gerbes à bords nets, prêts à combiner." data-en="Fire discs, flame rings, shards and bursts with crisp edges, ready to combine.">Fire discs, flame rings, shards and bursts with crisp edges, ready to combine.</p></article>
+<article><h3 data-fr="70 outils MCP" data-en="70 MCP tools">70 MCP tools</h3><p data-fr="Pilote l’atelier depuis un assistant IA compatible." data-en="Drive the workshop from a compatible AI assistant.">Drive the workshop from a compatible AI assistant.</p></article>
+</div>
+</div>
+</section>
 
-    <section class="section" id="tarifs" aria-labelledby="titre-tarifs">
-      <div class="wrap">
-        <h2 class="reveal" id="titre-tarifs" data-fr="Essaie, puis garde-le" data-en="Try it, then keep it">Try it, then keep it</h2>
-        <p class="section-sub reveal" data-fr="Pas d’abonnement. Une licence pour un PC Windows." data-en="No subscription. One license for one Windows PC.">No subscription. One license for one Windows PC.</p>
-        <div class="grid grid-2 plans">
-          <article class="plan reveal" id="essai">
-            <p class="badge badge-green" data-fr="Gratuit" data-en="Free">Free</p>
-            <h3 data-fr="Essai de 12 heures" data-en="12-hour trial">12-hour trial</h3>
-            <p class="plan-price">$0</p>
-            <p class="plan-text" data-fr="Télécharge l’installateur Windows et colle le code dans l’écran d’activation. Les 12 heures commencent à ta première activation." data-en="Download the Windows installer and paste the code into the activation screen. The 12 hours start on first activation.">Download the Windows installer and paste the code into the activation screen. The 12 hours start on first activation.</p>
-            <div class="code" id="trial-code-block" hidden>
-              <label for="trial-code" data-fr="Code d’essai" data-en="Trial code">Trial code</label>
-              <input readonly id="trial-code" spellcheck="false">
-              <button class="btn btn-primary btn-sm" type="button" id="copy-code" data-fr="Copier" data-en="Copy">Copy</button>
-            </div>
-            <a class="btn btn-secondary btn-block" href="https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.4.2/DataKy-FX-Installer-Web.exe" data-fr="Télécharger pour Windows" data-en="Download for Windows">Download for Windows</a>
-            <a class="fine" href="https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.4.2/DataKy-FX-Studio-Setup-1.4.2.exe" data-fr="Installateur complet 1.4.2 (493 Mo)" data-en="Full installer 1.4.2 (493 MB)">Full installer 1.4.2 (493 MB)</a>
-            <p class="fine" id="trial-status" aria-live="polite" data-fr="Le code public sera disponible à l’ouverture de la boutique." data-en="The public trial code will be available when the store opens.">The public trial code will be available when the store opens.</p>
-          </article>
+<section class="bloc" id="bibliotheque" aria-labelledby="titre-bib">
+<div class="cadre">
+<div class="mur" id="mur" aria-hidden="true"></div>
+<div class="entete sous">
+<h2 id="titre-bib" data-fr="13 603 textures, beams et meshes" data-en="13,603 textures, beams and meshes">13,603 textures, beams and meshes</h2>
+<p class="chapo" data-fr="Une bibliothèque prête à poser dans ton effet, avec les flipbooks animés dans la grille." data-en="A library ready to drop into your effect, with flipbooks playing right in the grid.">A library ready to drop into your effect, with flipbooks playing right in the grid.</p>
+</div>
+</div>
+</section>
 
-          <article class="plan plan-featured reveal" id="achat">
-            <p class="badge badge-blue" data-fr="Licence individuelle" data-en="Individual license">Individual license</p>
-            <h3 data-fr="DataKy FX Studio" data-en="DataKy FX Studio">DataKy FX Studio</h3>
-            <p class="plan-price price" id="price"><span id="price-amount">$19.90</span> <span class="currency">USD</span></p>
-            <p class="terms" data-fr="Achat unique · 1 PC Windows" data-en="One-time purchase · 1 Windows PC">One-time purchase · 1 Windows PC</p>
-            <ul class="checks">
-              <li data-fr="Atelier complet et export Roblox Studio" data-en="Full workshop and Roblox Studio export">Full workshop and Roblox Studio export</li>
-              <li data-fr="Clé et installateur envoyés par e-mail" data-en="License key and installer link by email">License key and installer link by email</li>
-              <li data-fr="70 outils MCP pour un assistant compatible" data-en="70 MCP tools for compatible assistants">70 MCP tools for compatible assistants</li>
-            </ul>
-            <form id="checkout" method="post" action="https://dataky-fx-commercial.onrender.com/shop/checkout">
-              <input type="hidden" name="language" id="checkout-language" value="en">
-              <div class="code promo" id="promo-block" hidden>
-                <label for="promo-code" data-fr="Code promo" data-en="Promo code">Promo code</label>
-                <input id="promo-code" name="promo" maxlength="32" autocomplete="off" spellcheck="false" autocapitalize="characters">
-                <button class="btn btn-secondary btn-sm" type="button" id="promo-apply" data-fr="Appliquer" data-en="Apply">Apply</button>
-                <p class="fine promo-status" id="promo-status" aria-live="polite"></p>
-              </div>
-              <button class="btn btn-primary btn-block btn-lg" type="submit" id="buy" disabled data-fr="Acheter DataKy FX" data-en="Buy DataKy FX">Buy DataKy FX</button>
-            </form>
-            <p class="fine" id="checkout-status" aria-live="polite" data-fr="Les paiements ouvriront bientôt." data-en="Payments will open soon.">Payments will open soon.</p>
-            <a hidden id="join-paid" href="https://discord.gg/3S8X4wAFzt" target="_blank" rel="noopener" data-fr="Rejoindre DatakyPlace sur Discord ↗" data-en="Join DatakyPlace on Discord ↗">Join DatakyPlace on Discord ↗</a>
-            <a class="fine terms-link" href="conditions.html" data-fr="Conditions de vente" data-en="Terms of sale">Terms of sale</a>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="bloc" id="nouveautes" aria-labelledby="titre-nouveautes">
+<div class="cadre">
+<div class="dialogue">
+<div>
+<p class="version">Version 1.4.2</p>
+<h2 id="titre-nouveautes" data-fr="Animations et maps simplifiées" data-en="Animations and maps made simple">Animations and maps made simple</h2>
+<p class="chapo" data-fr="Décris la scène à ton IA avec une phrase : le personnage bouge, et ton effet se joue dans ta propre map Blender." data-en="Describe the scene to your AI in one sentence: the character moves, and your effect plays inside your own Blender map.">Describe the scene to your AI in one sentence: the character moves, and your effect plays inside your own Blender map.</p>
+</div>
+<div class="fil">
+<p class="bulle" data-fr="Fais une aurore boréale au-dessus d’un lac, avec un R6 de dos. 14 secondes." data-en="Make northern lights over a lake, with an R6 seen from behind. 14 seconds.">Make northern lights over a lake, with an R6 seen from behind. 14 seconds.</p>
+<div class="rendu"><img src="assets/ui/17390aafcd.webp" width="1358" height="764" alt="" loading="lazy"><p><strong data-fr="Aurore polaire" data-en="Northern lights">Northern lights</strong><span data-fr="14,03 s, 61 pistes, 70 objets" data-en="14.03 s, 61 tracks, 70 objects">14.03 s, 61 tracks, 70 objects</span></p></div>
+</div>
+</div>
+<div class="duo">
+<article class="panneau large">
+<ul class="poses">
+<li><img src="assets/ui/4c9b4e6628.webp" alt="" width="500" height="567" loading="lazy"><span data-fr="Courir" data-en="Run">Run</span></li>
+<li><img src="assets/ui/accc1de79f.webp" alt="" width="500" height="567" loading="lazy"><span data-fr="Frapper" data-en="Punch">Punch</span></li>
+<li><img src="assets/ui/f84357f553.webp" alt="" width="500" height="567" loading="lazy"><span data-fr="Trancher" data-en="Slash">Slash</span></li>
+<li><img src="assets/ui/eb99c53a12.webp" alt="" width="500" height="567" loading="lazy"><span data-fr="Lancer un sort" data-en="Cast">Cast</span></li>
+</ul>
+<h3 data-fr="Des personnages déjà animés" data-en="Characters that already move">Characters that already move</h3>
+<p data-fr="32 mouvements prêts à l’emploi. Les pas sont calculés pour toi, sans Roblox Studio." data-en="32 ready-made moves. Steps are worked out for you, without Roblox Studio.">32 ready-made moves. Steps are worked out for you, without Roblox Studio.</p>
+</article>
+<article class="panneau">
+<div class="onde" id="onde" aria-hidden="true"></div>
+<h3 data-fr="Des sons dans tes effets" data-en="Sounds in your effects">Sounds in your effects</h3>
+<p data-fr="2 891 sons libres de droits à écouter dans l’atelier, et 58 997 sons Roblox à chercher par nom, audibles dans Studio." data-en="2,891 royalty-free sounds you can play in the workshop, plus 58,997 Roblox sounds to search by name and hear in Studio.">2,891 royalty-free sounds you can play in the workshop, plus 58,997 Roblox sounds to search by name and hear in Studio.</p>
+</article>
+</div>
+<div class="quatre">
+<article><h3 data-fr="Tes maps Blender" data-en="Your Blender maps">Your Blender maps</h3><p data-fr="Importe ta map ou ton arme depuis Blender et joue ton effet dedans, directement dans l’aperçu." data-en="Import your map or weapon from Blender and play your effect inside it, right in the preview.">Import your map or weapon from Blender and play your effect inside it, right in the preview.</p></article>
+<article><h3 data-fr="Tissus simulés" data-en="Simulated cloth">Simulated cloth</h3><p data-fr="Capes, écharpes, drapeaux et voiles réagissent au vent et à la gravité. Le mouvement est enregistré dans l’effet." data-en="Capes, scarves, flags and veils react to wind and gravity. The motion is baked into the effect.">Capes, scarves, flags and veils react to wind and gravity. The motion is baked into the effect.</p></article>
+<article><h3 data-fr="Caméra et ambiance" data-en="Camera and mood">Camera and mood</h3><p data-fr="Mouvements de caméra, flou de profondeur et brume pour tes cinématiques." data-en="Camera moves, depth of field and haze for your cinematics.">Camera moves, depth of field and haze for your cinematics.</p></article>
+<article><h3 data-fr="Comparaison avec une vidéo" data-en="Compare with a video">Compare with a video</h3><p data-fr="Place ton effet à côté d’une vidéo de référence, aux mêmes instants, pour voir ce qui manque." data-en="Put your effect next to a reference video, at the same moments, to see what is missing.">Put your effect next to a reference video, at the same moments, to see what is missing.</p></article>
+</div>
+<div class="avis">
+<p><strong data-fr="Déjà installé ?" data-en="Already installed?">Already installed?</strong> <span data-fr="La mise à jour automatique garde l’ancienne fenêtre. Pour avoir la nouvelle et les sons, relance l’installateur 1.4.2 dans le même dossier." data-en="The automatic update keeps the older window. To get the new one and the sound library, run the 1.4.2 installer in the same folder.">The automatic update keeps the older window. To get the new one and the sound library, run the 1.4.2 installer in the same folder.</span></p>
+<a class="bouton gris petit" href="https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.4.2/DataKy-FX-Installer-Web.exe" data-fr="Télécharger la 1.4.2" data-en="Download 1.4.2">Download 1.4.2</a>
+</div>
+</div>
+</section>
 
-    <section class="section section-alt" id="faq" aria-labelledby="titre-faq">
-      <div class="wrap narrow">
-        <h2 class="reveal" id="titre-faq" data-fr="Avant d’installer" data-en="Before you install">Before you install</h2>
-        <div class="faq reveal">
-          <details><summary data-fr="Qu’est-ce qu’il me faut ?" data-en="What do I need?">What do I need?</summary><p data-fr="Un PC Windows avec TPM, une connexion Internet pendant l’utilisation de l’atelier et Roblox Studio pour intégrer tes effets." data-en="A Windows PC with TPM, an internet connection while using the app and Roblox Studio to integrate your effects.">A Windows PC with TPM, an internet connection while using the app and Roblox Studio to integrate your effects.</p></details>
-          <details><summary data-fr="Je peux passer de l’essai à la licence ?" data-en="Can I upgrade from the trial?">Can I upgrade from the trial?</summary><p data-fr="Oui. Saisis ta clé d’achat dans l’application Windows déjà installée. Tes projets restent sur ton PC." data-en="Yes. Enter the key you purchased in the Windows app you already installed. Your projects stay on your PC.">Yes. Enter the key you purchased in the Windows app you already installed. Your projects stay on your PC.</p></details>
-          <details><summary data-fr="Où sont stockés mes projets ?" data-en="Where are my projects stored?">Where are my projects stored?</summary><p data-fr="L’éditeur enregistre tes recettes et tes exports localement. Les aperçus du catalogue peuvent être téléchargés à la demande." data-en="The editor saves recipes and exports locally. Catalog previews may download on demand.">The editor saves recipes and exports locally. Catalog previews may download on demand.</p></details>
-          <details><summary data-fr="J’ai un problème, je fais comment ?" data-en="Something went wrong. How do I get help?">Something went wrong. How do I get help?</summary><p data-fr="Rejoins le Discord DatakyPlace et ouvre un ticket en expliquant ton souci (activation, installation, export…). On te répond là-bas." data-en="Join the DatakyPlace Discord and open a ticket describing the issue (activation, install, export…). We answer you there.">Join the DatakyPlace Discord and open a ticket describing the issue (activation, install, export…). We answer you there.</p></details>
-          <details><summary data-fr="Les effets marchent sur mobile ?" data-en="Do the effects work on mobile?">Do the effects work on mobile?</summary><p data-fr="Les effets exportés sont des instances Roblox standard : ils s’affichent sur toutes les plateformes où tourne ton jeu. L’atelier, lui, s’installe sur Windows." data-en="Exported effects are standard Roblox instances, so they show on every platform your game runs on. The workshop itself installs on Windows.">Exported effects are standard Roblox instances, so they show on every platform your game runs on. The workshop itself installs on Windows.</p></details>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="support" aria-labelledby="titre-support">
-      <div class="wrap">
-        <form id="ticket" method="post" action="https://dataky-fx-commercial.onrender.com/shop/ticket">
-          <h2 id="titre-support" data-fr="Ouvrir un ticket" data-en="Open a ticket">Open a ticket</h2>
-          <div class="fields">
-            <label><span data-fr="Sujet" data-en="Topic">Topic</span>
-              <select name="category">
-                <option value="Support">Support</option>
-                <option value="Bug" data-fr="Signaler un bug" data-en="Bug report">Bug report</option>
-                <option value="Suggestion">Suggestion</option>
-                <option value="Showcase" data-fr="Montrer mes VFX" data-en="VFX showcase">VFX showcase</option>
-              </select>
-            </label>
-            <label><span data-fr="E-mail de réponse" data-en="Reply email">Reply email</span>
-              <input name="email" type="email" autocomplete="email" maxlength="254" required>
-            </label>
-          </div>
-          <input hidden name="company" autocomplete="off">
-          <label>Message<textarea name="message" rows="5" required minlength="10" maxlength="750" aria-describedby="hint"></textarea></label>
-          <p id="hint" class="fine" data-fr="10 à 750 caractères. Pour un bug, indique les étapes. Pour une création, ajoute un lien. Envoi privé au support par Discord ou e-mail. Ne partage jamais ta clé." data-en="10–750 characters. Include steps for a bug or a link for a showcase. Sent privately to support via Discord or email. Never share your key.">10–750 characters. Include steps for a bug or a link for a showcase. Sent privately to support via Discord or email. Never share your key.</p>
-          <button class="btn btn-primary" data-fr="Envoyer le ticket" data-en="Send ticket">Send ticket</button>
-          <output aria-live="polite"></output>
-        </form>
-        <div class="support reveal">
-          <span class="support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 5.3A17 17 0 0 0 15.1 4l-.5 1a15.7 15.7 0 0 0-5.2 0L8.9 4a17 17 0 0 0-4.2 1.3C2 9.3 1.3 13.2 1.6 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></span>
-          <div class="support-text">
-            <h2>DatakyPlace</h2>
-            <a id="vouch" href="https://discord.com/channels/605539604602552351/1585419913101705246" target="_blank" rel="noopener" data-fr="Lire les avis des clients sur Discord ↗" data-en="Read customer reviews on Discord ↗">Read customer reviews on Discord ↗</a>
-            <p data-fr="Partage tes effets, discute des bugs et propose tes idées à la communauté." data-en="Share your effects, discuss bugs and suggest ideas with the community.">Share your effects, discuss bugs and suggest ideas with the community.</p>
-          </div>
-          <a class="btn btn-discord btn-lg" href="https://discord.gg/3S8X4wAFzt" target="_blank" rel="noopener"><span class="btn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 5.3A17 17 0 0 0 15.1 4l-.5 1a15.7 15.7 0 0 0-5.2 0L8.9 4a17 17 0 0 0-4.2 1.3C2 9.3 1.3 13.2 1.6 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></span><span data-fr="Rejoindre le Discord" data-en="Join the Discord">Join the Discord</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
+<section class="bloc" id="tarifs" aria-labelledby="titre-tarifs">
+<div class="cadre">
+<div class="entete">
+<h2 id="titre-tarifs" data-fr="Essaie, puis garde-le" data-en="Try it, then keep it">Try it, then keep it</h2>
+<p class="chapo" data-fr="Pas d’abonnement. Une licence pour un PC Windows." data-en="No subscription. One license for one Windows PC.">No subscription. One license for one Windows PC.</p>
+</div>
+<div class="offres">
+<article class="panneau offre" id="essai">
+<h3 data-fr="Essai de 12 heures" data-en="12-hour trial">12-hour trial</h3>
+<p class="prix" data-fr="Gratuit" data-en="Free">Free</p>
+<p data-fr="Télécharge l’installateur et colle le code dans l’écran d’activation. Les 12 heures commencent à ta première activation." data-en="Download the installer and paste the code into the activation screen. The 12 hours start on first activation.">Download the installer and paste the code into the activation screen. The 12 hours start on first activation.</p>
+<div class="champ" id="trial-code-block" hidden>
+<label for="trial-code" data-fr="Code d’essai" data-en="Trial code">Trial code</label>
+<div class="rang"><input readonly id="trial-code" spellcheck="false"><button class="bouton gris petit" type="button" id="copy-code" data-fr="Copier" data-en="Copy">Copy</button></div>
+</div>
+<p class="fin" id="trial-status" aria-live="polite"></p>
+<div class="bas">
+<a class="bouton blanc plein" href="https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.4.2/DataKy-FX-Installer-Web.exe" data-fr="Télécharger pour Windows" data-en="Download for Windows">Download for Windows</a>
+<a class="lien" href="https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.4.2/DataKy-FX-Studio-Setup-1.4.2.exe" data-fr="Installateur complet 1.4.2 (493 Mo)" data-en="Full installer 1.4.2 (493 MB)">Full installer 1.4.2 (493 MB)</a>
+</div>
+</article>
+<article class="panneau offre violet" id="achat">
+<img class="curieux" src="assets/ui/fcbe2f8f3a.webp" alt="" width="1040" height="660" loading="lazy">
+<h3 data-fr="Licence individuelle" data-en="Individual license">Individual license</h3>
+<p class="prix" id="price"><span id="price-amount">$19.90</span> <span class="devise">USD</span></p>
+<ul class="faits colonne">
+<li><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.500l3.500 3.500 7.500-8"/></svg><span data-fr="Payée une seule fois, pour 1 PC Windows" data-en="Paid once, for 1 Windows PC">Paid once, for 1 Windows PC</span></li>
+<li><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.500l3.500 3.500 7.500-8"/></svg><span data-fr="Atelier complet et export Roblox Studio" data-en="Full workshop and Roblox Studio export">Full workshop and Roblox Studio export</span></li>
+<li><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.500l3.500 3.500 7.500-8"/></svg><span data-fr="Clé et installateur envoyés par e-⁠mail" data-en="License key and installer link by email">License key and installer link by email</span></li>
+<li><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.500l3.500 3.500 7.500-8"/></svg><span data-fr="70 outils MCP pour un assistant compatible" data-en="70 MCP tools for compatible assistants">70 MCP tools for compatible assistants</span></li>
+</ul>
+<form id="checkout" class="bas" method="post" action="https://dataky-fx-commercial.onrender.com/shop/checkout">
+<input type="hidden" name="language" id="checkout-language" value="en">
+<div class="champ" id="promo-block" hidden>
+<label for="promo-code" data-fr="Code promo" data-en="Promo code">Promo code</label>
+<div class="rang"><input id="promo-code" name="promo" maxlength="32" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="bouton sombre petit" type="button" id="promo-apply" data-fr="Appliquer" data-en="Apply">Apply</button></div>
+<p class="fin" id="promo-status" aria-live="polite"></p>
+</div>
+<button class="bouton blanc plein" type="submit" id="buy" disabled data-fr="Payer par carte" data-en="Pay by card">Pay by card</button>
+<button class="bouton sombre plein" type="submit" id="buy-more" formaction="https://dataky-fx-commercial.onrender.com/shop/sellauth" hidden data-fr="PayPal et autres moyens" data-en="PayPal and other methods">PayPal and other methods</button>
+<p class="fin" id="checkout-status" aria-live="polite"></p>
+<a class="lien" hidden id="join-paid" href="https://discord.gg/jjjh46dxhR" data-discord target="_blank" rel="noopener" data-fr="Rejoindre le Discord DustFX" data-en="Join the DustFX Discord">Join the DustFX Discord</a>
+<a class="lien" data-conditions href="conditions.html" data-fr="Conditions de vente" data-en="Terms of sale">Terms of sale</a>
+</form>
+</article>
+</div>
+</div>
+</section>
 
-  <footer class="foot">
-    <div class="wrap foot-inner">
-      <a class="brand" href="#"><img src="mark.svg" width="26" height="26" alt=""><span>DataKy FX <small>Studio</small></span></a>
-      <a class="foot-link" href="conditions.html" data-fr="Conditions de vente" data-en="Terms of sale">Terms of sale</a>
-      <a class="foot-link" href="https://discord.gg/3S8X4wAFzt" target="_blank" rel="noopener" data-fr="Support (Discord)" data-en="Support (Discord)">Support (Discord)</a>
-      <p data-fr="Outil indépendant pour Roblox Studio. Non affilié à Roblox Corporation, ni approuvé par elle. Roblox et Roblox Studio sont des marques de Roblox Corporation." data-en="An independent tool for Roblox Studio. Not affiliated with or endorsed by Roblox Corporation. Roblox and Roblox Studio are trademarks of Roblox Corporation.">An independent tool for Roblox Studio. Not affiliated with or endorsed by Roblox Corporation. Roblox and Roblox Studio are trademarks of Roblox Corporation.</p>
-    </div>
-  </footer>
+<section class="bloc" id="faq" aria-labelledby="titre-faq">
+<div class="cadre cote">
+<h2 id="titre-faq" data-fr="Avant d’installer" data-en="Before you install">Before you install</h2>
+<div class="faq">
+<details open><summary><span data-fr="Qu’est-ce qu’il me faut ?" data-en="What do I need?">What do I need?</span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p data-fr="Un PC Windows avec TPM, une connexion Internet pendant l’utilisation de l’atelier et Roblox Studio pour intégrer tes effets." data-en="A Windows PC with TPM, an internet connection while using the app and Roblox Studio to integrate your effects.">A Windows PC with TPM, an internet connection while using the app and Roblox Studio to integrate your effects.</p></details>
+<details><summary><span data-fr="Je peux passer de l’essai à la licence ?" data-en="Can I upgrade from the trial?">Can I upgrade from the trial?</span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p data-fr="Oui. Saisis ta clé d’achat dans l’application Windows déjà installée. Tes projets restent sur ton PC." data-en="Yes. Enter the key you purchased in the Windows app you already installed. Your projects stay on your PC.">Yes. Enter the key you purchased in the Windows app you already installed. Your projects stay on your PC.</p></details>
+<details><summary><span data-fr="Où sont stockés mes projets ?" data-en="Where are my projects stored?">Where are my projects stored?</span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p data-fr="L’éditeur enregistre tes recettes et tes exports localement. Les aperçus du catalogue peuvent être téléchargés à la demande." data-en="The editor saves recipes and exports locally. Catalog previews may download on demand.">The editor saves recipes and exports locally. Catalog previews may download on demand.</p></details>
+<details><summary><span data-fr="J’ai un problème, je fais comment ?" data-en="Something went wrong. How do I get help?">Something went wrong. How do I get help?</span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p data-fr="Rejoins le Discord DustFX et ouvre un ticket en expliquant ton souci (activation, installation, export…). On te répond là-bas." data-en="Join the DustFX Discord and open a ticket describing the issue (activation, install, export…). We answer you there.">Join the DustFX Discord and open a ticket describing the issue (activation, install, export…). We answer you there.</p></details>
+<details><summary><span data-fr="Les effets marchent sur mobile ?" data-en="Do the effects work on mobile?">Do the effects work on mobile?</span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p data-fr="Les effets exportés sont des instances Roblox standard : ils s’affichent sur toutes les plateformes où tourne ton jeu. L’atelier, lui, s’installe sur Windows." data-en="Exported effects are standard Roblox instances, so they show on every platform your game runs on. The workshop itself installs on Windows.">Exported effects are standard Roblox instances, so they show on every platform your game runs on. The workshop itself installs on Windows.</p></details>
+</div>
+</div>
+</section>
+
+<section class="bloc" id="support" aria-labelledby="titre-support">
+<div class="cadre">
+<div class="duo">
+<form class="panneau large" id="ticket" method="post" action="https://dataky-fx-commercial.onrender.com/shop/ticket">
+<h2 id="titre-support" data-fr="Ouvrir un ticket" data-en="Open a ticket">Open a ticket</h2>
+<div class="deux">
+<label class="champ"><span data-fr="Sujet" data-en="Topic">Topic</span>
+<select name="category"><option value="Support">Support</option><option value="Bug" data-fr="Signaler un bug" data-en="Bug report">Bug report</option><option value="Suggestion">Suggestion</option><option value="Showcase" data-fr="Montrer mes VFX" data-en="VFX showcase">VFX showcase</option></select></label>
+<label class="champ"><span data-fr="E-mail de réponse" data-en="Reply email">Reply email</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+</div>
+<input hidden name="company" autocomplete="off">
+<label class="champ"><span>Message</span><textarea name="message" rows="6" required minlength="10" maxlength="750" aria-describedby="hint"></textarea></label>
+<p id="hint" class="fin" data-fr="10 à 750 caractères. Pour un bug, indique les étapes. Pour une création, ajoute un lien. Envoi privé au support par Discord ou e-⁠mail. Ne partage jamais ta clé." data-en="10–750 characters. Include steps for a bug or a link for a showcase. Sent privately to support via Discord or email. Never share your key.">10–750 characters. Include steps for a bug or a link for a showcase. Sent privately to support via Discord or email. Never share your key.</p>
+<div class="envoi"><button class="bouton blanc" data-fr="Envoyer le ticket" data-en="Send ticket">Send ticket</button><output aria-live="polite"></output></div>
+</form>
+<div class="panneau place">
+<svg viewBox="0 0 24 24" width="56" height="56" fill="currentColor" aria-hidden="true"><path d="M19.3 5.3A17 17 0 0 0 15.1 4l-.5 1a15.7 15.7 0 0 0-5.2 0L8.9 4a17 17 0 0 0-4.2 1.3C2 9.3 1.3 13.2 1.6 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>
+<h2>Discord DustFX</h2>
+<p data-fr="Partage tes effets, discute des bugs et propose tes idées à la communauté." data-en="Share your effects, discuss bugs and suggest ideas with the community.">Share your effects, discuss bugs and suggest ideas with the community.</p>
+<div class="bas">
+<a class="bouton gris plein" href="https://discord.gg/jjjh46dxhR" data-discord target="_blank" rel="noopener" data-fr="Rejoindre le Discord" data-en="Join the Discord">Join the Discord</a>
+<a class="lien" id="vouch" href="https://discord.com/channels/1585522822514614324/1585532262945005570" target="_blank" rel="noopener" data-fr="Lire les avis des clients" data-en="Read customer reviews">Read customer reviews</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="pied">
+<div class="cadre">
+<a class="marque" href="#haut" aria-label="DustFX"><svg width="36" height="34" viewBox="0 -4 652 608" aria-hidden="true"><g fill="#fff"><path d="M44 0H206Q222 0 222 16V134Q222 150 206 150H166Q150 150 150 166V434Q150 450 166 450H240A150 150 0 0 0 388 326Q390 312 406 312H524Q541 312 540 332A300 300 0 0 1 240 600H44Q0 600 0 556V44Q0 0 44 0Z"/><rect x="245.0" y="13.0" width="134" height="134" rx="32.2"/><rect x="393.0" y="125.0" width="106" height="106" rx="25.4"/><rect x="419.0" y="7.0" width="66" height="66" rx="15.8"/><rect x="541.0" y="89.0" width="58" height="58" rx="13.9"/><rect x="536.0" y="212.0" width="40" height="40" rx="9.6"/><rect x="530.0" y="-4.0" width="36" height="36" rx="8.6"/><rect x="628.0" y="36.0" width="24" height="24" rx="5.8"/></g></svg><span>DustFX</span></a>
+<nav data-aria-fr="Pied de page" data-aria-en="Footer"><a data-conditions href="conditions.html" data-fr="Conditions de vente" data-en="Terms of sale">Terms of sale</a><a href="https://discord.gg/jjjh46dxhR" data-discord target="_blank" rel="noopener" data-fr="Support sur Discord" data-en="Support on Discord">Support on Discord</a><a href="mailto:datakyfx.sales@gmail.com">datakyfx.sales@gmail.com</a></nav>
+<p data-fr="Outil indépendant pour Roblox Studio. Non affilié à Roblox Corporation, ni approuvé par elle. Roblox et Roblox Studio sont des marques de Roblox Corporation." data-en="An independent tool for Roblox Studio. Not affiliated with or endorsed by Roblox Corporation. Roblox and Roblox Studio are trademarks of Roblox Corporation.">An independent tool for Roblox Studio. Not affiliated with or endorsed by Roblox Corporation. Roblox and Roblox Studio are trademarks of Roblox Corporation.</p>
+</div>
+</footer>
+<script src="commun.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

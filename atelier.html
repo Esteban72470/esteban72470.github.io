@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DustFX, mode édition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:'Funnel Display';font-weight:300 800;font-display:swap;src:url(assets/ui/2a41c63ea6.woff2) format('woff2')}
+@font-face{font-family:'Funnel Sans';font-weight:300 800;font-display:swap;src:url(assets/ui/fa5beb2eea.woff2) format('woff2')}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:#0B0B0C;color:#fff;font-family:'Funnel Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;overflow-x:clip}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #A896FF;outline-offset:2px}
+#mot{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,20px);max-width:min(520px,calc(100vw - 32px));padding:14px 20px;border-radius:16px;background:#fff;color:#0B0B0C;font-weight:600;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#mot.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#vue-accueil a{color:#FFFFFF;text-decoration:none}#vue-accueil a:hover{color:#C3B5FF}
+#vue-accueil button{font:inherit;color:inherit;cursor:pointer}
+#vue-accueil a:focus-visible,#vue-accueil button:focus-visible{outline:2px solid #A896FF;outline-offset:3px}
+#vue-accueil .nav{padding:10px 18px;border-radius:12px;color:#B0B0B8;font-weight:500}
+#vue-accueil .nav:hover{color:#fff;background:rgba(255,255,255,.06)}
+#vue-accueil .ic{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:#B0B0B8}
+#vue-accueil .ic:hover{color:#fff;background:rgba(255,255,255,.08)}
+#vue-accueil .start{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:0;background:none;padding:20px 22px;border-radius:18px}
+#vue-accueil .start:hover{background:rgba(255,255,255,.07)}
+#vue-accueil .sec{height:44px;padding:0 18px;border:0;border-radius:12px;background:#26262A;color:#fff;font-weight:600}
+#vue-accueil .sec:hover{background:#34343A}
+#vue-accueil .tex{padding:0;border:0;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1}
+#vue-accueil .tex:hover{box-shadow:0 0 0 2px #8B6CFF}
+@media(max-width:900px){#vue-accueil .perso{width:260px !important;top:-120px !important;left:auto !important;right:0 !important}#vue-accueil .titre{padding:40px 0 150px !important}}
+#vue-bibliotheque a{color:#FFFFFF;text-decoration:none}#vue-bibliotheque a:hover{color:#C3B5FF}
+#vue-bibliotheque button,#vue-bibliotheque input{font:inherit;color:inherit}#vue-bibliotheque button{cursor:pointer}
+#vue-bibliotheque a:focus-visible,#vue-bibliotheque button:focus-visible,#vue-bibliotheque input:focus-visible{outline:2px solid #A896FF;outline-offset:3px}
+#vue-bibliotheque .nav{padding:10px 18px;border-radius:12px;color:#B0B0B8;font-weight:500}
+#vue-bibliotheque .nav:hover{color:#fff;background:rgba(255,255,255,.06)}
+#vue-bibliotheque .ic{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:#B0B0B8}
+#vue-bibliotheque .ic:hover{color:#fff;background:rgba(255,255,255,.08)}
+#vue-bibliotheque .tex{padding:0;border:0;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:1}
+#vue-bibliotheque .tex:hover{box-shadow:0 0 0 2px rgba(255,255,255,.35)}#vue-bibliotheque .tex[aria-pressed=true]{box-shadow:0 0 0 3px #8B6CFF}
+#vue-atelier .fond{position:relative;min-height:100dvh;padding:16px;display:flex;flex-direction:column;gap:16px;overflow:hidden;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+#vue-atelier a{color:#fff;text-decoration:none}
+#vue-atelier .glass{background:rgba(17,17,19,.8);-webkit-backdrop-filter:blur(30px) saturate(1.3);backdrop-filter:blur(30px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+#vue-atelier .b{height:44px;padding:0 16px;border:0;border-radius:12px;background:none;color:#C4C4CC;font-weight:500}
+#vue-atelier .b:hover{background:rgba(255,255,255,.09);color:#fff}
+#vue-atelier .plein{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+#vue-atelier .i{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:#C4C4CC}
+#vue-atelier .i:hover{background:rgba(255,255,255,.09);color:#fff}
+#vue-atelier .i:disabled{opacity:.35;cursor:default}
+#vue-atelier .i[aria-pressed=true]{background:#fff;color:#0B0B0C}
+#vue-atelier .vues .b[aria-pressed=true]{background:rgba(255,255,255,.16);color:#fff}
+#vue-atelier h2{margin:0;font-family:'Funnel Display',sans-serif;font-size:18px;font-weight:600}
+#vue-atelier .tx{padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:1}
+#vue-atelier .tx:hover{box-shadow:0 0 0 2px #8B6CFF}
+#vue-atelier input[type=range]{width:100%;margin:0;height:20px;accent-color:#8B6CFF}
+#vue-atelier input[type=checkbox]{accent-color:#8B6CFF;width:20px;height:20px;margin:0}
+#ecran{position:absolute;inset:0;overflow:hidden;background:#000}
+#ecran .rendu{position:absolute;inset:0;transform-origin:50% 58%}
+#ecran .rendu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+#ecran .voile{-webkit-mask-image:linear-gradient(#000 30%,transparent 50%);mask-image:linear-gradient(#000 30%,transparent 50%);mix-blend-mode:lighten;opacity:.6}
+#ecran .sansol{position:absolute;left:0;right:0;top:59%;bottom:0;background:#04090D}
+#ecran .grille{position:absolute;inset:0;background:linear-gradient(#0B0B0C 0 55%,transparent 55%),radial-gradient(60% 50% at 50% 55%,#26263a,#0B0B0C)}
+#ecran .grille::after{content:'';position:absolute;left:-60%;right:-60%;top:55%;height:90%;transform-origin:50% 0;transform:perspective(520px) rotateX(62deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 1px,transparent 1px 72px),repeating-linear-gradient(rgba(255,255,255,.13) 0 1px,transparent 1px 72px)}
+#ecran .manne{position:absolute;left:58%;bottom:26%;height:42%}
+#ecran.dispo .rendu>img,#ecran.dispo .voile{filter:grayscale(1) brightness(.55)}
+#ecran.dispo::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(77,163,255,.18) 0 1px,transparent 1px 80px),repeating-linear-gradient(rgba(77,163,255,.18) 0 1px,transparent 1px 80px)}
+#ecran .cal{position:absolute;padding:0;border:0;background:none;transform:translate(-50%,-50%);cursor:grab;touch-action:none;border-radius:20px;mix-blend-mode:screen}
+#ecran .cal:active{cursor:grabbing}
+#ecran .cal .q{display:block;position:relative;width:100%;aspect-ratio:1;isolation:isolate;overflow:hidden;background:#000}
+#ecran .cal .q>*{position:absolute;inset:0;width:100%;height:100%}
+#ecran .cal .q>.teinte{mix-blend-mode:multiply;inset:2px;width:auto;height:auto}
+#ecran .cadre{position:absolute;transform:translate(-50%,-50%);border:2px solid #8B6CFF;border-radius:24px;pointer-events:none}
+#ecran.eclair::before{content:'';position:absolute;inset:0;z-index:3;background:#fff;animation:eclair .35s both}
+@keyframes eclair{from{opacity:.9}to{opacity:0}}
+#t-pistes{position:relative;display:flex;flex-direction:column;gap:6px;max-height:172px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#55555e transparent}
+#t-pistes .p{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;flex:none}
+#t-pistes .p button{justify-self:start;max-width:108px;height:30px;padding:0;border:0;background:none;color:#C4C4CC;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-pistes .p.on button{color:#fff;font-weight:600}
+#t-pistes .r{position:relative;height:30px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.07);cursor:ew-resize;touch-action:pan-y}
+#t-pistes .r u{position:absolute;left:0;top:0;bottom:0;width:var(--h);background:rgba(255,255,255,.07)}
+#t-pistes .r i{position:absolute;top:12px;width:6px;height:6px;margin-left:-3px;border-radius:3px;background:#4DA3FF}
+#t-pistes .p.on .r{background:rgba(139,108,255,.26)}#t-pistes .p.on .r u{background:rgba(139,108,255,.42)}#t-pistes .p.on .r i{background:#fff}
+#e-arbre button{display:flex;align-items:center;width:100%;height:36px;border:0;border-radius:12px;background:none;color:#C4C4CC;text-align:left}
+#e-arbre button:hover{background:rgba(255,255,255,.07)}#e-arbre button[aria-pressed=true]{background:#7857FF;color:#fff;font-weight:600}
+#e-projet summary{list-style:none;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 8px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer}
+#e-projet summary::-webkit-details-marker{display:none}#e-projet summary:hover{background:rgba(255,255,255,.09)}
+#e-projet div{position:absolute;z-index:5;margin-top:10px;padding:6px;border-radius:16px;display:flex;flex-direction:column;min-width:220px}
+#e-projet div .b{text-align:left}
+#e-tiroir{width:252px;padding:16px;border-radius:24px;display:flex;flex-direction:column;gap:14px}
+#e-scene{width:288px;max-width:100%;padding:16px 12px;border-radius:24px}
+#e-arbre{max-height:252px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#55555e transparent}
+@media(max-width:900px){#e-scene{width:100%}#vue-atelier .milieu{min-height:52vh;align-content:space-between}#e-tiroir{width:min(252px,calc(100vw - 104px))}}
+#vue-atelier .panneau{scrollbar-width:thin;scrollbar-color:#55555e transparent}
+@media(min-width:901px){#vue-atelier .fond{height:100dvh;min-height:600px}#vue-atelier .milieu{flex:1 1 0;min-height:0;flex-wrap:nowrap!important}#vue-atelier .milieu>div{height:100%}#vue-atelier .panneau{max-height:100%;overflow-y:auto}}
+@media(max-width:900px){#t-pistes .r i{width:4px;height:4px;top:13px;margin-left:-2px}}
+
+</style>
+</head>
+<body>
+
+<div class="vue" id="vue-activation" hidden>
+<div style="min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 32px 16px; background: #1A1A1D">
+<div style="position: relative; width: 640px; max-width: 100%; min-height: 510px; overflow: hidden; display: flex; flex-direction: column; border-radius: 20px; background: #0B0B0C; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 30px 80px rgba(0,0,0,.5); font-size: 15px; line-height: 1.45">
+<img src="assets/ui/8ad5c55f50.webp" alt="" style="position: absolute; left: -640px; top: -110px; width: 1280px; height: 569px; max-width: none; opacity: .62">
+<div style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 20px 24px">
+<div style="display: flex; align-items: center; gap: 10px"><svg width="29" height="27" viewBox="0 -4 652 608" aria-hidden="true"><g fill="#fff"><path d="M44 0H206Q222 0 222 16V134Q222 150 206 150H166Q150 150 150 166V434Q150 450 166 450H240A150 150 0 0 0 388 326Q390 312 406 312H524Q541 312 540 332A300 300 0 0 1 240 600H44Q0 600 0 556V44Q0 0 44 0Z"/><rect x="245.0" y="13.0" width="134" height="134" rx="32.2"/><rect x="393.0" y="125.0" width="106" height="106" rx="25.4"/><rect x="419.0" y="7.0" width="66" height="66" rx="15.8"/><rect x="541.0" y="89.0" width="58" height="58" rx="13.9"/><rect x="536.0" y="212.0" width="40" height="40" rx="9.6"/><rect x="530.0" y="-4.0" width="36" height="36" rx="8.6"/><rect x="628.0" y="36.0" width="24" height="24" rx="5.8"/></g></svg><span style="font-family: 'Funnel Display', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.02em">DustFX</span></div>
+<button data-todo="Le choix de la langue" style="height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; font-weight: 500">Français</button>
+</div>
+<div style="position: relative; margin: 138px 24px 0">
+<div style="padding: 48px 28px 28px; border-radius: 28px; background: rgba(24,24,27,.82); -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.14)">
+<form id="a-form">
+<h1 style="margin: 0; font-family: 'Funnel Display', sans-serif; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em">Entre ton code</h1>
+<p id="a-aide" style="margin: 6px 0 22px; font-size: 16px; color: #C4C4CC">Dans cet aperçu, n'importe quel code marche.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><input id="a-champ" aria-label="Code d'activation" aria-describedby="a-aide" placeholder="Ton code" autocomplete="off" style="flex: 1 1 200px; min-width: 0; height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: #0B0B0C; font-size: 17px"><button type="submit" style="flex: 0 1 180px; height: 52px; border: 0; border-radius: 16px; background: #FFFFFF; color: #0B0B0C; font-weight: 650; font-size: 16px">Activer ce PC</button></div>
+</form>
+<div id="a-ok" hidden>
+<h1 style="margin: 0; font-family: 'Funnel Display', sans-serif; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em">Ce PC est activé</h1>
+<p style="margin: 6px 0 22px; font-size: 16px; color: #C4C4CC">Range ton code, tu n'en as plus besoin.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button data-go="atelier" style="flex: 1 1 200px; height: 52px; border: 0; border-radius: 16px; background: #FFFFFF; color: #0B0B0C; font-weight: 650; font-size: 16px">Ouvrir l'atelier</button>
+<button data-mcp style="flex: 1 1 200px; height: 52px; border: 0; border-radius: 16px; background: #303036; color: #FFFFFF; font-weight: 600; font-size: 16px">Relier mon IA (MCP)</button>
+</div>
+</div>
+</div>
+<img src="assets/ui/fcbe2f8f3a.webp" alt="La mascotte de DustFX s'accroche au bord de la fenêtre" style="position: absolute; left: 50%; top: -148px; width: 320px; margin-left: -160px; pointer-events: none; filter: drop-shadow(0 8px 8px rgba(0,0,0,.35))">
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: auto; padding: 24px 32px; color: #B0B0B8"><span>Recherche de mises à jour</span><button id="a-autre" hidden style="border: 0; background: none; padding: 8px 0; color: #B0B0B8">Utiliser un autre code</button></div>
+</div>
+</div>
+
+</div>
+
+<div class="vue" id="vue-accueil" hidden>
+<div style="position: relative; min-height: 100dvh; background: #0B0B0C; color: #FFFFFF; font-family: 'Funnel Sans', sans-serif; font-size: 15px; line-height: 1.45; overflow: hidden">
+<img src="assets/ui/8ad5c55f50.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 640px; object-fit: cover; object-position: 72% 0; opacity: .72">
+
+<header style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 20px 32px">
+<a href="#accueil" style="display: flex; align-items: center; gap: 12px; flex: 1 1 200px"><svg width="36" height="34" viewBox="0 -4 652 608" aria-hidden="true"><g fill="#fff"><path d="M44 0H206Q222 0 222 16V134Q222 150 206 150H166Q150 150 150 166V434Q150 450 166 450H240A150 150 0 0 0 388 326Q390 312 406 312H524Q541 312 540 332A300 300 0 0 1 240 600H44Q0 600 0 556V44Q0 0 44 0Z"/><rect x="245.0" y="13.0" width="134" height="134" rx="32.2"/><rect x="393.0" y="125.0" width="106" height="106" rx="25.4"/><rect x="419.0" y="7.0" width="66" height="66" rx="15.8"/><rect x="541.0" y="89.0" width="58" height="58" rx="13.9"/><rect x="536.0" y="212.0" width="40" height="40" rx="9.6"/><rect x="530.0" y="-4.0" width="36" height="36" rx="8.6"/><rect x="628.0" y="36.0" width="24" height="24" rx="5.8"/></g></svg><span style="font-family: 'Funnel Display', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">DustFX</span></a>
+<nav aria-label="Principale" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a class="nav" aria-current="page" href="#accueil" style="color: #FFFFFF; background: rgba(255,255,255,.12)">Accueil</a>
+<a class="nav" href="#atelier">Atelier</a>
+<a class="nav" href="#bibliotheque">Bibliothèque</a>
+<a class="nav" href="#accueil" data-to="connexions">Connexions</a>
+</nav>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; flex: 1 1 200px">
+<button class="ic" aria-label="Rechercher" data-go="bibliotheque" data-focus="b-q"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.500"></circle><path d="M13.200 13.200L17 17"></path></svg></button>
+<button class="ic" aria-label="Réglages" data-todo="Les réglages"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"></path><circle cx="13" cy="6" r="2"></circle><circle cx="7" cy="14" r="2"></circle></svg></button>
+<button class="nav" data-todo="La version anglaise" style="border: 0; background: none; height: 44px">FR</button>
+</div>
+</header>
+
+<main style="position: relative; max-width: 1200px; box-sizing: content-box; margin: 0 auto; padding: 0 32px 72px">
+<div class="titre" style="padding: 92px 0 72px; max-width: 560px">
+<h1 style="margin: 0; font-family: 'Funnel Display', sans-serif; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; font-weight: 600; letter-spacing: -0.035em">Qu'est-ce qu'on crée&nbsp;?</h1>
+<p style="margin: 14px 0 0; font-size: 18px; color: #C4C4CC">Pars d'une base, ou reprends ton dernier effet.</p>
+</div>
+
+<div style="position: relative">
+<section aria-label="Commencer un effet" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px; padding: 10px; border-radius: 28px; background: rgba(24,24,27,.72); -webkit-backdrop-filter: blur(28px) saturate(1.4); backdrop-filter: blur(28px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.14)">
+<button  class="start" data-start="vide"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#FFFFFF" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><path d="M13 5v16M5 13h16"></path></svg><span style="margin-top: 14px; font-size: 18px; font-weight: 600">Effet vide</span><span style="color: #B0B0B8">Une scène et une timeline.</span></button>
+<button  class="start" data-start="video"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#FFFFFF" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="20" height="16" rx="4"></rect><path d="M11 10v6l5-3z"></path></svg><span style="margin-top: 14px; font-size: 18px; font-weight: 600">Depuis une vidéo</span><span style="color: #B0B0B8">Ta référence reste à côté de l'aperçu.</span></button>
+<button  class="start" data-start="recette"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#FFFFFF" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4C6 4 8 11 4.500 13 8 15 6 22 10 22M16 4c4 0 2 7 5.500 9C18 15 20 22 16 22"></path></svg><span style="margin-top: 14px; font-size: 18px; font-weight: 600">Depuis une recette</span><span style="color: #B0B0B8">Ouvre un effet enregistré en JSON.</span></button>
+<button  class="start" data-mcp><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#FFFFFF" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5-5 5M13 19h8"></path></svg><span style="margin-top: 14px; font-size: 18px; font-weight: 600">Avec ton IA</span><span style="color: #B0B0B8">Copie la commande MCP.</span></button>
+</section>
+<img class="perso" src="assets/ui/fcbe2f8f3a.webp" alt="La mascotte de DustFX, un petit personnage blanc tout en cubes, s'accroche au bord du panneau" style="position: absolute; left: calc(50% + 42px); top: -203px; width: 440px; pointer-events: none; filter: drop-shadow(0 10px 10px rgba(0,0,0,.35))">
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 56px 64px; padding-top: 64px">
+<section style="flex: 999 1 560px; min-width: 0">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 18px"><h2 style="margin: 0; font-family: 'Funnel Display', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Reprendre</h2><a href="#accueil" data-todo="La liste des projets" style="color: #B0B0B8; font-weight: 500">Tous les projets</a></div>
+<a href="#atelier" data-start="aurore" aria-label="Ouvrir Aurore polaire · R6 dans l'atelier" style="position: relative; display: block; border-radius: 28px; overflow: hidden; background: #000000">
+<img src="assets/ui/17390aafcd.webp" alt="Rendu de l'effet Aurore polaire : aurore verte au-dessus d'un lac, personnage R6 de dos" style="display: block; width: 100%; aspect-ratio: 16 / 7.2; object-fit: cover">
+<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0,0,0,.55)"><span id="h-bar" style="display: block; width: 73.4%; height: 100%; background: #4DA3FF"></span></span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px">
+<div><div style="font-size: 20px; font-weight: 600">Aurore polaire · R6</div><div style="color: #B0B0B8"><span id="h-stop">Arrêté à 10,30 s sur 14,03.</span> 61 pistes, 70 objets.</div></div>
+<a href="#atelier" data-start="aurore" style="display: flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 14px; background: #FFFFFF; color: #0B0B0C; font-weight: 650">Ouvrir l'atelier</a>
+</div>
+</section>
+
+<section id="connexions" style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0; padding-bottom: 18px; font-family: 'Funnel Display', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Connexions</h2>
+<div style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 16px; background: #1C1C1F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" id="h-cube" stroke="#FFFFFF" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"></path></svg></span><div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 16px">Roblox Studio</div><div id="h-studio" style="color: #B0B0B8">Déconnecté, aperçu intégré</div></div><button class="sec" id="h-link">Connecter</button></div>
+<div style="display: flex; align-items: center; gap: 14px"><span style="display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 16px; background: #1C1C1F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M13 18h7"></path></svg></span><div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 16px">Ton IA</div><div style="color: #B0B0B8">Commande MCP prête</div></div><button class="sec" data-mcp>Copier</button></div>
+<div style="display: flex; align-items: center; gap: 14px"><span style="display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 16px; background: #1C1C1F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B6CFF" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span><div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 16px">Ce PC est activé</div><div style="color: #B0B0B8">Tu n'as plus besoin de ton code</div></div><button class="sec" id="h-code">Changer</button></div>
+</div>
+</section>
+</div>
+
+<section style="padding-top: 72px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; padding-bottom: 18px"><h2 style="margin: 0; font-family: 'Funnel Display', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">13&nbsp;603 textures, beams et meshes</h2><a href="#bibliotheque" style="color: #B0B0B8; font-weight: 500">Ouvrir la bibliothèque</a></div>
+<div id="h-tex" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px"></div>
+</section>
+</main>
+</div>
+</div>
+
+<div class="vue" id="vue-atelier">
+<div class="fond">
+<div id="ecran"></div>
+<header style="position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+<div style="flex: 1 1 260px; display: flex"><div class="glass" style="display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 16px">
+<a href="#accueil" aria-label="Accueil" class="i"><svg width="29" height="27" viewBox="0 -4 652 608" aria-hidden="true"><g fill="#fff"><path d="M44 0H206Q222 0 222 16V134Q222 150 206 150H166Q150 150 150 166V434Q150 450 166 450H240A150 150 0 0 0 388 326Q390 312 406 312H524Q541 312 540 332A300 300 0 0 1 240 600H44Q0 600 0 556V44Q0 0 44 0Z"/><rect x="245.0" y="13.0" width="134" height="134" rx="32.2"/><rect x="393.0" y="125.0" width="106" height="106" rx="25.4"/><rect x="419.0" y="7.0" width="66" height="66" rx="15.8"/><rect x="541.0" y="89.0" width="58" height="58" rx="13.9"/><rect x="536.0" y="212.0" width="40" height="40" rx="9.6"/><rect x="530.0" y="-4.0" width="36" height="36" rx="8.6"/><rect x="628.0" y="36.0" width="24" height="24" rx="5.8"/></g></svg></a>
+<details id="e-projet"><summary><span id="e-nom">Aurore polaire · R6</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="#C4C4CC" stroke-width="1.6" stroke-linecap="round"></path></svg></summary><div class="glass" style="background: #1C1C1F"><button class="b" data-start="aurore">Aurore polaire · R6</button><button class="b" data-start="vide">Effet vide</button></div></details>
+</div></div>
+<div class="glass vues" id="e-vues" role="group" aria-label="Vue" style="display: flex; padding: 4px; border-radius: 16px"></div>
+<div style="flex: 1 1 260px; display: flex; justify-content: flex-end; gap: 8px">
+<div class="glass" style="display: flex; padding: 4px; border-radius: 16px">
+<button class="i" id="e-undo" aria-label="Annuler"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3.5 7.5 7 11M4 7.5h7.5a4.300 4.300 0 0 1 0 8.500H8"></path></svg></button>
+<button class="i" id="e-redo" aria-label="Rétablir"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l3.500 3.500L13 11M16 7.500H8.500a4.300 4.300 0 0 0 0 8.500H12"></path></svg></button>
+<button class="b" data-todo="L'export">Exporter</button>
+</div>
+<button id="e-save" style="height: 52px; padding: 0 20px; border: 0; border-radius: 16px; background: #FFFFFF; color: #0B0B0C; font-weight: 650; font-size: 15px">Enregistrer</button>
+</div>
+</header>
+<div class="milieu" style="position: relative; z-index: 2; flex-grow: 1; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; pointer-events: none">
+<div style="display: flex; align-items: flex-start; gap: 12px; pointer-events: auto">
+<nav class="glass" id="e-dock" aria-label="Outils" style="display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 18px"></nav>
+<section class="glass panneau" id="e-tiroir" aria-label="Tiroir"></section>
+</div>
+<section class="glass panneau" id="e-scene" aria-label="Scène" style="pointer-events: auto">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 8px 8px"><h2>Scène</h2><span id="e-nb" style="color: #B0B0B8"></span></div>
+<div id="e-arbre"></div>
+<div id="e-reglages" style="margin: 14px 8px 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 14px"></div>
+</section>
+</div>
+<section class="glass" id="e-timeline" aria-label="Timeline" style="position: relative; z-index: 2; border-radius: 28px; padding: 12px 20px 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-bottom: 8px">
+<button id="t-play" aria-label="Lecture" style="display: grid; place-items: center; width: 52px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: #4DA3FF; color: #0B0B0C"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 2l9 6-9 6z"></path></svg></button>
+<button class="i" id="t-zero" aria-label="Revenir au début"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v10M13 3L6 8l7 5z"></path></svg></button>
+<span id="t-temps" style="padding-left: 6px; min-width: 66px; font-family: 'Funnel Display', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em"></span><span id="t-duree" style="color: #B0B0B8; padding-top: 6px"></span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; margin-left: auto"><button class="b" id="t-emettre">Émettre</button><button class="b" id="t-vider">Vider</button><button class="b" id="t-capture">Capture</button><button class="b" id="t-boucle" aria-pressed="false">Boucle</button></div>
+</div>
+<div style="position: relative">
+<div id="t-pistes"></div>
+<div style="position: absolute; left: 116px; right: 0; top: -6px; bottom: -4px; pointer-events: none"><span id="t-tete" style="position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #FFFFFF"></span></div>
+</div>
+<input id="t-clavier" type="range" min="0" step="0.05" aria-label="Tête de lecture" style="position: absolute; left: 20px; bottom: 0; width: 1px; height: 1px; opacity: 0">
+</section>
+</div>
+
+</div>
+
+<div class="vue" id="vue-bibliotheque" hidden>
+<div style="min-height: 100dvh; background: #0B0B0C; color: #FFFFFF; font-family: 'Funnel Sans', sans-serif; font-size: 15px; line-height: 1.45">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 20px 32px">
+<a href="#accueil" style="display: flex; align-items: center; gap: 12px; flex: 1 1 200px"><svg width="36" height="34" viewBox="0 -4 652 608" aria-hidden="true"><g fill="#fff"><path d="M44 0H206Q222 0 222 16V134Q222 150 206 150H166Q150 150 150 166V434Q150 450 166 450H240A150 150 0 0 0 388 326Q390 312 406 312H524Q541 312 540 332A300 300 0 0 1 240 600H44Q0 600 0 556V44Q0 0 44 0Z"/><rect x="245.0" y="13.0" width="134" height="134" rx="32.2"/><rect x="393.0" y="125.0" width="106" height="106" rx="25.4"/><rect x="419.0" y="7.0" width="66" height="66" rx="15.8"/><rect x="541.0" y="89.0" width="58" height="58" rx="13.9"/><rect x="536.0" y="212.0" width="40" height="40" rx="9.6"/><rect x="530.0" y="-4.0" width="36" height="36" rx="8.6"/><rect x="628.0" y="36.0" width="24" height="24" rx="5.8"/></g></svg><span style="font-family: 'Funnel Display', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">DustFX</span></a>
+<nav aria-label="Principale" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a class="nav" href="#accueil">Accueil</a>
+<a class="nav" href="#atelier">Atelier</a>
+<a class="nav" aria-current="page" href="#bibliotheque" style="color: #FFFFFF; background: rgba(255,255,255,.12)">Bibliothèque</a>
+<a class="nav" href="#accueil" data-to="connexions">Connexions</a>
+</nav>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; flex: 1 1 200px">
+<button class="ic" aria-label="Réglages" data-todo="Les réglages"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"></path><circle cx="13" cy="6" r="2"></circle><circle cx="7" cy="14" r="2"></circle></svg></button>
+<button class="nav" data-todo="La version anglaise" style="border: 0; background: none; height: 44px">FR</button>
+</div>
+</header>
+
+<main style="max-width: 1376px; box-sizing: border-box; margin: 0 auto; padding: 36px 32px 56px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; padding-bottom: 32px">
+<h1 style="margin: 0; font-family: 'Funnel Display', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em">Bibliothèque</h1>
+<label style="flex: 1 1 320px; display: flex; align-items: center; gap: 12px; height: 56px; box-sizing: border-box; padding: 0 20px; border-radius: 18px; background: #1A1A1D"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#B0B0B8" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.500"></circle><path d="M13.200 13.200L17 17"></path></svg><input id="b-q" type="search" aria-label="Chercher dans la bibliothèque" placeholder="Chercher parmi 13 603" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 17px"></label>
+<div role="group" aria-label="Type" id="b-kinds" style="display: flex; gap: 4px; padding: 6px; border-radius: 18px; background: #1A1A1D"></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 32px">
+<div style="flex: 999 1 560px; min-width: 0">
+<div id="b-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px"></div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 28px; color: #B0B0B8"><button class="ic" id="b-prev" aria-label="Page précédente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"></path></svg></button><span id="b-page">Page 10 sur 378</span><button class="ic" id="b-next" aria-label="Page suivante"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"></path></svg></button></div>
+</div>
+
+<aside aria-label="Aperçu de l'élément" style="flex: 1 1 320px; max-width: 100%; box-sizing: border-box; padding: 16px; border-radius: 28px; background: #161618">
+<div id="b-view" style="position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #000000; isolation: isolate"></div>
+<div style="padding: 20px 8px 8px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><h2 style="margin: 0; font-family: 'Funnel Display', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em" id="b-name"></h2><span id="b-kind" style="color: #B0B0B8"></span></div>
+<div role="group" aria-label="Teinte" style="display: flex; align-items: center; gap: 6px"><span style="margin-right: auto; font-weight: 500">Teinte</span><span id="b-tints" style="display: flex; gap: 6px"></span></div>
+<button id="b-add" style="height: 52px; border: 0; border-radius: 16px; background: #FFFFFF; color: #0B0B0C; font-weight: 650; font-size: 16px">Ajouter à l'effet</button>
+<a id="b-see" href="#atelier" hidden style="text-align: center; padding: 6px; font-weight: 600">Voir dans l'atelier</a>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+
+<div id="mot" role="status" aria-live="polite"></div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const fr = (n) => n.toFixed(2).replace('.', ',');
+const CALME = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- Bibliothèque d'éléments ---------- */
+const IMG = {
+  t01: 'assets/ui/41dbaa3e04.webp',
+  t02: 'assets/ui/edb8d0369f.webp',
+  t03: 'assets/ui/fef1f6f1ff.webp',
+  t07: 'assets/ui/4cf953d241.webp',
+  t08: 'assets/ui/2d4324bd13.webp',
+  t09: 'assets/ui/62e96f5608.webp',
+  t10: 'assets/ui/1a7317c4ff.webp',
+  t11: 'assets/ui/18ca9683eb.webp',
+  t12: 'assets/ui/9e63c1c3f4.webp',
+  t13: 'assets/ui/cfe6437e0d.webp',
+  t15: 'assets/ui/ef68affa26.webp',
+  t16: 'assets/ui/0052663d35.webp',
+  t17: 'assets/ui/ed213591d5.webp',
+  t18: 'assets/ui/7818823108.webp',
+  t19: 'assets/ui/586a47f623.webp',
+  t20: 'assets/ui/2153f56b71.webp',
+  t21: 'assets/ui/6b666c94de.webp',
+  t22: 'assets/ui/4064bcb5a5.webp',
+  aurore: 'assets/ui/17390aafcd.webp'
+};
+const TEX = [['t09','Anneau tech'],['t03','Orbe électrique'],['t01','Anneau de fumée'],['t12','Éclat prisme'],['t11','Triple spirale'],['t02','Soleil à pointes'],['t22','Cercle alchimique'],['t07','Anneau prisme'],['t16','Double anneau'],['t20','Cible'],['t13','Sceau foudre'],['t18','Reflet prisme'],['t08','Nuage doux'],['t10','Anneau de poussière'],['t15','Étincelle spirale'],['t17','Anneau de vent'],['t19','Orbite'],['t21','Cadre sci-fi']]
+  .map(([f, label]) => ({ kind: 'Textures', label, src: IMG[f] }));
+const BEAMS = [12, 30, 50, 8, 22, 40, 18, 34, 5, 26, 14, 44].map((w, i) => {
+  const a = 'rgba(255,255,255,' + (0.35 + (i % 4) * 0.18) + ') ';
+  return { kind: 'Beams', label: 'Beam ' + (i + 1), beam: 'linear-gradient(' + (i % 2 ? 90 : 0) + 'deg,transparent ' + (50 - w / 2 - 6) + '%,' + a + (50 - w / 6) + '%,#fff 50%,' + a + (50 + w / 6) + '%,transparent ' + (50 + w / 2 + 6) + '%)' };
+});
+const MESHES = [['Sphère','M32 10a22 22 0 1 0 .01 0M10 32a22 8 0 0 0 44 0a22 8 0 0 0 -44 0M32 10a8 22 0 0 0 0 44a8 22 0 0 0 0 -44'],['Tore','M10 32a22 10 0 1 0 44 0a22 10 0 1 0 -44 0M18 32a14 5 0 1 0 28 0a14 5 0 1 0 -28 0'],['Cône','M32 8L12 48a20 7 0 0 0 40 0L32 8M32 8v47'],['Cylindre','M14 16a18 6 0 1 0 36 0a18 6 0 1 0 -36 0V48a18 6 0 0 0 36 0V16'],['Cube','M32 8L54 20V44L32 56L10 44V20L32 8M10 20L32 32L54 20M32 32V56'],['Croissant','M8 40C20 8 44 8 56 40C44 26 20 26 8 40Z']]
+  .map(([label, d]) => ({ kind: 'Meshes', label, d }));
+const TOUT = { Textures: TEX, Beams: BEAMS, Meshes: MESHES };
+const TEINTES = [['#FFFFFF','Blanc'],['#8B6CFF','Violet'],['#4DA3FF','Bleu'],['#2EF29A','Vert'],['#FF8A4C','Orange']];
+const vignette = (a) => a.src ? `<img src="${a.src}" alt="" style="display:block;width:100%;height:100%;object-fit:cover">`
+  : a.beam ? `<span style="display:block;width:100%;height:100%;background:${a.beam}"></span>`
+  : `<svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" stroke="#E4E4EA" stroke-width="1" aria-hidden="true" style="display:block"><path d="${a.d}"></path></svg>`;
+const pastilles = (cur, fond) => TEINTES.map(([hex, l]) => `<button data-teinte="${hex}" aria-label="${l}" aria-pressed="${cur === hex}" style="display:grid;place-items:center;width:34px;height:44px;padding:0;border:0;background:none"><span style="width:24px;height:24px;border-radius:9px;background:${hex};box-shadow:0 0 0 3px ${fond},0 0 0 5px ${cur === hex ? '#fff' : 'transparent'}"></span></button>`).join('');
+
+/* ---------- État ---------- */
+const px = (a) => a.map((x) => (x - 445) / 1761);
+const CAM = px([445,523,584,684,748,821,875,920,983,1050,1120,1182,1240,1310,1385,1434,1508,1578,1667,1760,1862,1930,2015,2064,2133,2200]);
+const CORPS = px([445,470,510,557,606,662,724,752,781,812,846,875,917,945,969,997,1024,1052,1076,1103,1123,1158,1187,1208,1240,1268,1296,1324,1363,1387,1410,1435,1464,1524,1595,1655,1712,1816,1863,1918,2003,2047,2079,2121,2169,2204]);
+const OBJETS = ['Aurore · R6', 'Tête', 'Torse', 'Bras droit', 'Bras gauche'];
+let E = { projet: 'aurore', studio: false, active: false, drawer: innerWidth < 900 ? null : 'Textures', vue: 'Aperçu', sel: 'Aurore · R6', gain: 1, sol: true, manne: false, boucle: false, note: '',
+  projets: { aurore: { nom: 'Aurore polaire · R6', duree: 14.03, t: 10.3, calques: [], cles: {} }, vide: { nom: 'Effet vide', duree: 5, t: 0, calques: [], cles: {} } } };
+const proj = () => E.projets[E.projet];
+let joue = false, raf = 0, passe = [], futur = [], numero = 0;
+
+/* ---------- Message court ---------- */
+let minuteur;
+const mot = (texte) => { $('mot').textContent = texte; $('mot').classList.add('on'); clearTimeout(minuteur); minuteur = setTimeout(() => $('mot').classList.remove('on'), 3200); };
+
+/* ---------- Navigation entre les écrans ---------- */
+const VUES = ['atelier', 'accueil', 'bibliotheque', 'activation'];
+let ici = null;
+const montrer = () => {
+  const v = VUES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'atelier';
+  if (v === ici) return;
+  ici = v; pause(); $('mot').classList.remove('on'); $('mot').style.bottom = v === 'atelier' && innerWidth > 900 ? '300px' : '';
+  for (const n of VUES) $('vue-' + n).hidden = n !== v;
+  scrollTo(0, 0);
+  if (v === 'accueil') accueil(); if (v === 'atelier') atelier(); if (v === 'bibliotheque') biblio(); if (v === 'activation') activation();
+};
+const aller = (v) => { if (location.hash !== '#' + v) location.hash = v; montrer(); };
+addEventListener('hashchange', montrer);
+
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-todo],[data-mcp],[data-start],[data-code],[data-to],[data-go],a[href^="#"]');
+  if (!el) return;
+  const d = el.dataset;
+  if (el.matches('a')) { if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); }
+  if (d.todo) return mot(d.todo + ' : pas encore dans cet aperçu.');
+  if ('mcp' in d) return mot("Dans l'app, ce bouton copie ta commande MCP.");
+  if (d.start) return ouvrir(d.start);
+  if ('code' in d) { E.active = false; return aller('activation'); }
+  if (d.go) { aller(d.go); if (d.focus) $(d.focus).focus(); return; }
+  aller(el.hash.slice(1));
+  if (d.to) $(d.to).scrollIntoView({ behavior: CALME.matches ? 'auto' : 'smooth' });
+  else if (el.closest('.vue')) scrollTo(0, 0);
+});
+const ouvrir = (quoi) => {
+  if (quoi === 'aurore' || quoi === 'vide') { E.projet = quoi; E.sel = quoi === 'aurore' ? 'Aurore · R6' : (proj().calques[0] || {}).id || 'Caméra'; passe = []; futur = []; if (quoi === 'vide' && innerWidth >= 900) E.drawer = 'Textures'; }
+  else E.drawer = quoi === 'video' ? 'Références' : 'Recette';
+  $('e-projet').open = false; $('mot').classList.remove('on');
+  if (ici === 'atelier') { pause(); atelier(); } else aller('atelier');
+};
+
+/* ---------- Accueil ---------- */
+const accueil = () => {
+  const p = E.projets.aurore;
+  $('h-bar').style.width = p.t / p.duree * 100 + '%';
+  $('h-stop').textContent = 'Arrêté à ' + fr(p.t) + ' s sur ' + fr(p.duree) + '.';
+  $('h-studio').textContent = E.studio ? 'Connecté' : 'Déconnecté, aperçu intégré';
+  $('h-link').textContent = E.studio ? 'Couper' : 'Connecter';
+  $('h-cube').setAttribute('stroke', E.studio ? '#4DA3FF' : '#FFFFFF');
+};
+$('h-link').onclick = () => { E.studio = !E.studio; accueil(); };
+$('h-code').onclick = () => { E.active = false; aller('activation'); };
+$('h-tex').innerHTML = [2, 1, 0, 3, 4, 5, 6, 7, 8].map((i) => `<button class="tex" data-i="${i}" aria-label="${TEX[i].label}">${vignette(TEX[i])}</button>`).join('');
+$('h-tex').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { Object.assign(L, { type: 'Textures', i: +b.dataset.i, page: 10, q: '' }); aller('bibliotheque'); } };
+
+/* ---------- Activation ---------- */
+const activation = () => { $('a-form').hidden = E.active; $('a-ok').hidden = !E.active; $('a-autre').hidden = !E.active; };
+$('a-form').onsubmit = (e) => {
+  e.preventDefault();
+  if (!$('a-champ').value.trim()) { $('a-aide').textContent = 'Entre un code pour continuer.'; $('a-champ').focus(); return; }
+  $('a-champ').value = ''; $('a-aide').textContent = "Dans cet aperçu, n'importe quel code marche."; E.active = true; activation(); $('a-ok').querySelector('button').focus();
+};
+$('a-autre').onclick = () => { E.active = false; activation(); $('a-champ').focus(); };
+
+/* ---------- Bibliothèque ---------- */
+const L = { type: 'Textures', i: 0, page: 10, q: '', teinte: '#8B6CFF', ajoute: false };
+const PAGES = 378;
+const liste = () => {
+  const src = TOUT[L.type], k = ((L.page - 10) * 5 % src.length + src.length) % src.length;
+  const tour = [...src.slice(k), ...src.slice(0, k)], net = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return L.q ? src.filter((a) => net(a.label).includes(net(L.q.trim()))) : tour;
+};
+const biblio = () => {
+  const l = liste(); if (L.i >= l.length) L.i = 0; const a = l[L.i];
+  $('b-kinds').innerHTML = Object.keys(TOUT).map((k) => `<button data-k="${k}" aria-pressed="${L.type === k}" style="height:44px;padding:0 20px;border:0;border-radius:12px;background:${L.type === k ? '#fff' : 'transparent'};color:${L.type === k ? '#0B0B0C' : '#B0B0B8'};font-weight:600">${k}</button>`).join('');
+  $('b-grid').innerHTML = l.length ? l.map((x, i) => `<button class="tex" data-i="${i}" aria-label="${x.label}" aria-pressed="${i === L.i}">${vignette(x)}</button>`).join('') : `<p style="grid-column:1/-1;margin:0;padding:48px 0;font-size:18px;color:#B0B0B8">Rien ne s'appelle « ${esc(L.q)} ». Essaie « anneau » ou « prisme ».</p>`;
+  if ($('b-q').value !== L.q) $('b-q').value = L.q;
+  $('b-page').textContent = L.q ? l.length + (l.length > 1 ? ' résultats' : ' résultat') : 'Page ' + L.page + ' sur ' + PAGES;
+  $('b-prev').hidden = $('b-next').hidden = !!L.q;
+  if (a) { $('b-view').innerHTML = `<div style="position:absolute;inset:0">${vignette(a)}</div><span style="position:absolute;inset:0;background:${L.teinte};mix-blend-mode:multiply"></span>`; $('b-name').textContent = a.label; $('b-kind').textContent = { Textures: 'Texture', Beams: 'Beam', Meshes: 'Mesh' }[L.type]; }
+  $('b-tints').innerHTML = pastilles(L.teinte, '#161618');
+  $('b-add').disabled = !a; $('b-add').textContent = L.ajoute ? 'Ajouté à ' + proj().nom.split(' ·')[0] : "Ajouter à l'effet"; $('b-see').hidden = !L.ajoute;
+};
+const refocus = (sel) => { const n = document.querySelector(sel); if (n) n.focus({ preventScroll: true }); };
+$('b-q').oninput = (e) => { L.q = e.target.value; L.i = 0; L.ajoute = false; biblio(); };
+$('b-kinds').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) { Object.assign(L, { type: b.dataset.k, i: 0, ajoute: false }); biblio(); refocus(`#b-kinds [data-k="${L.type}"]`); } };
+$('b-grid').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { L.i = +b.dataset.i; L.ajoute = false; biblio(); refocus(`#b-grid [data-i="${L.i}"]`); } };
+$('b-tints').onclick = (e) => { const b = e.target.closest('[data-teinte]'); if (b) { L.teinte = b.dataset.teinte; L.ajoute = false; biblio(); refocus(`#b-tints [data-teinte="${L.teinte}"]`); } };
+const page = (n) => { L.page = (L.page - 1 + n + PAGES) % PAGES + 1; L.i = 0; L.ajoute = false; biblio(); };
+$('b-prev').onclick = () => page(-1); $('b-next').onclick = () => page(1);
+$('b-add').onclick = () => { ajouter(liste()[L.i], L.teinte); L.ajoute = true; biblio(); };
+
+/* ---------- Atelier : modifications et historique ---------- */
+const photo = () => JSON.stringify({ c: proj().calques, k: proj().cles });
+const noter = () => { passe.push(photo()); futur = []; if (passe.length > 60) passe.shift(); $('e-save').textContent = 'Enregistrer'; };
+const revenir = (de, vers) => { if (!de.length) return; vers.push(photo()); const o = JSON.parse(de.pop()); proj().calques = o.c; proj().cles = o.k; if (!pistes().some((p) => p.id === E.sel) && !OBJETS.includes(E.sel)) E.sel = E.projet === 'aurore' ? 'Aurore · R6' : 'Caméra'; atelier(); };
+const ajouter = (a, teinte) => {
+  noter(); const n = proj().calques.length;
+  const c = { id: 'c' + Date.now().toString(36) + numero++, label: a.label, src: a.src, beam: a.beam, d: a.d, teinte: teinte || '#FFFFFF', x: 50 + (n % 3) * 7 - (n ? 4 : 0), y: 40 + (n % 2) * 8, taille: 240, gain: 1 };
+  proj().calques.push(c); E.sel = c.id; return c;
+};
+const calque = () => proj().calques.find((c) => c.id === E.sel);
+const pistes = () => {
+  const p = proj(), l = [{ id: 'Caméra', label: 'Caméra', k: E.projet === 'aurore' ? CAM : [0, 1] }];
+  if (E.projet === 'aurore') OBJETS.forEach((o) => l.push({ id: o, label: o, k: CORPS }));
+  p.calques.forEach((c) => l.splice(1, 0, { id: c.id, label: c.label, k: [0, .5, 1] }));
+  return l.map((x) => ({ ...x, k: [...x.k, ...(p.cles[x.id] || [])] }));
+};
+const POS = (r) => r * 98.4 + .8;
+
+/* ---------- Atelier : dessin ---------- */
+const DOCK = [['Textures','M4 4h14v14H4zM4 14l4-4 4 4 2-2 4 4M13.5 8h.01'],['Beams','M3 15C8 15 8 7 13 7h6M3 19c7 0 7-8 12-8h4'],['Meshes','M11 3l7 4v8l-7 4-7-4V7zM4 7l7 4 7-4M11 11v8'],['Références','M3 5h16v12H3zM9.5 8.5v5l4-2.5z'],['Direction','M4 6h14M4 11h9M4 16h6'],['Recette','M8 4C5 4 7 9 4 11c3 2 1 7 4 7M14 4c3 0 1 5 4 7-3 2-1 7-4 7']];
+let video = null;
+const ecran = () => {
+  const p = proj(), a = E.projet === 'aurore', e = $('ecran');
+  e.className = E.vue === 'Disposition' ? 'dispo' : '';
+  e.innerHTML = `<div class="rendu" id="r-rendu">${a ? `<img src="${IMG.aurore}" alt="Rendu de l'effet Aurore polaire, personnage R6 de dos face à un lac"><img class="voile" id="r-voile" src="${IMG.aurore}" alt="">${E.sol ? '' : '<div class="sansol"></div>'}` : E.sol ? '<div class="grille"></div>' : ''}${E.manne ? '<img class="manne" src="assets/ui/4cff01169a.webp" alt="Mannequin" style="left:58%;top:auto;width:auto;height:42%;object-fit:contain;inset:auto auto 26% 58%">' : ''}</div>`
+    + p.calques.map((c) => `<button class="cal" data-c="${c.id}" aria-label="${c.label}, à déplacer avec la souris ou les flèches" style="left:${c.x}%;top:${c.y}%;width:${c.taille}px"><span class="q"><span class="tourne" style="display:block">${vignette(c)}</span><span class="teinte" style="background:${c.teinte}"></span></span></button>`).join('')
+    + (calque() ? `<span class="cadre" id="r-cadre"></span>` : '')
+    + (!a && !p.calques.length ? `<div style="position:absolute;left:0;right:0;top:36%;text-align:center;font-size:18px"><div style="font-family:'Funnel Display',sans-serif;font-size:32px;font-weight:600;letter-spacing:-.03em">Scène vide</div><div style="color:#C4C4CC">Ouvre les textures à gauche et cliques-en une.</div></div>` : '')
+    + (E.vue === 'Roblox Studio' ? `<div style="position:absolute;left:50%;top:34%;z-index:3;width:min(360px,86vw);transform:translateX(-50%);padding:24px;border-radius:24px;background:#161618;text-align:center;font-size:15px"><h2 style="margin:0 0 6px;font-size:22px">${E.studio ? 'Studio est connecté' : "Studio n'est pas connecté"}</h2><p style="margin:0 0 18px;color:#C4C4CC">${E.studio ? "Dans l'app, l'effet joue ici directement dans ton jeu." : "Connecte Roblox Studio pour voir l'effet dans ton jeu."}</p><button id="r-studio" style="height:48px;padding:0 22px;border:0;border-radius:14px;background:#fff;color:#0B0B0C;font-weight:650">${E.studio ? "Revenir à l'aperçu" : 'Connecter'}</button></div>` : '');
+  placer();
+};
+const placer = () => {
+  const c = calque(), k = $('r-cadre');
+  if (c && k) Object.assign(k.style, { left: c.x + '%', top: c.y + '%', width: c.taille + 20 + 'px', height: c.taille + 20 + 'px' });
+};
+const temps = () => {
+  const p = proj(), r = p.t / p.duree, h = POS(r) + '%', a = r * Math.PI * 2;
+  $('t-temps').textContent = fr(p.t); $('t-tete').style.left = h; $('t-pistes').style.setProperty('--h', h); $('t-clavier').value = p.t;
+  const n = $('r-rendu'); if (!n) return;
+  n.style.transform = `scale(${1.05 + .03 * Math.sin(a)}) translate(${Math.sin(a) * 1.1}%,${Math.cos(a) * .5}%)`; n.style.filter = `brightness(${E.gain})`;
+  const v = $('r-voile'); if (v) v.style.transform = `translateX(${Math.sin(p.t * 1.1) * 26}px) scaleY(${1 + .05 * Math.sin(p.t * .8)})`;
+  document.querySelectorAll('#ecran .cal').forEach((b) => { const c = p.calques.find((x) => x.id === b.dataset.c); if (!c) return; const s = 1 + .09 * Math.sin(p.t * 2.2); b.firstChild.style.transform = `scale(${s})`; b.firstChild.style.opacity = Math.min(1, c.gain); b.firstChild.style.filter = `brightness(${Math.max(1, c.gain)})`; b.querySelector('.tourne').style.transform = c.beam ? '' : `rotate(${p.t * 42}deg)`; });
+};
+const recette = () => JSON.stringify({ nom: proj().nom, duree: proj().duree, elements: proj().calques.map((c) => ({ nom: c.label, teinte: c.teinte, taille: Math.round(c.taille), position: [Math.round(c.x), Math.round(c.y)], intensite: +c.gain.toFixed(2) })) }, null, 2);
+const tiroir = () => {
+  const d = E.drawer, t = $('e-tiroir'); t.hidden = !d; if (!d) return;
+  let h = `<div style="display:flex;align-items:baseline;justify-content:space-between"><h2>${d}</h2></div>`;
+  if (TOUT[d]) h += `<p style="margin:-8px 0 0;color:#C4C4CC">Clique pour ajouter à l'effet.</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${TOUT[d].slice(0, 12).map((a, i) => `<button class="tx" data-i="${i}" aria-label="Ajouter ${a.label}">${vignette(a)}</button>`).join('')}</div><a class="b plein" href="#bibliotheque" style="display:grid;place-items:center">Ouvrir la bibliothèque</a>`;
+  if (d === 'Références') h += (video ? `<video src="${video}" controls muted loop playsinline style="width:100%;border-radius:14px;background:#000"></video>` : '<p style="margin:0;color:#C4C4CC;font-size:15px">Ajoute une vidéo : elle reste ouverte à côté de l\'aperçu pendant que tu animes.</p>') + '<button class="b plein" id="d-video">' + (video ? 'Changer de vidéo' : 'Ajouter une vidéo') + '</button>';
+  if (d === 'Direction') h += `<label style="display:flex;flex-direction:column;gap:10px;color:#C4C4CC;font-size:15px">Note l'intention de l'effet pour la garder sous les yeux.<textarea id="d-note" rows="6" style="resize:vertical;padding:12px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:16px">${esc(E.note)}</textarea></label>`;
+  if (d === 'Recette') h += `<p style="margin:0;color:#C4C4CC;font-size:15px">Les éléments que tu ajoutes s'écrivent ici.</p><pre tabindex="0" style="margin:0;padding:12px;max-height:240px;overflow:auto;border-radius:12px;background:rgba(0,0,0,.5);font-size:13px;line-height:1.5">${esc(recette())}</pre><button class="b plein" id="d-copie">Copier le JSON</button>`;
+  t.innerHTML = h;
+};
+const scene = () => {
+  const p = proj(), c = calque();
+  const n0 = (E.projet === 'aurore' ? 70 : 0) + p.calques.length;
+  $('e-nb').textContent = n0 + (n0 > 1 ? ' objets' : ' objet') + ' sur 400';
+  const l = [...p.calques.map((x) => [x.id, x.label, 12]), ...(E.projet === 'aurore' ? OBJETS.map((o, i) => [o, o, i ? 32 : 12]) : [])];
+  $('e-arbre').style.maxHeight = c ? '108px' : '';
+  $('e-arbre').innerHTML = l.length ? l.map(([id, n, m]) => `<button data-s="${id}" aria-pressed="${E.sel === id}" style="padding:0 12px 0 ${m}px">${n}</button>`).join('') : '<p style="margin:4px 8px;color:#B0B0B8">Aucun objet pour l\'instant.</p>';
+  const cur = (id, n, v, min, max, pas, txt) => `<label style="display:grid;grid-template-columns:1fr auto;gap:8px 12px"><span style="font-weight:600">${n}</span><span id="${id}-v" style="color:#B0B0B8">${txt}</span><input id="${id}" type="range" min="${min}" max="${max}" step="${pas}" value="${v}" style="grid-column:1/-1"></label>`;
+  const g = c ? c.gain : E.gain;
+  $('e-reglages').innerHTML = cur('g-gain', 'Intensité', g, .2, 1.8, .05, fr(g))
+    + (c ? cur('g-taille', 'Taille', c.taille, 80, 640, 10, Math.round(c.taille) + ' px') + `<div id="g-teintes" role="group" aria-label="Teinte" style="display:flex;align-items:center"><span style="margin-right:auto;font-weight:600">Teinte</span>${pastilles(c.teinte, '#17171a')}</div>` : '')
+    + `<button class="b plein" id="g-cle" style="display:flex;align-items:center;justify-content:center;gap:10px"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#4DA3FF"></circle></svg>Poser une clé ici</button>`
+    + (c ? '<button class="b" id="g-suppr">Supprimer</button>' : `<label style="display:flex;align-items:center;justify-content:space-between;min-height:28px">Sol<input type="checkbox" id="g-sol" ${E.sol ? 'checked' : ''}></label><label style="display:flex;align-items:center;justify-content:space-between;min-height:28px">Mannequin<input type="checkbox" id="g-manne" ${E.manne ? 'checked' : ''}></label>`);
+};
+const timeline = () => {
+  const p = proj(), haut = $('t-pistes').scrollTop;
+  $('t-duree').textContent = 'sur ' + fr(p.duree) + ' s'; $('t-clavier').max = p.duree;
+  $('t-pistes').innerHTML = pistes().map((x) => `<div class="p ${E.sel === x.id ? 'on' : ''}"><button data-s="${x.id}" title="${x.label}">${x.label}</button><div class="r"><u></u>${x.k.map((k) => `<i style="left:${POS(k)}%"></i>`).join('')}</div></div>`).join('');
+  $('t-pistes').scrollTop = haut;
+  $('t-boucle').setAttribute('aria-pressed', E.boucle); $('t-boucle').style.color = E.boucle ? '#4DA3FF' : '';
+};
+const boutons = () => {
+  $('e-nom').textContent = proj().nom;
+  $('e-vues').innerHTML = ['Aperçu', 'Disposition', 'Roblox Studio'].map((v) => `<button class="b" data-v="${v}" aria-pressed="${E.vue === v}" style="font-weight:600">${v}</button>`).join('');
+  $('e-dock').innerHTML = DOCK.map(([n, d]) => `<button class="i" data-d="${n}" title="${n}" aria-label="${n}" aria-pressed="${E.drawer === n}"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"></path></svg></button>`).join('');
+  $('e-undo').disabled = !passe.length; $('e-redo').disabled = !futur.length;
+};
+const atelier = () => { boutons(); ecran(); tiroir(); scene(); timeline(); temps(); };
+const choisir = (id) => { E.sel = id; ecran(); scene(); timeline(); temps(); };
+
+/* ---------- Atelier : lecture ---------- */
+const icone = () => { $('t-play').setAttribute('aria-label', joue ? 'Pause' : 'Lecture'); $('t-play').querySelector('path').setAttribute('d', joue ? 'M3 2h3v12H3zM10 2h3v12h-3z' : 'M4 2l9 6-9 6z'); };
+const pause = () => { joue = false; cancelAnimationFrame(raf); icone(); };
+const lire = () => {
+  const p = proj(); if (p.t >= p.duree) p.t = 0; joue = true; icone(); let avant = performance.now();
+  const pas = (now) => { if (!joue) return; p.t += Math.max(0, now - avant) / 1000; avant = now; if (p.t >= p.duree) { if (E.boucle) p.t = 0; else { p.t = p.duree; temps(); return pause(); } } temps(); raf = requestAnimationFrame(pas); };
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(pas);
+};
+$('t-play').onclick = () => joue ? pause() : lire();
+$('t-zero').onclick = () => { pause(); proj().t = 0; temps(); };
+$('t-emettre').onclick = () => { proj().t = 0; lire(); };
+$('t-boucle').onclick = () => { E.boucle = !E.boucle; timeline(); };
+$('t-vider').onclick = () => { if (!proj().calques.length) return mot("Aucun élément ajouté à retirer."); noter(); proj().calques = []; E.sel = E.projet === 'aurore' ? 'Aurore · R6' : 'Caméra'; atelier(); mot('Éléments retirés. Annuler les remet.'); };
+$('t-capture').onclick = () => { const e = $('ecran'); e.classList.remove('eclair'); void e.offsetWidth; e.classList.add('eclair'); setTimeout(() => e.classList.remove('eclair'), 400); mot("Dans l'app, l'image du rendu est enregistrée ici."); };
+$('t-clavier').oninput = (e) => { pause(); proj().t = +e.target.value; temps(); };
+$('e-undo').onclick = () => revenir(passe, futur); $('e-redo').onclick = () => revenir(futur, passe);
+$('e-save').onclick = () => { $('e-save').textContent = 'Enregistré'; };
+$('e-vues').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) { E.vue = b.dataset.v; boutons(); ecran(); temps(); refocus(`#e-vues [data-v="${E.vue}"]`); } };
+$('e-dock').onclick = (e) => { const b = e.target.closest('[data-d]'); if (b) { const n = b.dataset.d; E.drawer = E.drawer === n ? null : n; boutons(); tiroir(); refocus(`#e-dock [data-d="${n}"]`); } };
+$('e-arbre').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) { const id = b.dataset.s; choisir(id); refocus(`#e-arbre [data-s="${id}"]`); } };
+
+/* Tiroir */
+const fichier = Object.assign(document.createElement('input'), { type: 'file', accept: 'video/*' });
+fichier.onchange = () => { if (fichier.files[0]) { if (video) URL.revokeObjectURL(video); video = URL.createObjectURL(fichier.files[0]); tiroir(); } };
+$('e-tiroir').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.i) { ajouter(TOUT[E.drawer][+b.dataset.i]); atelier(); refocus(`#e-tiroir [data-i="${b.dataset.i}"]`); }
+  if (b.id === 'd-video') fichier.click();
+  if (b.id === 'd-copie') navigator.clipboard.writeText(recette()).then(() => mot('JSON copié.'), () => mot('La copie est bloquée ici. Sélectionne le texte à la main.'));
+});
+$('e-tiroir').addEventListener('input', (e) => { if (e.target.id === 'd-note') E.note = e.target.value; });
+
+/* Réglages */
+let note1 = false;
+$('e-reglages').addEventListener('input', (e) => {
+  const c = calque(), v = +e.target.value, id = e.target.id;
+  if (c && !note1 && (id === 'g-gain' || id === 'g-taille')) { noter(); note1 = true; boutons(); }
+  if (id === 'g-gain') { c ? c.gain = v : E.gain = v; $('g-gain-v').textContent = fr(v); temps(); }
+  if (id === 'g-taille') { c.taille = v; $('g-taille-v').textContent = v + ' px'; document.querySelector(`[data-c="${c.id}"]`).style.width = v + 'px'; placer(); }
+  if (id === 'g-sol') { E.sol = e.target.checked; ecran(); temps(); }
+  if (id === 'g-manne') { E.manne = e.target.checked; ecran(); temps(); }
+});
+$('e-reglages').addEventListener('change', () => { note1 = false; if (E.drawer === 'Recette') tiroir(); });
+$('e-reglages').addEventListener('click', (e) => {
+  const b = e.target.closest('button'), c = calque(); if (!b) return;
+  if (b.dataset.teinte) { noter(); c.teinte = b.dataset.teinte; atelier(); refocus(`#g-teintes [data-teinte="${c.teinte}"]`); }
+  if (b.id === 'g-suppr') { noter(); proj().calques = proj().calques.filter((x) => x !== c); E.sel = E.projet === 'aurore' ? 'Aurore · R6' : (proj().calques[0] || {}).id || 'Caméra'; atelier(); }
+  if (b.id === 'g-cle') { const p = proj(), id = E.sel, n = pistes().find((x) => x.id === id).label; noter(); (p.cles[id] ||= []).push(p.t / p.duree); boutons(); timeline(); temps(); mot('Clé posée sur ' + n + ' à ' + fr(p.t) + ' s.'); }
+});
+
+/* Timeline à la souris */
+$('t-pistes').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { const id = b.dataset.s; choisir(id); refocus(`#t-pistes [data-s="${id}"]`); } });
+$('t-pistes').addEventListener('pointerdown', (e) => {
+  const r = e.target.closest('.r'); if (!r || e.button) return;
+  pause(); const boite = r.getBoundingClientRect(), p = proj();
+  const suivre = (x) => { p.t = Math.min(1, Math.max(0, ((x - boite.left) / boite.width * 100 - .8) / 98.4)) * p.duree; temps(); };
+  suivre(e.clientX); $('t-clavier').focus({ preventScroll: true }); e.preventDefault();
+  const bouge = (ev) => suivre(ev.clientX), fin = () => { removeEventListener('pointermove', bouge); removeEventListener('pointerup', fin); removeEventListener('pointercancel', fin); };
+  addEventListener('pointermove', bouge); addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
+});
+
+/* Éléments dans l'aperçu */
+$('ecran').addEventListener('click', (e) => { if (e.target.closest('#r-studio')) { if (E.studio) E.vue = 'Aperçu'; else { E.studio = true; mot('Studio connecté, pour de faux : cet aperçu ne touche pas à ton jeu.'); } boutons(); ecran(); temps(); } });
+$('ecran').addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.cal'); if (!b || e.button) return;
+  e.preventDefault(); const id = b.dataset.c; if (E.sel !== id) choisir(id);
+  const n = document.querySelector(`[data-c="${id}"]`), c = calque(), boite = $('ecran').getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, cx = c.x, cy = c.y; let note = false; n.focus({ preventScroll: true });
+  const bouge = (ev) => { if (!note) { noter(); note = true; $('e-undo').disabled = false; } c.x = Math.min(98, Math.max(2, cx + (ev.clientX - x0) / boite.width * 100)); c.y = Math.min(96, Math.max(4, cy + (ev.clientY - y0) / boite.height * 100)); n.style.left = c.x + '%'; n.style.top = c.y + '%'; placer(); };
+  const fin = () => { removeEventListener('pointermove', bouge); removeEventListener('pointerup', fin); removeEventListener('pointercancel', fin); if (E.drawer === 'Recette') tiroir(); };
+  addEventListener('pointermove', bouge); addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
+});
+$('ecran').addEventListener('keydown', (e) => {
+  const b = e.target.closest('.cal'), m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!b) return;
+  if (m) { e.preventDefault(); if (E.sel !== b.dataset.c) choisir(b.dataset.c); if (!e.repeat) noter(); const c = calque(), n = document.querySelector(`[data-c="${c.id}"]`); c.x += m[0]; c.y += m[1]; n.style.left = c.x + '%'; n.style.top = c.y + '%'; n.focus({ preventScroll: true }); placer(); boutons(); }
+});
+document.addEventListener('pointerdown', (e) => { if ($('e-projet').open && !e.target.closest('#e-projet')) $('e-projet').open = false; });
+
+/* ---------- Démarrage : garde l'effet en cours si la page est mise à jour ---------- */
+const demarrer = (d) => { if (d && d.projets && d.projets.aurore && d.projets.vide) E = { ...E, ...d }; montrer(); };
+window.claude?.hot?.snapshot?.(() => E);
+if (window.claude?.hot?.ready) window.claude.hot.ready(demarrer); else demarrer(window.claude?.hot?.data);
+}
+
+</script>
+</body>
+</html>
