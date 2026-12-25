@@ -65,7 +65,7 @@
 <div class="perchoir" id="etapes">
 <nav class="verre" aria-label="How it works" data-aria-fr="Comment ça marche" data-aria-en="How it works">
 <a href="#atelier"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5v16M5 13h16"/></svg><strong data-fr="Compose" data-en="Build">Build</strong><span data-fr="Pars d’une brique ou écris ta recette." data-en="Start from a block or write your own recipe.">Start from a block or write your own recipe.</span></a>
-<a href="#labo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M19 8h3M4 18h3M13 18h9"/><circle cx="16" cy="8" r="3"/><circle cx="10" cy="18" r="3"/></svg><strong data-fr="Ajuste" data-en="Tune">Tune</strong><span data-fr="Couleurs, tailles et durées, jusqu’au bon rendu." data-en="Colors, sizes and durations, until it looks right.">Colors, sizes and durations, until it looks right.</span></a>
+<a href="#reglages"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M19 8h3M4 18h3M13 18h9"/><circle cx="16" cy="8" r="3"/><circle cx="10" cy="18" r="3"/></svg><strong data-fr="Ajuste" data-en="Tune">Tune</strong><span data-fr="Couleurs, tailles et durées, jusqu’au bon rendu." data-en="Colors, sizes and durations, until it looks right.">Colors, sizes and durations, until it looks right.</span></a>
 <a href="#fonctions"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3l9 5v10l-9 5-9-5V8zM4 8l9 5 9-5M13 13v10"/></svg><strong data-fr="Exporte" data-en="Export">Export</strong><span data-fr="Un modèle à glisser dans Studio." data-en="A model to drop into Studio.">A model to drop into Studio.</span></a>
 <a href="#nouveautes"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5-5 5M13 19h8"/></svg><strong data-fr="Avec ton IA" data-en="With your AI">With your AI</strong><span data-fr="70 outils MCP pour piloter l’atelier." data-en="70 MCP tools to drive the workshop.">70 MCP tools to drive the workshop.</span></a>
 </nav>
@@ -119,27 +119,10 @@
 <h2 id="titre-fonctions" data-fr="Tout ce qu’il faut pour tes effets" data-en="Everything your effects need">Everything your effects need</h2>
 <p class="chapo" data-fr="Les briques que tu utilises déjà dans Studio, réunies dans un seul atelier." data-en="The building blocks you already use in Studio, in one workshop.">The building blocks you already use in Studio, in one workshop.</p>
 </div>
-<div class="essai-direct" id="labo">
-<div class="labo-vue"><canvas id="labo-toile" role="img" data-aria-fr="Onde de choc au sol" data-aria-en="Shockwave on the ground"></canvas>
-<div class="labo-temps">
-<button type="button" id="labo-lire" data-aria-fr="Lecture ou pause" data-aria-en="Play or pause"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round" d="M4 2l9 6-9 6z"/></svg></button>
-<div class="piste"><span class="fait" id="labo-fait"></span><i style="left:2%"></i><i style="left:12%"></i><i style="left:46%"></i><i style="left:98%"></i><span class="tetel" id="labo-tete"></span><input type="range" id="labo-t" min="0" max="1" step="0.005" value="0" data-aria-fr="Instant de l’effet" data-aria-en="Effect time"></div>
-<output id="labo-sec">0.00 s</output>
-</div></div>
-<form class="labo-regl" onsubmit="return false">
-<h3 data-fr="Essaie : règle cette onde de choc" data-en="Try it: tune this shockwave">Try it: tune this shockwave</h3>
-<label><span data-fr="Taille" data-en="Size">Size</span><output id="v-taille"></output><input type="range" id="p-taille" min="0.5" max="1.6" step="0.01" value="1"></label>
-<label><span data-fr="Durée" data-en="Duration">Duration</span><output id="v-duree"></output><input type="range" id="p-duree" min="0.4" max="2.5" step="0.05" value="1.2"></label>
-<label><span data-fr="Étincelles" data-en="Sparks">Sparks</span><output id="v-grains"></output><input type="range" id="p-grains" min="0" max="220" step="5" value="110"></label>
-<label><span data-fr="Érosion" data-en="Erosion">Erosion</span><output id="v-erosion"></output><input type="range" id="p-erosion" min="0" max="1" step="0.01" value="0.45"></label>
-<div class="teintes" id="labo-teintes" role="group" data-aria-fr="Teinte" data-aria-en="Tint"><span data-fr="Teinte" data-en="Tint">Tint</span></div>
-<p class="fin" data-fr="Version simplifiée, dans ton navigateur. L’atelier va beaucoup plus loin." data-en="A simplified version in your browser. The workshop goes much further.">A simplified version in your browser. The workshop goes much further.</p>
-</form>
-</div>
 <div class="trois">
 <article><h3 data-fr="Particules, faisceaux, traînées" data-en="Particles, beams, trails">Particles, beams, trails</h3><p data-fr="Combine ParticleEmitter, Beam, Trail et lumières dans une recette modifiable." data-en="Layer ParticleEmitters, Beams, Trails and lights in one editable recipe.">Layer ParticleEmitters, Beams, Trails and lights in one editable recipe.</p></article>
 <article><h3 data-fr="Aperçu image par image" data-en="Frame-by-frame preview">Frame-by-frame preview</h3><p data-fr="Regarde l’effet évoluer à côté d’un mannequin de 5 studs pour juger l’échelle." data-en="Watch the effect play out next to a 5-stud dummy to judge the scale.">Watch the effect play out next to a 5-stud dummy to judge the scale.</p></article>
-<article><h3 data-fr="Réglages fins" data-en="Fine tuning">Fine tuning</h3><p data-fr="Règle le timing, l’Alpha Erosion, le Detail et le Warp de chaque émetteur." data-en="Tune timing, Alpha Erosion, Detail and Warp on every emitter.">Tune timing, Alpha Erosion, Detail and Warp on every emitter.</p></article>
+<article id="reglages"><h3 data-fr="Réglages fins" data-en="Fine tuning">Fine tuning</h3><p data-fr="Règle le timing, l’Alpha Erosion, le Detail et le Warp de chaque émetteur." data-en="Tune timing, Alpha Erosion, Detail and Warp on every emitter.">Tune timing, Alpha Erosion, Detail and Warp on every emitter.</p></article>
 <article><h3 data-fr="Export .rbxmx" data-en=".rbxmx export">.rbxmx export</h3><p data-fr="Un modèle à glisser dans Studio, avec son lecteur inclus. Prêt à jouer." data-en="A model to drop into Studio, player script included. Ready to play.">A model to drop into Studio, player script included. Ready to play.</p></article>
 <article><h3 data-fr="Pont Roblox Studio" data-en="Roblox Studio bridge">Roblox Studio bridge</h3><p data-fr="Envoie l’effet dans ta scène ouverte pour le vérifier en contexte." data-en="Send the effect into your open scene to check it in context.">Send the effect into your open scene to check it in context.</p></article>
 <article><h3 data-fr="Textures et meshes générés" data-en="Generated textures and meshes">Generated textures and meshes</h3><p data-fr="Crée tes textures par calques (feu, anneaux, éclairs, texte runique, flipbooks) et tes meshes VFX : dômes, tornades, piliers torsadés, ondes de choc." data-en="Build textures from layers (fire, rings, lightning, rune text, flipbooks) and VFX meshes: domes, tornadoes, twisted pillars, shockwaves.">Build textures from layers (fire, rings, lightning, rune text, flipbooks) and VFX meshes: domes, tornadoes, twisted pillars, shockwaves.</p></article>
@@ -164,7 +147,7 @@
 <div class="cadre">
 <div class="dialogue">
 <div>
-<p class="version">Version 1.5.0</p>
+<p class="version">Version 1.7.1</p>
 <h2 id="titre-nouveautes" data-fr="Animations et maps simplifiées" data-en="Animations and maps made simple">Animations and maps made simple</h2>
 <p class="chapo" data-fr="Décris la scène à ton IA avec une phrase : le personnage bouge, et ton effet se joue dans ta propre map Blender." data-en="Describe the scene to your AI in one sentence: the character moves, and your effect plays inside your own Blender map.">Describe the scene to your AI in one sentence: the character moves, and your effect plays inside your own Blender map.</p>
 </div>

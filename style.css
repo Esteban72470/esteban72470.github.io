@@ -111,27 +111,6 @@ h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
 .avis{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;margin-top:64px;padding:22px 24px 22px 28px;border-radius:24px;background:var(--pan)}
 .avis p{flex:1 1 420px;color:var(--gris);text-wrap:pretty}.avis strong{color:#fff}
 
-.essai-direct{display:grid;grid-template-columns:minmax(0,1fr) 380px;border-radius:32px;overflow:hidden;background:var(--pan)}
-.labo-vue{position:relative;min-height:560px;background:#08080A}
-.labo-vue canvas{position:absolute;inset:0;width:100%;height:100%}
-.labo-temps{position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:center;gap:14px;padding:8px 18px 8px 8px;border-radius:20px;background:rgba(17,17,19,.84)}
-.labo-temps button{display:grid;place-items:center;flex:none;width:52px;height:44px;border:0;border-radius:14px;background:var(--bleu);color:var(--noir)}
-.labo-temps output{flex:none;min-width:58px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.piste{position:relative;flex:1;height:34px;border-radius:11px;background:rgba(139,108,255,.26);overflow:hidden}
-.piste .fait{position:absolute;left:0;top:0;bottom:0;background:rgba(139,108,255,.5)}
-.piste i{position:absolute;top:13px;width:8px;height:8px;margin-left:-4px;border-radius:4px;background:#fff}
-.piste .tetel{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff}
-.piste input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.piste:focus-within{outline:2px solid var(--clair);outline-offset:3px}
-.labo-regl{display:flex;flex-direction:column;gap:22px;padding:32px}
-.labo-regl h3{font-size:28px;margin-bottom:6px}
-.labo-regl label{display:grid;grid-template-columns:1fr auto;gap:8px;font-weight:600}.labo-regl output{color:var(--gris);font-weight:400;font-variant-numeric:tabular-nums}
-.labo-regl input[type=range]{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#8B6CFF;cursor:pointer}
-.teintes{display:flex;align-items:center;gap:2px;font-weight:600}.teintes>span{margin-right:auto}
-.teintes button{display:grid;place-items:center;width:42px;height:44px;padding:0;border:0;background:none}
-.teintes button b{width:26px;height:26px;border-radius:10px}.teintes button[aria-pressed=true] b{box-shadow:0 0 0 3px var(--pan),0 0 0 5px #fff}
-.labo-regl .fin{margin-top:auto}
-@media(max-width:1000px){.essai-direct{grid-template-columns:minmax(0,1fr)}.labo-vue{min-height:0;aspect-ratio:1/1;max-height:560px}.labo-regl{padding:28px 24px}}
-
 .offres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:156px}
 .offre{position:relative;display:flex;flex-direction:column;gap:20px;padding:clamp(26px,2.6vw,38px)}
 .offre h3{font-size:28px}.offre p{text-wrap:pretty}
