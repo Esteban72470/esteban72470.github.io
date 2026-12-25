@@ -234,3 +234,21 @@ h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
 .caisse-fin{max-width:760px;margin:72px auto 0;padding:clamp(28px,5vw,56px)}.caisse-fin h2{outline:0}.caisse-fin .chapo{margin-top:16px}
 @media(max-width:860px){.caisse-grille{grid-template-columns:minmax(0,1fr);margin-top:36px}.payer{margin-top:100px}.caisse-titre{padding-top:32px}}
 @media(max-width:420px){.moyens{grid-template-columns:minmax(0,1fr)}}
+
+/* Logo : les cubes de poussière s'assemblent sur le D, flottent doucement, puis s'écartent au survol */
+.marque svg{overflow:visible}
+.marque svg rect{--x:90px;--y:-60px;--r:40deg;--d:0s;transform-box:fill-box;transform-origin:center;transition:translate .55s cubic-bezier(.34,1.7,.5,1) var(--d),rotate .55s cubic-bezier(.34,1.5,.5,1) var(--d)}
+.marque svg rect:nth-of-type(1){--x:46px;--y:-34px;--r:14deg}
+.marque svg rect:nth-of-type(2){--x:74px;--y:10px;--r:-24deg;--d:.03s}
+.marque svg rect:nth-of-type(3){--x:58px;--y:-62px;--r:32deg;--d:.05s}
+.marque svg rect:nth-of-type(4){--x:96px;--y:-26px;--r:-40deg;--d:.07s}
+.marque svg rect:nth-of-type(5){--x:104px;--y:40px;--r:50deg;--d:.09s}
+.marque svg rect:nth-of-type(6){--x:84px;--y:-70px;--r:-60deg;--d:.11s}
+.marque svg rect:nth-of-type(7){--x:120px;--y:-40px;--r:80deg;--d:.13s}
+.tete .marque svg rect{animation:logo-assemble .8s cubic-bezier(.2,1.2,.35,1) calc(.15s + var(--d)*4) backwards,logo-flotte 5s ease-in-out calc(1.8s + var(--d)*6) infinite}
+.tete .marque svg path{transform-box:fill-box;transform-origin:0 100%;animation:logo-corps .5s cubic-bezier(.2,.9,.3,1) backwards}
+@media(hover:hover){.marque:hover svg rect{translate:var(--x) var(--y);rotate:var(--r)}}
+.marque:focus-visible svg rect,.marque:active svg rect{translate:var(--x) var(--y);rotate:var(--r)}
+@keyframes logo-corps{from{opacity:0;transform:scale(.8)}}
+@keyframes logo-assemble{from{opacity:0;transform:translate(calc(var(--x)*3),calc(var(--y)*2.4)) rotate(calc(var(--r)*3)) scale(.2)}}
+@keyframes logo-flotte{0%,45%,100%{transform:none}72%{transform:translate(calc(var(--x)*.38),calc(var(--y)*.38)) rotate(calc(var(--r)*.4))}}
