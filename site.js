@@ -1,17 +1,23 @@
 "use strict";
 const $ = id => document.getElementById(id);
 
-/* ---------- Galerie : les 17 effets ---------- */
+/* ---------- Galerie : les 23 effets ---------- */
 const MEDIA = "assets/";
 const CATS = [["Slashs", "Slashes"], ["Cinématiques", "Cinematics"], ["Explosions", "Explosions"], ["Pouvoirs et gameplay", "Powers and gameplay"]];
 const EFFETS = [
+  [0, "showcase/shanks-slashes", "Shanks Slashes", "Shanks Slashes", "Coups de sabre rouges et noirs", "Red and black saber strikes"],
   [0, "limbo-slash", "Limbo Slash", "Limbo Slash", "Enchaînement de trois coups verts et noirs, d’après un VFX de L1mboVFX", "Three-hit green and black combo, after a VFX by L1mboVFX"],
   [0, "sakura-slash", "Sakura Slash", "Sakura Slash", "Coup d’épée et pétales de cerisier", "Sword slash with cherry petals"],
   [0, "crimson-slash", "Crimson Slash", "Crimson Slash", "Croissant d’énergie et impact sur le mannequin", "Energy crescent and hit on the dummy"],
+  [1, "showcase/nova-carmine", "Nova Carmine", "Nova Carmine", "Cinématique de 8 s : tir, impact frames et portail, 385 objets", "8-second cinematic: shot, impact frames and portal, 385 objects"],
+  [1, "showcase/dernier-soleil", "Dernier Soleil", "Last Sun", "Un soleil naît, s’effondre en trou noir, puis explose", "A sun is born, collapses into a black hole, then explodes"],
+  [1, "showcase/haymaker", "Haymaker", "Haymaker", "Coup chargé vu sous trois angles, d’après un VFX de fadewhizz", "Charged punch from three angles, after a VFX by fadewhizz"],
+  [1, "showcase/croc-orage", "Croc d’Orage", "Storm Fang", "Saut, foudre verte et pics de pierre", "Leap, green lightning and stone spikes"],
   [1, "enuma-elish", "Enuma Elish", "Enuma Elish", "Cinématique de 28 s : 399 objets, coupes de caméra, impact frames", "28-second cinematic: 399 objects, camera cuts, impact frames"],
   [1, "lanza-del-relampago", "Lanza del Relámpago", "Lanza del Relámpago", "Effet de 14 s : lancer, colonne de foudre et déflagration, d’après un VFX de VoxyDev", "14-second effect: throw, lightning pillar and final blast, after a VFX by VoxyDev"],
   [1, "sillage-vortex", "Sillage", "Sillage", "Effet de 20 s : orbes, flash et vortex bleu", "20-second effect: orbs, flash and a blue vortex"],
   [1, "astra-divina", "Astra Divina", "Astra Divina", "Invocation divine, faite avec l’atelier", "Divine summon, built with the workshop"],
+  [2, "showcase/coup-de-marteau", "Coup de marteau", "Hammer Slam", "Un marteau géant casse le sol", "A giant hammer shatters the ground"],
   [2, "explosion-v2", "Explosion", "Explosion", "Style anime, faite entièrement dans l’atelier", "Anime style, built entirely in the workshop"],
   [2, "crimson-slam", "Slam cramoisi", "Crimson slam", "Impacts en chaîne, fissures et rayons", "Chained impacts, ground cracks and beams"],
   [3, "collection/ion", "Ion", "Ion", "Aura électrique", "Electric aura"],
@@ -24,7 +30,7 @@ const EFFETS = [
   [3, "collection/prime", "Prime", "Prime", "Collecte de pièce", "Coin pickup"]
 ].map(([cat, f, nfr, nen, dfr, den]) => ({ cat, video: MEDIA + f + ".mp4", image: MEDIA + f + ".jpg", nom: { fr: nfr, en: nen }, desc: { fr: dfr, en: den } }));
 const video = $("fx-video"), liste = $("fx-liste");
-let effet = EFFETS.findIndex(e => e.video.includes("astra-divina")), visible = false, enPause = calme.matches, charge = -1;
+let effet = EFFETS.findIndex(e => e.video.includes("nova-carmine")), visible = false, enPause = calme.matches, charge = -1;
 liste.innerHTML = EFFETS.map((e, i) => `<li data-cat="${e.cat}"><a href="${e.video}" data-i="${i}"><img src="${e.image}" width="320" height="180" alt="" loading="lazy"><span><strong></strong><span></span></span></a></li>`).join("");
 $("fx-tabs").innerHTML = CATS.map((c, i) => `<button type="button" data-cat="${i}"></button>`).join("");
 function lancer() {
