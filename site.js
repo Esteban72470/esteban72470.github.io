@@ -30,7 +30,7 @@ const EFFETS = [
   [3, "collection/prime", "Prime", "Prime", "Collecte de pièce", "Coin pickup"]
 ].map(([cat, f, nfr, nen, dfr, den]) => ({ cat, video: MEDIA + f + ".mp4", image: MEDIA + f + ".jpg", nom: { fr: nfr, en: nen }, desc: { fr: dfr, en: den } }));
 const video = $("fx-video"), liste = $("fx-liste");
-let effet = EFFETS.findIndex(e => e.video.includes("nova-carmine")), visible = false, enPause = calme.matches, charge = -1;
+let effet = EFFETS.findIndex(e => e.video.includes("shanks-slashes")), visible = false, enPause = calme.matches, charge = -1;
 liste.innerHTML = EFFETS.map((e, i) => `<li data-cat="${e.cat}"><a href="${e.video}" data-i="${i}"><img src="${e.image}" width="320" height="180" alt="" loading="lazy"><span><strong></strong><span></span></span></a></li>`).join("");
 $("fx-tabs").innerHTML = CATS.map((c, i) => `<button type="button" data-cat="${i}"></button>`).join("");
 function lancer() {
@@ -64,6 +64,7 @@ const avancer = () => { if (video.duration) $("fx-avance").style.transform = `sc
 video.addEventListener("play", avancer);
 new IntersectionObserver(l => { visible = l[l.length - 1].isIntersecting; if (visible || charge >= 0) lancer(); }, { rootMargin: "120px" }).observe($("fx-player"));
 apresTraduction.push(legender);
+if (calme.matches) { $("vedette").removeAttribute("autoplay"); $("vedette").pause(); }
 
 /* ---------- Barre : onglet de la section visible ---------- */
 {
