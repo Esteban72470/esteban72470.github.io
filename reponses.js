@@ -3,7 +3,7 @@
    Chaque fiche : m = débuts de mots (« mot:poids », 2 par défaut ; « a+b » exige les deux), q et r = [français, anglais], l = lien.
    Les prix, les requêtes et la FAQ restent lus dans la page (attributs data-mots). N'écrire ici que des faits vérifiés. */
 const Reponses = (() => {
-  const INSTALLEUR = "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.8.0/DataKy-FX-Installer-Web.exe";
+  const INSTALLEUR = "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.9.0/DataKy-FX-Installer-Web.exe";
   const FICHES = [
     { id: "quoi", m: "app:1 ap:1 ser:1 appli:1 application:1 logiciel:1 software:1 program:1 tool:1 outil:1 dustfx:1 dust:1 dustx:1 dusfx:1 site:.8 website:.8 atelier:.8 workshop:.8 sert:1.6 servir:1.6 quoi:.7 koi:.7 what:.6 cest:.3 purpose:2 defini:2 expliqu:1.2 explain:1.2 presente:1.6 describe:1.2 about:.6",
       q: ["C’est quoi DustFX ?", "What is DustFX?"], l: "#fonctions",
@@ -58,7 +58,7 @@ const Reponses = (() => {
       r: ["La recette, c’est ton effet sous forme modifiable : particules, faisceaux, traînées et lumières au même endroit. Tu peux la rouvrir et la retoucher quand tu veux, elle est enregistrée sur ton PC.", "The recipe is your effect in editable form: particles, beams, trails and lights in one place. You can reopen and change it anytime, and it is saved on your PC."] },
     { id: "ia", m: "mcp:3 ia:2.4 ai:2.4 claude:2.4 chatgpt:2.4 gpt:2.4 cursor:2 gemini:2 codex:2 intelligence:2 artificiel:2 artificial:2 llm:2.4 agent:1.4",
       q: ["Je peux l’utiliser avec une IA ?", "Can I use it with an AI?"], l: "#fonctions",
-      r: ["Oui. 70 outils MCP permettent à un assistant IA compatible de piloter l’atelier : tu décris la scène, il construit l’effet et tu le retouches. Ils sont inclus dans toutes les formules, même la gratuite. Dans l’application, un bouton copie la commande à donner à ton IA.", "Yes. 70 MCP tools let a compatible AI assistant drive the workshop: you describe the scene, it builds the effect and you retouch it. They are included in every plan, even Free. In the app, a button copies the command to give your AI."] },
+      r: ["Oui. DustFX a un chat : tu décris l’effet, ton IA le construit à côté et tu le retouches. Il marche avec Claude Code, ChatGPT (Codex) ou Antigravity, installé sur ton PC, avec ton propre compte. Pour une autre IA compatible MCP, un bouton copie la commande à lui donner. C’est inclus dans toutes les formules, même la gratuite.", "Yes. DustFX has a chat: you describe the effect, your AI builds it next to the chat and you retouch it. It works with Claude Code, ChatGPT (Codex) or Antigravity, installed on your PC, with your own account. For another MCP-compatible AI, a button copies the command to give it. It is included in every plan, even Free."] },
     { id: "personnage", m: "personnage:2.4 character:2.4 animation:2 animer:2 animate:2 r6:2.4 r15:2.4 rig:2 mouvement:1.8 move:.9 moves:1.6 avatar:2 mannequin:2 dummy:2",
       q: ["Il y a des personnages animés ?", "Are there animated characters?"], l: "#nouveautes",
       r: ["Oui, avec 32 mouvements prêts à l’emploi : courir, frapper, trancher, lancer un sort… Les pas sont calculés pour toi, sans Roblox Studio.", "Yes, with 32 ready-made moves: run, punch, slash, cast… Steps are worked out for you, without Roblox Studio."] },
@@ -94,7 +94,7 @@ const Reponses = (() => {
       r: ["Non, DustFX est un outil indépendant, ni affilié à Roblox Corporation ni approuvé par elle. Il exporte des instances Roblox standard que tu ajoutes toi-même dans Studio.", "No, DustFX is an independent tool, not affiliated with or endorsed by Roblox Corporation. It exports standard Roblox instances that you add in Studio yourself."] },
     { id: "maj", m: "mise+jour:2.6 mettre+jour:2.6 maj:2.6 update:2.4 updat:2.4 version:1.8 nouveaut:2 nouvelle:1 new:.8 whats+new:2.4 changelog:2.6 1:.2 ancienne+fenetre:2",
       q: ["Comment mettre à jour DustFX ?", "How do I update DustFX?"], l: "#nouveautes",
-      r: ["Les mises à jour de la version actuelle sont comprises. Si tu as encore l’ancienne fenêtre, relance l’installateur 1.8.0 dans le même dossier pour avoir la nouvelle et les sons.", "Updates for the current version are included. If you still have the older window, run the 1.8.0 installer in the same folder to get the new one and the sound library."] },
+      r: ["Les mises à jour de la version actuelle sont comprises. Depuis la 1.7.1, ferme DustFX, rouvre-le et choisis Mettre à jour. Avant la 1.7.1, lance l’installateur 1.9.0 dans le même dossier.", "Updates for the current version are included. From 1.7.1, close DustFX, open it again and choose Update. Before 1.7.1, run the 1.9.0 installer in the same folder."] },
     { id: "report", m: "report:2 reporter:2.4 cumul:2.4 garder+requete:2.6 keep+request:2.6 carry:2.4 rollover:3 perdu:1.2 unused:2.4 inutilis:2.4",
       q: ["Les requêtes non utilisées sont gardées ?", "Do unused requests carry over?"], l: "#tarifs",
       r: ["Non, le compteur repart de zéro chaque lundi à 00 h UTC et les requêtes non utilisées ne sont pas reportées.", "No, the counter resets every Monday at 00:00 UTC and unused requests do not carry over."] },
