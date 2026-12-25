@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const API = "https://dataky-fx-commercial.onrender.com";
 const STRIPE_JS = "https://js.stripe.com/endive/stripe.js"; /* même version que billing.PAGE_VERSION */
 const SELLAUTH_JS = "https://static.sellauth.com/embed/v3.min.js";
-const INSTALLEUR = "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.7.0/DataKy-FX-Installer-Web.exe";
+const INSTALLEUR = "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.7.1/DataKy-FX-Installer-Web.exe";
 const FORMULES = { plus: { prix: 990, requetes: 7500, effets: 250 }, pro: { prix: 1990, requetes: 25000, effets: 830 } };
 const demandes = new URLSearchParams(location.search);
 const dit = (fr, en) => langue === "fr" ? fr : en;
