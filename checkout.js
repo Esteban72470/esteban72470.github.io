@@ -7,11 +7,13 @@ const API = "https://dataky-fx-commercial.onrender.com";
 const STRIPE_JS = "https://js.stripe.com/endive/stripe.js"; /* même version que billing.PAGE_VERSION */
 const SELLAUTH_JS = "https://static.sellauth.com/embed/v3.min.js";
 const INSTALLEUR = "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v1.7.1/DataKy-FX-Installer-Web.exe";
-const FORMULES = { plus: { prix: 990, requetes: 7500, effets: 250 }, pro: { prix: 1990, requetes: 25000, effets: 830 } };
+const FORMULES = { plus: { prix: 990, requetes: 7500, effets: 250 }, pro: { prix: 1990 } }; /* sans « requetes » : illimité */
 const demandes = new URLSearchParams(location.search);
 const dit = (fr, en) => langue === "fr" ? fr : en;
 const nombre = n => n.toLocaleString(langue === "fr" ? "fr-FR" : "en-US");
 const argent = cents => langue === "fr" ? (cents / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 }) + " $" : "$" + (cents / 100).toFixed(2);
+const quota = f => f?.requetes ? dit(`${nombre(f.requetes)} requêtes par semaine`, `${nombre(f.requetes)} requests per week`) : dit("Requêtes illimitées", "Unlimited requests");
+const detail = f => f.effets ? dit(`Environ ${f.effets} gros effets`, `About ${f.effets} large effects`) : dit("Jusqu’à 1\u202f000 textures, beams et meshes jamais utilisés par jour", "Up to 1,000 never-used textures, beams and meshes per day");
 const radios = nom => [...document.querySelectorAll(`input[name=${nom}]`)];
 const choix = nom => radios(nom).find(r => r.checked).value;
 
@@ -35,8 +37,8 @@ function textesOffre() {
   $("recap-nom").textContent = "DustFX " + (f ? (offre.plan === "pro" ? "Pro" : "Plus") : dit("Illimité", "Unlimited"));
   $("recap-prix").textContent = argent(offre.amount);
   $("recap-periode").textContent = dit("USD, une seule fois", "USD, one time");
-  $("recap-quota").textContent = f ? dit(`${nombre(f.requetes)} requêtes par semaine`, `${nombre(f.requetes)} requests per week`) : dit("Requêtes illimitées", "Unlimited requests");
-  if (f) $("recap-effets").textContent = dit(`Environ ${f.effets} gros effets`, `About ${f.effets} large effects`);
+  $("recap-quota").textContent = quota(f);
+  if (f) $("recap-effets").textContent = detail(f);
   $("ligne-effets").hidden = !f;
   $("recap-fin").textContent = jours ? dit(`${jours} jour${jours > 1 ? "s" : ""} dès l’activation, sans renouvellement`, `${jours} day${jours > 1 ? "s" : ""} from activation, no renewal`) : dit("À vie, sans abonnement", "Lifetime, no subscription");
 }
@@ -47,8 +49,8 @@ function textes() {
   $("recap-nom").textContent = "DustFX " + (plan === "pro" ? "Pro" : "Plus");
   $("recap-prix").textContent = argent(f.prix);
   $("recap-periode").textContent = passe ? dit(`USD pour ${jours} jours`, `USD for ${jours} days`) : dit("USD par mois", "USD per month");
-  $("recap-quota").textContent = dit(`${nombre(f.requetes)} requêtes par semaine`, `${nombre(f.requetes)} requests per week`);
-  $("recap-effets").textContent = dit(`Environ ${f.effets} gros effets`, `About ${f.effets} large effects`);
+  $("recap-quota").textContent = quota(f);
+  $("recap-effets").textContent = detail(f);
   $("recap-fin").textContent = passe ? dit("Aucun renouvellement automatique", "No automatic renewal") : dit("Renouvelé chaque mois, résiliable quand tu veux", "Renews every month, cancel anytime");
   if (offre?.amount) textesOffre();
   $("carte-zone").hidden = passe || etat === "secours" || etat === "ferme";
