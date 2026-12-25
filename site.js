@@ -72,7 +72,7 @@ $("onde").innerHTML = Array.from({ length: 34 }, (_, i) => { const h = Math.abs(
 
 /* ---------- Démo : une onde de choc à régler ---------- */
 {
-  const toile = $("labo-toile"), c = toile.getContext("2d"), perso = new Image();
+  const toile = $("labo-toile"), c = toile.getContext("2d");
   const R = { taille: 1, duree: 1.2, grains: 110, erosion: .45, teinte: 0 };
   const TEINTES = [["Violet", "Violet", [139, 108, 255], [77, 163, 255]], ["Bleu", "Blue", [60, 140, 255], [120, 230, 255]], ["Vert", "Green", [46, 230, 140], [190, 255, 90]], ["Orange", "Orange", [255, 110, 40], [255, 205, 70]], ["Rose", "Pink", [255, 80, 160], [255, 170, 215]]];
   const alea = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -94,7 +94,7 @@ $("onde").innerHTML = Array.from({ length: 34 }, (_, i) => { const h = Math.abs(
     const W = toile.clientWidth, H = toile.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (!W) return;
     if (toile.width !== Math.round(W * dpr) || toile.height !== Math.round(H * dpr)) { toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr); }
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalCompositeOperation = "source-over"; c.fillStyle = "#08080A"; c.fillRect(0, 0, W, H);
-    const [, , k1, k2] = TEINTES[R.teinte], u = Math.min(W, H * 1.15), cx = W / 2, cy = H * .70, S = u * .40 * R.taille, vie = 1 - t;
+    const [, , k1, k2] = TEINTES[R.teinte], u = Math.min(W, H * 1.15), cx = W / 2, cy = H * .64, S = u * .40 * R.taille, vie = 1 - t;
     /* sol */
     c.strokeStyle = "rgba(255,255,255,.07)"; c.lineWidth = 1; const hor = H * .44;
     for (let i = -14; i <= 14; i++) { c.beginPath(); c.moveTo(cx + i * W * .035, hor); c.lineTo(cx + i * W * .19, H); c.stroke(); }
@@ -112,12 +112,6 @@ $("onde").innerHTML = Array.from({ length: 34 }, (_, i) => { const h = Math.abs(
       const pos = q => { const r = S * (.18 + sortie(q) * g.v * 1.05); return [cx + Math.cos(g.a) * r, cy + Math.sin(g.a) * r * .34 - S * g.h * 2.4 * q * (1 - q * .82)]; };
       const [x, y] = pos(p), [x0, y0] = pos(Math.max(0, p - .045)), al = Math.pow(1 - p, .8); c.strokeStyle = rgb(mix(mix(k1, k2, g.m), [255, 255, 255], .45 * (1 - p)), al); c.lineWidth = g.s * (1.4 - p * .6); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x, y); c.stroke(); } };
     anneaux(true); jets(true); grains(true);
-    /* mannequin */
-    if (perso.complete && perso.naturalWidth) {
-      c.globalCompositeOperation = "source-over"; const h = u * .46, w = h * perso.naturalWidth / perso.naturalHeight;
-      c.fillStyle = "rgba(0,0,0,.45)"; c.beginPath(); c.ellipse(cx, cy + h * .02, w * .34, w * .09, 0, 0, 7); c.fill();
-      c.drawImage(perso, cx - w * .47, cy - h * .97, w, h); c.globalCompositeOperation = "lighter";
-    }
     anneaux(false); jets(false); grains(false);
     const fl = t < .22 ? Math.pow(1 - t / .22, 2) * Math.min(1, t / .02) : 0;
     if (fl > 0) { const g = c.createRadialGradient(cx, cy - S * .12, 0, cx, cy - S * .12, S * .95); g.addColorStop(0, `rgba(255,255,255,${.95 * fl})`); g.addColorStop(.35, rgb(mix(k1, [255, 255, 255], .4), .55 * fl)); g.addColorStop(1, rgb(k1, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H); }
@@ -141,7 +135,7 @@ $("onde").innerHTML = Array.from({ length: 34 }, (_, i) => { const h = Math.abs(
   $("labo-t").addEventListener("input", e => { joue = false; t = +e.target.value; icone(); dessiner(); });
   new IntersectionObserver(l => { vu = l[l.length - 1].isIntersecting; relancer(); }).observe(toile);
   new ResizeObserver(dessiner).observe(toile);
-  perso.onload = dessiner; perso.src = "assets/ui/4cff01169a.webp";
+  dessiner();
   if (!joue) t = .35; icone(); apresTraduction.push(() => { valeurs(); dessiner(); });
 }
 
