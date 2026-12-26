@@ -100,7 +100,7 @@ const Reponses = (() => {
       r: ["Non, le compteur repart de zéro chaque lundi à 00 h UTC et les requêtes non utilisées ne sont pas reportées.", "No, the counter resets every Monday at 00:00 UTC and unused requests do not carry over."] },
     { id: "promo", m: "promo:3 reduction:2.6 remise:2.4 discount:3 coupon:3 solde:2 sale:1.4 etudiant:2.4 student:2.4 giveaway:2.4",
       q: ["Il y a des réductions ?", "Are there discounts?"], l: "#tarifs",
-      r: ["Il n’y a pas de code promo à saisir sur les abonnements en ce moment. La formule gratuite n’a pas de limite de durée, et les annonces passent par le Discord.", "There is no promo code to enter on subscriptions right now. The free plan has no time limit, and announcements are made on Discord."] },
+      r: ["Si tu as un code promo, saisis-le sur la page de paiement, avec la carte. Pour Pro, il réduit le premier mois ; pour À vie, il réduit tout le prix. Les codes sont annoncés sur le Discord.", "If you have a promo code, enter it on the checkout page, with card payment. For Pro, it reduces the first month; for Lifetime, it reduces the whole price. Codes are announced on Discord."] },
     { id: "facture", m: "facture:3 invoice:3 recu+paiement:2 receipt:3 commande:1.4 order:1.4",
       q: ["J’ai une question sur ma commande", "I have a question about an order"],
       r: ["Pour une facture ou une question sur une commande, écris à datakyfx.sales@gmail.com. Je n’ai pas accès aux commandes. Ne mets jamais ta clé dans le message.", "For an invoice or a question about an order, write to datakyfx.sales@gmail.com. I cannot see orders. Never include your key in the message."] },
