@@ -84,7 +84,7 @@ async function formulaireCarte() {
   try {
     if (!boutique.page) throw Error("page");
     const [reponse] = await Promise.all([
-      fetch(API + "/shop/session", { method: "POST", credentials: "omit", body: new URLSearchParams({ ...(offre ? { offer: LIEN } : { plan }), language: langue }), signal: AbortSignal.timeout(60000) }),
+      fetch(API + "/shop/session", { method: "POST", credentials: "omit", body: new URLSearchParams({ ...(offre ? { offer: LIEN } : { plan }), language: langue, ...(REF && !offre ? { ref: REF } : {}) }), signal: AbortSignal.timeout(60000) }),
       window.Stripe || script(STRIPE_JS)]);
     if (offre && reponse.status === 409) { const { error } = await reponse.json(); return conclure(error === "paid" ? "utilise" : "annule"); }
     if (!reponse.ok) throw Error("session");
@@ -133,6 +133,8 @@ async function payerCarte(email) {
 async function payerPasse(email) {
   const o = boutique.passes, plan = choix("plan"), [productId, variantId] = o.variants[plan];
   const lien = o.url + "/checkout-link?" + new URLSearchParams({ "cart[0][productId]": productId, "cart[0][variantId]": variantId, "cart[0][quantity]": 1, currency: "USD", email });
+  /* SellAuth ne nous rend pas le lien partagé avec la commande : on le note avant. */
+  if (REF) try { await fetch(API + "/shop/referral", { method: "POST", credentials: "omit", body: new URLSearchParams({ email, ref: REF }), signal: AbortSignal.timeout(4000) }); } catch {}
   try {
     /* Pas de cookie de suivi : le site n'en pose aucun. */
     window.sellAuthConfig = { attributionCapture: false, affiliateCapture: false };
@@ -179,7 +181,7 @@ function montrer() {
   }[bilan], b = $("resultat-action");
   $("resultat-titre").textContent = dit(T[0], T[1]); $("resultat-texte").textContent = dit(T[2], T[3]);
   b.hidden = bilan === "annule";
-  b.href = bilan === "rate" ? `checkout.html?${LIEN ? new URLSearchParams({ offer: LIEN }) : "plan=" + choix("plan")}&lang=${langue}` : INSTALLEUR;
+  b.href = bilan === "rate" ? `checkout.html?${LIEN ? new URLSearchParams({ offer: LIEN }) : "plan=" + choix("plan")}&lang=${langue}${SUITE}` : INSTALLEUR;
   b.textContent = bilan === "rate" ? dit("Réessayer", "Try again") : dit("Télécharger pour Windows", "Download for Windows");
 }
 function conclure(r) { bilan = r; $("caisse").hidden = $("titre-caisse").hidden = true; $("resultat").hidden = false; montrer(); $("resultat-titre").focus({ preventScroll: true }); }
