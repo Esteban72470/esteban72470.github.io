@@ -1,7 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 
-/* ---------- Galerie : les 23 effets ---------- */
+/* ---------- Galerie : les 25 effets ---------- */
 const MEDIA = "assets/";
 const CATS = [["Slashs", "Slashes"], ["Cinématiques", "Cinematics"], ["Explosions", "Explosions"], ["Pouvoirs et gameplay", "Powers and gameplay"]];
 const EFFETS = [
@@ -9,6 +9,7 @@ const EFFETS = [
   [0, "limbo-slash", "Limbo Slash", "Limbo Slash", "Enchaînement de trois coups verts et noirs, d’après un VFX de L1mboVFX", "Three-hit green and black combo, after a VFX by L1mboVFX"],
   [0, "sakura-slash", "Sakura Slash", "Sakura Slash", "Coup d’épée et pétales de cerisier", "Sword slash with cherry petals"],
   [0, "crimson-slash", "Crimson Slash", "Crimson Slash", "Croissant d’énergie et impact sur le mannequin", "Energy crescent and hit on the dummy"],
+  [1, "showcase/lune-de-cristal", "Lune de cristal", "Crystal Moon", "Cinématique de 13 s : la lune descend, se fissure et éclate en cristaux géants", "13-second cinematic: the moon comes down, cracks and bursts into giant crystals"],
   [1, "showcase/nova-carmine", "Nova Carmine", "Nova Carmine", "Cinématique de 8 s : tir, impact frames et portail, 385 objets", "8-second cinematic: shot, impact frames and portal, 385 objects"],
   [1, "showcase/dernier-soleil", "Dernier Soleil", "Last Sun", "Un soleil naît, s’effondre en trou noir, puis explose", "A sun is born, collapses into a black hole, then explodes"],
   [1, "showcase/haymaker", "Haymaker", "Haymaker", "Coup chargé vu sous trois angles, d’après un VFX de fadewhizz", "Charged punch from three angles, after a VFX by fadewhizz"],
@@ -17,6 +18,7 @@ const EFFETS = [
   [1, "lanza-del-relampago", "Lanza del Relámpago", "Lanza del Relámpago", "Effet de 14 s : lancer, colonne de foudre et déflagration, d’après un VFX de VoxyDev", "14-second effect: throw, lightning pillar and final blast, after a VFX by VoxyDev"],
   [1, "sillage-vortex", "Sillage", "Sillage", "Effet de 20 s : orbes, flash et vortex bleu", "20-second effect: orbs, flash and a blue vortex"],
   [1, "astra-divina", "Astra Divina", "Astra Divina", "Invocation divine, faite avec l’atelier", "Divine summon, built with the workshop"],
+  [2, "showcase/meteore-volcanique", "Météore volcanique", "Volcanic Meteor", "Une boule de magma s’écrase et explose, avec les surfaces animées", "A magma ball crashes and explodes, made with animated surfaces"],
   [2, "showcase/coup-de-marteau", "Coup de marteau", "Hammer Slam", "Un marteau géant casse le sol", "A giant hammer shatters the ground"],
   [2, "explosion-v2", "Explosion", "Explosion", "Style anime, faite entièrement dans l’atelier", "Anime style, built entirely in the workshop"],
   [2, "crimson-slam", "Slam cramoisi", "Crimson slam", "Impacts en chaîne, fissures et rayons", "Chained impacts, ground cracks and beams"],
