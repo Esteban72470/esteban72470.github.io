@@ -8,6 +8,7 @@ const STRIPE_JS = "https://js.stripe.com/endive/stripe.js"; /* même version que
 const SELLAUTH_JS = "https://static.sellauth.com/embed/v3.min.js";
 const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.1.0/DataKy-FX-Installer-Web.exe";
 const FORMULES = { plus: { prix: 990, requetes: 7500, effets: 250 }, pro: { prix: 1990 } }; /* sans « requetes » : illimité */
+const VENDUES = ["pro"]; /* Plus n’est plus vendu : sa fiche sert aux liens privés */
 const demandes = new URLSearchParams(location.search);
 const dit = (fr, en) => langue === "fr" ? fr : en;
 const nombre = n => n.toLocaleString(langue === "fr" ? "fr-FR" : "en-US");
@@ -24,7 +25,6 @@ let etat = "attente";      /* attente, pret, secours, ferme */
 let rapide = false;        /* bouton Google Pay ou Apple Pay affiché */
 let actions = null, total = "", tour = 0, occupe = false, erreur = null, bilan = null;
 
-if (FORMULES[demandes.get("plan")]) radios("plan").find(r => r.value === demandes.get("plan")).checked = true;
 
 function script(src) {
   return new Promise((oui, non) => { const s = document.createElement("script"); s.src = src; s.onload = oui; s.onerror = () => { s.remove(); non(Error("script")); }; document.head.append(s); });
@@ -211,8 +211,8 @@ async function demarrer() {
   try {
     const r = await fetch(API + "/shop/status", { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(90000) }), s = r.ok ? await r.json() : null;
     /* Les prix affichés doivent être ceux que le serveur vend. */
-    if (!s || s.currency !== "usd" || !s.plans || Object.keys(FORMULES).some(f => s.plans[f] !== FORMULES[f].prix)) throw 0;
-    const p = s.passes, valide = p && /^https:\/\/[a-z0-9-]+\.mysellauth\.com$/.test(p.url) && Object.keys(FORMULES).every(f => Array.isArray(p.variants?.[f]));
+    if (!s || s.currency !== "usd" || !s.plans || VENDUES.some(f => s.plans[f] !== FORMULES[f].prix)) throw 0;
+    const p = s.passes, valide = p && /^https:\/\/[a-z0-9-]+\.mysellauth\.com$/.test(p.url) && VENDUES.every(f => Array.isArray(p.variants?.[f]));
     boutique = { page: s.page === true, passes: valide ? p : null };
     $("moyens").hidden = !boutique.passes;
     if (boutique.passes && demandes.get("pay") === "pass") radios("moyen")[1].checked = true;
