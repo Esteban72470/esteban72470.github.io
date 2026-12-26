@@ -67,9 +67,10 @@ function textes() {
   $("rapide-zone").hidden = passe || etat !== "pret" || !rapide;
   $("rapide").inert = !$("accord").checked || occupe;
   $("passe-info").hidden = !passe && etat !== "secours";
+  const codePasse = passe && boutique?.passes?.promo ? dit(" Tu as un code promo ? Saisis-le dans cette fenêtre.", " Have a promo code? Enter it in that window.") : "";
   $("passe-info").textContent = passe
-    ? dit(`Tu choisis PayPal, Litecoin ou Bitcoin dans la fenêtre suivante. Ta clé s’affiche dès que le paiement est confirmé${f.unique ? ", et elle n’a pas de date de fin." : ` et marche ${jours} jours à partir de son activation.`}`,
-          `Pick PayPal, Litecoin or Bitcoin in the next window. Your key shows as soon as the payment is confirmed${f.unique ? ", and it has no end date." : ` and works for ${jours} days from its activation.`}`)
+    ? dit(`Tu choisis PayPal, Litecoin ou Bitcoin dans la fenêtre suivante. Ta clé s’affiche dès que le paiement est confirmé${f.unique ? ", et elle n’a pas de date de fin." : ` et marche ${jours} jours à partir de son activation.`}${codePasse}`,
+          `Pick PayPal, Litecoin or Bitcoin in the next window. Your key shows as soon as the payment is confirmed${f.unique ? ", and it has no end date." : ` and works for ${jours} days from its activation.`}${codePasse}`)
     : dit("Tu termines sur la page sécurisée de Stripe.", "You finish on Stripe’s secure page.");
   const cartePrete = !passe && !offre && etat === "pret";
   $("promo-zone").hidden = !cartePrete; $("promo-info").hidden = !cartePrete || !promo && !promoDit;
