@@ -81,10 +81,10 @@ $("onde").innerHTML = Array.from({ length: 34 }, (_, i) => { const h = Math.abs(
 
 /* ---------- Boutique : abonnements, ticket ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  const API = "https://dataky-fx-commercial.onrender.com", FORMULES = { pro: 1990 };
+  const API = "https://dataky-fx-commercial.onrender.com", FORMULES = { pro: 1990, lifetime: 5990 };
   const M = {
-    fr: { wait: "Connexion à la boutique…", local: "Le paiement s’active quand la page est en ligne.", ready: "Paiement sécurisé par carte.", passes: "Carte chaque mois, ou PayPal et crypto pour 30 jours.", cancelled: "Paiement annulé. Tu peux reprendre quand tu veux.", pending: "Merci. Ta clé sera envoyée par e-⁠mail dès confirmation du paiement.", unavailable: "Le paiement est temporairement indisponible. Réessaie dans quelques minutes.", sandbox: "Paiement de test. Aucune somme réelle ne sera débitée." },
-    en: { wait: "Connecting to the store…", local: "Checkout turns on once the page is online.", ready: "Secure card payment.", passes: "Card every month, or PayPal and crypto for 30 days.", cancelled: "Checkout cancelled. You can try again at any time.", pending: "Thanks. We will email your key when the payment is confirmed.", unavailable: "Checkout is temporarily unavailable. Try again in a few minutes.", sandbox: "Test checkout. No real money will be charged." }
+    fr: { wait: "Connexion à la boutique…", local: "Le paiement s’active quand la page est en ligne.", ready: "Paiement sécurisé par carte.", passes: "Par carte. Pro existe aussi avec PayPal ou crypto, pour 30 jours.", cancelled: "Paiement annulé. Tu peux reprendre quand tu veux.", pending: "Merci. Ta clé sera envoyée par e-⁠mail dès confirmation du paiement.", unavailable: "Le paiement est temporairement indisponible. Réessaie dans quelques minutes.", sandbox: "Paiement de test. Aucune somme réelle ne sera débitée." },
+    en: { wait: "Connecting to the store…", local: "Checkout turns on once the page is online.", ready: "Secure card payment.", passes: "By card. Pro is also available with PayPal or crypto, for 30 days.", cancelled: "Checkout cancelled. You can try again at any time.", pending: "Thanks. We will email your key when the payment is confirmed.", unavailable: "Checkout is temporarily unavailable. Try again in a few minutes.", sandbox: "Test checkout. No real money will be charged." }
   };
   const resultat = new URLSearchParams(location.search).get("checkout"), formulaires = document.querySelectorAll(".souscrire");
   let mode = "", boutique = "wait";

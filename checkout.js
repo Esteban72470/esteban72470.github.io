@@ -7,8 +7,8 @@ const API = "https://dataky-fx-commercial.onrender.com";
 const STRIPE_JS = "https://js.stripe.com/endive/stripe.js"; /* même version que billing.PAGE_VERSION */
 const SELLAUTH_JS = "https://static.sellauth.com/embed/v3.min.js";
 const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.1.0/DataKy-FX-Installer-Web.exe";
-const FORMULES = { plus: { prix: 990, requetes: 7500, effets: 250 }, pro: { prix: 1990 } }; /* sans « requetes » : illimité */
-const VENDUES = ["pro"]; /* Plus n’est plus vendu : sa fiche sert aux liens privés */
+const FORMULES = { plus: { prix: 990, requetes: 7500, effets: 250 }, pro: { prix: 1990 }, lifetime: { prix: 5990, unique: true } }; /* sans « requetes » : illimité */
+const VENDUES = ["pro", "lifetime"]; /* Plus n’est plus vendu : sa fiche sert aux liens privés */
 const demandes = new URLSearchParams(location.search);
 const dit = (fr, en) => langue === "fr" ? fr : en;
 const nombre = n => n.toLocaleString(langue === "fr" ? "fr-FR" : "en-US");
@@ -25,6 +25,8 @@ let etat = "attente";      /* attente, pret, secours, ferme */
 let rapide = false;        /* bouton Google Pay ou Apple Pay affiché */
 let actions = null, total = "", tour = 0, occupe = false, erreur = null, bilan = null;
 
+
+if (VENDUES.includes(demandes.get("plan"))) radios("plan").find(r => r.value === demandes.get("plan")).checked = true;
 
 function script(src) {
   return new Promise((oui, non) => { const s = document.createElement("script"); s.src = src; s.onload = oui; s.onerror = () => { s.remove(); non(Error("script")); }; document.head.append(s); });
@@ -43,15 +45,18 @@ function textesOffre() {
   $("recap-fin").textContent = jours ? dit(`${jours} jour${jours > 1 ? "s" : ""} dès l’activation, sans renouvellement`, `${jours} day${jours > 1 ? "s" : ""} from activation, no renewal`) : dit("À vie, sans abonnement", "Lifetime, no subscription");
 }
 function textes() {
+  /* À vie se paie par carte : SellAuth ne vend que des passes de 30 jours. */
+  const parPasse = !!boutique?.passes?.variants[choix("plan")];
+  $("moyens").hidden = !parPasse; if (boutique && !parPasse) radios("moyen")[0].checked = true;
   const plan = choix("plan"), f = offre?.amount ? { ...FORMULES.plus, prix: offre.amount } : FORMULES[plan], passe = choix("moyen") === "passe", jours = boutique?.passes?.days || 30;
   document.title = dit("Paiement", "Checkout") + " | DustFX";
   $("courriel").placeholder = dit("toi@exemple.com", "you@example.com");
-  $("recap-nom").textContent = "DustFX " + (plan === "pro" ? "Pro" : "Plus");
+  $("recap-nom").textContent = "DustFX " + (f.unique ? dit("Pro à vie", "Pro lifetime") : "Pro");
   $("recap-prix").textContent = argent(f.prix);
-  $("recap-periode").textContent = passe ? dit(`USD pour ${jours} jours`, `USD for ${jours} days`) : dit("USD par mois", "USD per month");
+  $("recap-periode").textContent = passe ? dit(`USD pour ${jours} jours`, `USD for ${jours} days`) : f.unique ? dit("USD, une seule fois", "USD, one time") : dit("USD par mois", "USD per month");
   $("recap-quota").textContent = quota(f);
   $("recap-effets").textContent = detail(f);
-  $("recap-fin").textContent = passe ? dit("Aucun renouvellement automatique", "No automatic renewal") : dit("Renouvelé chaque mois, résiliable quand tu veux", "Renews every month, cancel anytime");
+  $("recap-fin").textContent = passe ? dit("Aucun renouvellement automatique", "No automatic renewal") : f.unique ? dit("Sans date de fin et sans abonnement", "No end date, no subscription") : dit("Renouvelé chaque mois, résiliable quand tu veux", "Renews every month, cancel anytime");
   if (offre?.amount) textesOffre();
   $("carte-zone").hidden = passe || etat === "secours" || etat === "ferme";
   $("rapide-zone").hidden = passe || etat !== "pret" || !rapide;
@@ -63,7 +68,7 @@ function textes() {
     : dit("Tu termines sur la page sécurisée de Stripe.", "You finish on Stripe’s secure page.");
   const montant = passe ? argent(f.prix) : (total && langue === "en" ? total : argent(f.prix));
   $("valider").textContent = occupe ? dit("Un instant…", "One moment…") : etat === "attente" && !passe ? dit("Connexion à la boutique…", "Connecting to the store…")
-    : passe || etat === "secours" ? dit(`Continuer · ${montant}`, `Continue · ${montant}`) : offre ? dit(`Payer ${montant}`, `Pay ${montant}`) : dit(`Payer ${montant} par mois`, `Pay ${montant} per month`);
+    : passe || etat === "secours" ? dit(`Continuer · ${montant}`, `Continue · ${montant}`) : offre || f.unique ? dit(`Payer ${montant}`, `Pay ${montant}`) : dit(`Payer ${montant} par mois`, `Pay ${montant} per month`);
   $("valider").disabled = occupe || etat === "ferme" || etat === "attente" && !passe;
   $("securite").textContent = passe ? dit("Paiement géré par SellAuth.", "Payment handled by SellAuth.") : dit("Paiement sécurisé par Stripe. Nous ne voyons jamais ta carte.", "Secure payment by Stripe. We never see your card.");
   $("erreur").hidden = !erreur; $("erreur").textContent = erreur ? dit(...erreur) : "";
@@ -212,10 +217,9 @@ async function demarrer() {
     const r = await fetch(API + "/shop/status", { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(90000) }), s = r.ok ? await r.json() : null;
     /* Les prix affichés doivent être ceux que le serveur vend. */
     if (!s || s.currency !== "usd" || !s.plans || VENDUES.some(f => s.plans[f] !== FORMULES[f].prix)) throw 0;
-    const p = s.passes, valide = p && /^https:\/\/[a-z0-9-]+\.mysellauth\.com$/.test(p.url) && VENDUES.every(f => Array.isArray(p.variants?.[f]));
+    const p = s.passes, valide = p && /^https:\/\/[a-z0-9-]+\.mysellauth\.com$/.test(p.url) && Array.isArray(p.variants?.pro);
     boutique = { page: s.page === true, passes: valide ? p : null };
-    $("moyens").hidden = !boutique.passes;
-    if (boutique.passes && demandes.get("pay") === "pass") radios("moyen")[1].checked = true;
+    if (boutique.passes?.variants[choix("plan")] && demandes.get("pay") === "pass") radios("moyen")[1].checked = true;
     await formulaireCarte();
   } catch { etat = "ferme"; dire("La boutique ne répond pas. Réessaie dans une minute.", "The store is not answering. Try again in a minute."); }
 }
