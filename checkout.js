@@ -45,7 +45,7 @@ function textesOffre() {
   $("recap-fin").textContent = jours ? dit(`${jours} jour${jours > 1 ? "s" : ""} dès l’activation, sans renouvellement`, `${jours} day${jours > 1 ? "s" : ""} from activation, no renewal`) : dit("À vie, sans abonnement", "Lifetime, no subscription");
 }
 function textes() {
-  /* À vie se paie par carte : SellAuth ne vend que des passes de 30 jours. */
+  /* PayPal et crypto seulement pour les formules qui ont leur produit SellAuth. */
   const parPasse = !!boutique?.passes?.variants[choix("plan")];
   $("moyens").hidden = !parPasse; if (boutique && !parPasse) radios("moyen")[0].checked = true;
   const plan = choix("plan"), f = offre?.amount ? { ...FORMULES.plus, prix: offre.amount } : FORMULES[plan], passe = choix("moyen") === "passe", jours = boutique?.passes?.days || 30;
@@ -53,18 +53,20 @@ function textes() {
   $("courriel").placeholder = dit("toi@exemple.com", "you@example.com");
   $("recap-nom").textContent = "DustFX " + (f.unique ? dit("Pro à vie", "Pro lifetime") : "Pro");
   $("recap-prix").textContent = argent(f.prix);
-  $("recap-periode").textContent = passe ? dit(`USD pour ${jours} jours`, `USD for ${jours} days`) : f.unique ? dit("USD, une seule fois", "USD, one time") : dit("USD par mois", "USD per month");
+  $("recap-periode").textContent = f.unique ? dit("USD, une seule fois", "USD, one time") : passe ? dit(`USD pour ${jours} jours`, `USD for ${jours} days`) : dit("USD par mois", "USD per month");
   $("recap-quota").textContent = quota(f);
   $("recap-effets").textContent = detail(f);
-  $("recap-fin").textContent = passe ? dit("Aucun renouvellement automatique", "No automatic renewal") : f.unique ? dit("Sans date de fin et sans abonnement", "No end date, no subscription") : dit("Renouvelé chaque mois, résiliable quand tu veux", "Renews every month, cancel anytime");
+  $("recap-fin").textContent = f.unique ? dit("Sans date de fin et sans abonnement", "No end date, no subscription") : passe ? dit("Aucun renouvellement automatique", "No automatic renewal") : dit("Renouvelé chaque mois, résiliable quand tu veux", "Renews every month, cancel anytime");
   if (offre?.amount) textesOffre();
+  $("moyen-carte").textContent = f.unique ? dit("Une seule fois", "One time") : dit("Chaque mois", "Every month");
+  $("moyen-passe").textContent = f.unique ? dit("Une seule fois", "One time") : dit(`${jours} jours, une seule fois`, `${jours} days, one time`);
   $("carte-zone").hidden = passe || etat === "secours" || etat === "ferme";
   $("rapide-zone").hidden = passe || etat !== "pret" || !rapide;
   $("rapide").inert = !$("accord").checked || occupe;
   $("passe-info").hidden = !passe && etat !== "secours";
   $("passe-info").textContent = passe
-    ? dit(`Tu choisis PayPal, Litecoin ou Bitcoin dans la fenêtre suivante. Ta clé s’affiche dès que le paiement est confirmé et marche ${jours} jours à partir de son activation.`,
-          `Pick PayPal, Litecoin or Bitcoin in the next window. Your key shows as soon as the payment is confirmed and works for ${jours} days from its activation.`)
+    ? dit(`Tu choisis PayPal, Litecoin ou Bitcoin dans la fenêtre suivante. Ta clé s’affiche dès que le paiement est confirmé${f.unique ? ", et elle n’a pas de date de fin." : ` et marche ${jours} jours à partir de son activation.`}`,
+          `Pick PayPal, Litecoin or Bitcoin in the next window. Your key shows as soon as the payment is confirmed${f.unique ? ", and it has no end date." : ` and works for ${jours} days from its activation.`}`)
     : dit("Tu termines sur la page sécurisée de Stripe.", "You finish on Stripe’s secure page.");
   const montant = passe ? argent(f.prix) : (total && langue === "en" ? total : argent(f.prix));
   $("valider").textContent = occupe ? dit("Un instant…", "One moment…") : etat === "attente" && !passe ? dit("Connexion à la boutique…", "Connecting to the store…")
