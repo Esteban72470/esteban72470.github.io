@@ -226,6 +226,7 @@ h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
 .moyens{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;border:0}.moyens legend{margin-bottom:8px;padding:0;font-weight:600}
 .moyens label{cursor:pointer}.moyens span{display:flex;flex-direction:column;gap:2px;height:100%;padding:14px 16px;border-radius:14px;background:#26262B}
 .moyens label:hover span{background:#303036}.moyens input:checked+span{box-shadow:0 0 0 2px var(--clair)}.moyens small{color:var(--gris);font-size:14px}
+.passe-code{margin:0;padding:14px 16px;border-radius:14px;background:#26262B;font-size:15px}
 .promo{display:flex;gap:8px}.promo input{flex:1;min-width:0;text-transform:uppercase}.promo .bouton{flex:none;min-height:52px}.aide-champ.bon{color:#A8F0C0}
 .aide-champ{margin-top:-12px;color:#FFB4A8;font-size:15px}.payer .champ input[aria-invalid=true]{outline-color:#FFB4A8}
 #carte{min-height:210px}.attente{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:28px}.attente i{height:52px;border-radius:14px;background:#26262B;animation:attente 1.4s ease-in-out infinite alternate}.attente i:first-child{grid-column:1/-1}
