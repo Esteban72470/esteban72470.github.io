@@ -3,7 +3,7 @@
    Chaque fiche : m = débuts de mots (« mot:poids », 2 par défaut ; « a+b » exige les deux), q et r = [français, anglais], l = lien.
    Les prix, les requêtes et la FAQ restent lus dans la page (attributs data-mots). N'écrire ici que des faits vérifiés. */
 const Reponses = (() => {
-  const INSTALLEUR = "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.1.0/DataKy-FX-Installer-Web.exe";
+  const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.1.0/DataKy-FX-Installer-Web.exe";
   const FICHES = [
     { id: "quoi", m: "app:1 ap:1 ser:1 appli:1 application:1 logiciel:1 software:1 program:1 tool:1 outil:1 dustfx:1 dust:1 dustx:1 dusfx:1 site:.8 website:.8 atelier:.8 workshop:.8 sert:1.6 servir:1.6 quoi:.7 koi:.7 what:.6 cest:.3 purpose:2 defini:2 expliqu:1.2 explain:1.2 presente:1.6 describe:1.2 about:.6",
       q: ["C’est quoi DustFX ?", "What is DustFX?"], l: "#fonctions",
@@ -126,6 +126,7 @@ const Reponses = (() => {
     { id: "robot", m: "robot:2 bot:2 humain:2.4 human:2.4 toi:.8 appelles:2 your+name:2.4 who+you:2 qui+tu:2 es+tu:1.2 mascotte:2.4 mascot:2.4 ton+nom:2.4", h: 2,
       r: ["Je suis l’assistant automatique de DustFX, avec la tête de la mascotte. Pour parler à une vraie personne, ouvre un ticket sur Discord ou écris à l’équipe.", "I am DustFX’s automatic assistant, wearing the mascot’s face. To talk to a real person, open a Discord ticket or write to the team."], a: 1 }
   ];
+  window.DUSTFX_MAC?.fiches(FICHES);
 
   const plat = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/[’'`´-]/g, " ");
   /* Mots trop courants pour être pris pour une faute de frappe d'un mot-clé. */

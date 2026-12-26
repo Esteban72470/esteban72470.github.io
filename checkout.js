@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const API = "https://dataky-fx-commercial.onrender.com";
 const STRIPE_JS = "https://js.stripe.com/endive/stripe.js"; /* même version que billing.PAGE_VERSION */
 const SELLAUTH_JS = "https://static.sellauth.com/embed/v3.min.js";
-const INSTALLEUR = "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.1.0/DataKy-FX-Installer-Web.exe";
+const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.1.0/DataKy-FX-Installer-Web.exe";
 const FORMULES = { plus: { prix: 990, requetes: 7500, effets: 250 }, pro: { prix: 1990 } }; /* sans « requetes » : illimité */
 const demandes = new URLSearchParams(location.search);
 const dit = (fr, en) => langue === "fr" ? fr : en;
@@ -182,7 +182,7 @@ function montrer() {
   $("resultat-titre").textContent = dit(T[0], T[1]); $("resultat-texte").textContent = dit(T[2], T[3]);
   b.hidden = bilan === "annule";
   b.href = bilan === "rate" ? `checkout.html?${LIEN ? new URLSearchParams({ offer: LIEN }) : "plan=" + choix("plan")}&lang=${langue}${SUITE}` : INSTALLEUR;
-  b.textContent = bilan === "rate" ? dit("Réessayer", "Try again") : dit("Télécharger pour Windows", "Download for Windows");
+  b.textContent = bilan === "rate" ? dit("Réessayer", "Try again") : window.DUSTFX_MAC ? dit("Télécharger pour Mac (puce M)", "Download for Mac (M chip)") : dit("Télécharger pour Windows", "Download for Windows");
 }
 function conclure(r) { bilan = r; $("caisse").hidden = $("titre-caisse").hidden = true; $("resultat").hidden = false; montrer(); $("resultat-titre").focus({ preventScroll: true }); }
 
