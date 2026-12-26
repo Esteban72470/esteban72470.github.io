@@ -1,11 +1,24 @@
 "use strict";
-/* Visiteur sur Mac : mêmes pages, avec les textes et les fichiers du Mac. Ailleurs, ce fichier ne touche à rien.
-   ?mac=1 montre la version Mac depuis un autre ordinateur, ?mac=0 l'enlève. */
+/* Visiteur sur Mac : mêmes pages, avec les textes et les fichiers du Mac. Le Mac est reconnu tout seul ;
+   le choix Windows ou Mac de la formule gratuite permet de changer (?mac=1 ou ?mac=0, gardé d'une page à l'autre). */
 window.DUSTFX_MAC = (() => {
   const force = new URLSearchParams(location.search).get("mac");
   /* Un iPad se présente comme un Mac, mais il a un écran tactile. */
   const surMac = /^Mac/.test(navigator.platform || "") && !(navigator.maxTouchPoints > 1);
-  if (force === "0" || !(surMac || force === "1")) return null;
+  const choisi = force === "1" || force === "0" ? force : "", mac = choisi ? choisi === "1" : surMac;
+  window.DUSTFX_CHOIX = choisi && "&mac=" + choisi;
+  if (choisi) document.querySelectorAll("form.souscrire").forEach(f => { const c = document.createElement("input"); c.type = "hidden"; c.name = "mac"; c.value = choisi; f.append(c); });
+  const bas = document.querySelector("#essai .bas");
+  if (bas) {
+    const choix = document.createElement("div"); choix.className = "systeme"; choix.setAttribute("role", "group"); choix.dataset.ariaFr = "Ton ordinateur"; choix.dataset.ariaEn = "Your computer";
+    [["Windows", "0", !mac], ["Mac", "1", mac]].forEach(([nom, valeur, actif]) => {
+      const a = document.createElement("a"); a.textContent = nom; a.href = "?mac=" + valeur + "#essai"; if (actif) a.setAttribute("aria-current", "true");
+      a.addEventListener("click", e => { e.preventDefault(); if (actif) return; const u = new URL(location.href); u.searchParams.set("mac", valeur); u.hash = "essai"; location.href = u; });
+      choix.append(a);
+    });
+    bas.prepend(choix);
+  }
+  if (!mac) return null;
   const VERSION = "2.1.0", BASE = `https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v${VERSION}/DustFX-Mac-`;
   const PUCE = `${BASE}Apple-Silicon-${VERSION}.dmg`, INTEL = `${BASE}Intel-${VERSION}.dmg`;
   const BESOIN = ["Un Mac avec macOS 14 ou plus récent, une connexion Internet pendant l’utilisation de l’atelier et Roblox Studio pour intégrer tes effets.", "A Mac with macOS 14 or later, an internet connection while using the app and Roblox Studio to integrate your effects."];

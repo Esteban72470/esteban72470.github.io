@@ -3,7 +3,7 @@ const demande = new URLSearchParams(location.search).get("lang");
 let langue = demande === "fr" ? "fr" : "en";
 /* Lien partagé (?ref=…) : il suit la visite dans l'adresse, jusqu'au paiement. */
 const REF = (r => /^[a-z0-9][a-z0-9-]{1,29}$/.test(r) ? r : "")((new URLSearchParams(location.search).get("ref") || "").toLowerCase());
-const SUITE = REF ? "&ref=" + REF : "";
+const SUITE = (REF ? "&ref=" + REF : "") + (window.DUSTFX_CHOIX || "");
 const ACCUEIL = location.protocol === "file:" ? "index.html" : "./";
 const boutonLangue = document.getElementById("locale");
 const apresTraduction = [];

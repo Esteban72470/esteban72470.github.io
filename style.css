@@ -252,3 +252,4 @@ h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
 @keyframes logo-corps{from{opacity:0;transform:scale(.8)}}
 @keyframes logo-assemble{from{opacity:0;transform:translate(calc(var(--x)*3),calc(var(--y)*2.4)) rotate(calc(var(--r)*3)) scale(.2)}}
 @keyframes logo-flotte{0%,45%,100%{transform:none}72%{transform:translate(calc(var(--x)*.38),calc(var(--y)*.38)) rotate(calc(var(--r)*.4))}}
+.systeme{display:flex;width:100%;gap:4px;padding:4px;border-radius:14px;background:#26262b}.systeme a{flex:1;padding:9px 0;border-radius:10px;color:var(--gris);font-weight:600;text-decoration:none;text-align:center}.systeme a:hover{color:#fff}.systeme a[aria-current]{background:#3a3a41;color:#fff}
