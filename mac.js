@@ -19,7 +19,7 @@ window.DUSTFX_MAC = (() => {
     bas.prepend(choix);
   }
   if (!mac) return null;
-  const VERSION = "2.2.0", BASE = `https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v${VERSION}/DustFX-Mac-`;
+  const VERSION = "2.2.1", BASE = `https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v${VERSION}/DustFX-Mac-`;
   const PUCE = `${BASE}Apple-Silicon-${VERSION}.dmg`, INTEL = `${BASE}Intel-${VERSION}.dmg`;
   const BESOIN = ["Un Mac avec macOS 14 ou plus récent, une connexion Internet pendant l’utilisation de l’atelier et Roblox Studio pour intégrer tes effets.", "A Mac with macOS 14 or later, an internet connection while using the app and Roblox Studio to integrate your effects."];
   const OUVRIR = ["Glisse DustFX dans Applications et ouvre-le. macOS affiche une alerte : ferme-la, va dans Réglages Système, Confidentialité et sécurité, descends, puis clique sur « Ouvrir quand même ». C’est à faire une seule fois.", "Drag DustFX into Applications and open it. macOS shows a warning: close it, go to System Settings, Privacy & Security, scroll down, then click “Open Anyway”. You only do this once."];
