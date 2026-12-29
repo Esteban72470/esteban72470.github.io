@@ -28,12 +28,15 @@ window.DUSTFX_MAC = (() => {
     [/Un PC Windows avec TPM, une connexion Internet pendant.*effets\./, BESOIN[0]], [/A Windows PC with TPM, an internet connection while.*effects\./, BESOIN[1]],
     [/L’activation nécessite une connexion Internet et un PC avec TPM/, "L’activation nécessite une connexion Internet"], [/Activation requires an internet connection and a PC with TPM/, "Activation requires an internet connection"],
     [/Il faut une connexion Internet et un PC avec TPM/, "Il faut une connexion Internet"], [/You need an internet connection and a PC with TPM/, "You need an internet connection"],
-    [/Pour Windows\./, "Pour Mac."], [/For Windows\./, "For Mac."], [/s’installe sur Windows/, "s’installe sur Mac"], [/installs on Windows/, "installs on Mac"], [/Télécharger pour Windows/, "Télécharger pour Mac (puce M)"], [/Download for Windows/, "Download for Mac (M chip)"], [/Télécharger la 2\.1\.0/, "Télécharger pour Mac (puce M)"], [/^Download 2\.1\.0/, "Download for Mac (M chip)"],
+    [/Pour Windows\./, "Pour Mac."], [/For Windows\./, "For Mac."], [/s’installe sur Windows/, "s’installe sur Mac"], [/installs on Windows/, "installs on Mac"], [/Télécharger pour Windows/, "Télécharger pour Mac (puce M)"], [/Download for Windows/, "Download for Mac (M chip)"], [/Télécharger la 2\.\d+\.\d+/, "Télécharger pour Mac (puce M)"], [/^Download 2\.\d+\.\d+/, "Download for Mac (M chip)"],
     [/application Windows/, "application Mac"], [/a Windows app/, "a Mac app"], [/Installateur complet .*Mo\)/, "Mac avec processeur Intel"], [/Full installer .*MB\)/, "Mac with an Intel processor"],
     [/Depuis la 1\.7\.1\s?[:,] ferme.*dossier\./, "Télécharge la dernière version et remplace DustFX dans Applications. Tes projets restent."], [/From 1\.7\.1[:,] close.*folder\./, "Download the latest version and replace DustFX in Applications. Your projects stay."],
     [/Si Windows ou ton antivirus affiche une alerte, montre-la/, "Au premier lancement, macOS affiche une alerte : c’est normal, l’app n’est pas passée par Apple. Pour toute autre alerte, montre-la"], [/If Windows or your antivirus shows (a warning|an alert), show it/, "On first launch macOS shows a warning: that is expected, the app did not go through Apple. For any other warning, show it"],
     [/PC Windows/g, "Mac"], [/Windows PC/g, "Mac"], [/\bPC\b/g, "Mac"]
   ];
+  /* Tant que le Mac attend sa version, la page dit laquelle on télécharge. */
+  const affiche = document.querySelector("#nouveautes .version"), actuelle = affiche?.textContent.replace("Version ", "");
+  if (affiche && actuelle !== VERSION) Object.assign(affiche.dataset, { fr: `Version ${actuelle}, bientôt sur Mac (aujourd’hui : ${VERSION})`, en: `Version ${actuelle}, coming soon to Mac (today: ${VERSION})` });
   const dire = t => MOTS.reduce((s, [avant, apres]) => s.replace(avant, apres), t);
   document.documentElement.classList.add("mac");
   document.querySelectorAll("[data-fr][data-en]").forEach(n => { n.dataset.fr = dire(n.dataset.fr); n.dataset.en = dire(n.dataset.en); });
