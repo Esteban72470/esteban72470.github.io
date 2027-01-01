@@ -21,7 +21,7 @@
     const link = e.target.closest("a, button");
     if (!link) return;
     const href = link.getAttribute("href") || "";
-    if (href.includes("Installer-Web.exe") || href.includes("/releases/")) send("download");
+    if (href.includes("Studio-Setup") || href.includes("/releases/")) send("download");
     else if (href.includes("discord.gg")) send("discord");
     else if (link.id === "copy-code") send("trial_copy");
   }, {capture: true});

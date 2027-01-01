@@ -3,7 +3,7 @@
    Chaque fiche : m = débuts de mots (« mot:poids », 2 par défaut ; « a+b » exige les deux), q et r = [français, anglais], l = lien.
    Les prix, les requêtes et la FAQ restent lus dans la page (attributs data-mots). N'écrire ici que des faits vérifiés. */
 const Reponses = (() => {
-  const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.3.4/DataKy-FX-Installer-Web.exe";
+  const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.4.0/DataKy-FX-Studio-Setup-2.4.0.exe";
   const FICHES = [
     { id: "quoi", m: "app:1 ap:1 ser:1 appli:1 application:1 logiciel:1 software:1 program:1 tool:1 outil:1 dustfx:1 dust:1 dustx:1 dusfx:1 site:.8 website:.8 atelier:.8 workshop:.8 sert:1.6 servir:1.6 quoi:.7 koi:.7 what:.6 cest:.3 purpose:2 defini:2 expliqu:1.2 explain:1.2 presente:1.6 describe:1.2 about:.6",
       q: ["C’est quoi DustFX ?", "What is DustFX?"], l: "#fonctions",
@@ -34,7 +34,7 @@ const Reponses = (() => {
       r: ["Une licence active un seul PC Windows à la fois. Si tu changes de PC, utilise « Reset HWID » dans ton espace licence sur le Discord DustFX : il délie l’ancien PC et te donne une nouvelle clé. L’équipe peut aussi t’aider dans un ticket.", "One license activates one Windows PC at a time. If you change PC, use “Reset HWID” in your license space on the DustFX Discord: it unlinks the old PC and gives you a new key. The team can also help in a ticket."] },
     { id: "installer", m: "install telecharg download:2 dl:2 setup:2 exe:2 lien+telecharg:1 taille+install:1 size+install:1 comment+avoir:1.6 how+get:1.2 obtenir:1.8",
       q: ["Comment installer DustFX ?", "How do I install DustFX?"], l: INSTALLEUR, t: ["Télécharger pour Windows", "Download for Windows"],
-      r: ["Télécharge l’installateur, lance-le, puis ouvre DustFX : la formule gratuite ne demande ni carte ni clé. Un installateur complet (448 Mo) est aussi proposé sous la formule gratuite.", "Download the installer, run it, then open DustFX: the free plan needs no card and no key. A full installer (448 MB) is also available under the free plan."] },
+      r: ["Télécharge l’installateur, lance-le, puis ouvre DustFX : la formule gratuite ne demande ni carte ni clé. Il pèse 460 Mo.", "Download the installer, run it, then open DustFX: the free plan needs no card and no key. It is 460 MB."] },
     { id: "debuter", m: "commenc:1.8 debut:1.6 debuter:2 start:1.8 begin:1.6 tuto:2.4 tutoriel:2.4 tutorial:2.4 apprendre:2.2 learn:2.2 guide:2 utilis:1.2 use:1 comment:.5 how:.5 comment+marche:1 marche:.4 work:.6 fonctionne:1 difficile:2 facile:2 easy:2 hard:1.8 simple:1.4 complique:2",
       q: ["Comment débuter ?", "How do I get started?"], l: "atelier.html", t: ["Essayer l’aperçu", "Try the preview"],
       r: ["Installe la formule gratuite, pars d’une brique ou d’une recette toute prête, règle les couleurs, les tailles et les durées dans l’aperçu, puis exporte vers Roblox Studio. Tu peux déjà essayer un aperçu de l’atelier dans ton navigateur.", "Install the free plan, start from a block or a ready-made recipe, tune colors, sizes and durations in the preview, then export to Roblox Studio. You can already try a preview of the workshop in your browser."] },
@@ -94,7 +94,7 @@ const Reponses = (() => {
       r: ["Non, DustFX est un outil indépendant, ni affilié à Roblox Corporation ni approuvé par elle. Il exporte des instances Roblox standard que tu ajoutes toi-même dans Studio.", "No, DustFX is an independent tool, not affiliated with or endorsed by Roblox Corporation. It exports standard Roblox instances that you add in Studio yourself."] },
     { id: "maj", m: "mise+jour:2.6 mettre+jour:2.6 maj:2.6 update:2.4 updat:2.4 version:1.8 nouveaut:2 nouvelle:1 new:.8 whats+new:2.4 changelog:2.6 1:.2 ancienne+fenetre:2",
       q: ["Comment mettre à jour DustFX ?", "How do I update DustFX?"], l: "#nouveautes",
-      r: ["Les mises à jour de la version actuelle sont comprises. Depuis la 1.7.1, ferme DustFX, rouvre-le et choisis Mettre à jour. Avant la 1.7.1, lance l’installateur 2.3.4 dans le même dossier.", "Updates for the current version are included. From 1.7.1, close DustFX, open it again and choose Update. Before 1.7.1, run the 2.3.4 installer in the same folder."] },
+      r: ["Les mises à jour de la version actuelle sont comprises. Depuis la 1.7.1, ferme DustFX, rouvre-le et choisis Mettre à jour. Avant la 1.7.1, lance l’installateur 2.4.0 dans le même dossier.", "Updates for the current version are included. From 1.7.1, close DustFX, open it again and choose Update. Before 1.7.1, run the 2.4.0 installer in the same folder."] },
     { id: "report", m: "report:2 reporter:2.4 cumul:2.4 garder+requete:2.6 keep+request:2.6 carry:2.4 rollover:3 perdu:1.2 unused:2.4 inutilis:2.4",
       q: ["Les requêtes non utilisées sont gardées ?", "Do unused requests carry over?"], l: "#tarifs",
       r: ["Non, le compteur repart de zéro chaque lundi à 00 h UTC et les requêtes non utilisées ne sont pas reportées.", "No, the counter resets every Monday at 00:00 UTC and unused requests do not carry over."] },

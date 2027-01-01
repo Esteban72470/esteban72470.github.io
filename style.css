@@ -263,3 +263,4 @@ h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
 .partenaire .lien-a-copier{display:flex;gap:8px;max-width:640px;margin-top:28px}.lien-a-copier input{flex:1;min-width:0;padding:0 18px;border:1px solid #3A3A40;border-radius:16px;background:var(--pan);color:#fff;font:inherit}
 .chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:28px 0 0}.chiffres div{padding:22px 24px;border-radius:24px;background:var(--pan)}.chiffres dt{color:var(--gris);font-size:15px}.chiffres dd{margin:6px 0 0;font:650 32px/1.1 var(--titre);font-variant-numeric:tabular-nums}
 .defile{overflow-x:auto}.partenaire table{width:100%;min-width:520px;border-collapse:collapse;font-variant-numeric:tabular-nums}.partenaire th,.partenaire td{padding:14px 12px;border-bottom:1px solid #2A2A2F;text-align:left;font-weight:400}.partenaire thead th{color:var(--gris);font-size:15px}
+.panneau + .concept{margin-top:24px}
