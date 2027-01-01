@@ -40,7 +40,7 @@ window.DUSTFX_MAC = (() => {
   const dire = t => MOTS.reduce((s, [avant, apres]) => s.replace(avant, apres), t);
   document.documentElement.classList.add("mac");
   document.querySelectorAll("[data-fr][data-en]").forEach(n => { n.dataset.fr = dire(n.dataset.fr); n.dataset.en = dire(n.dataset.en); });
-  document.querySelectorAll('a[href*="/DataKy-FX-Studio-Setup"]').forEach(a => { a.href = PUCE; });
+  document.querySelectorAll('a[href*="/DustFX-Setup"]').forEach(a => { a.href = PUCE; });
   const poids = document.querySelector("#essai .poids");
   if (poids) { const a = document.createElement("a"); a.className = "lien"; a.href = INTEL; a.textContent = "Mac with an Intel processor"; Object.assign(a.dataset, { fr: "Mac avec processeur Intel", en: "Mac with an Intel processor" }); poids.replaceWith(a); }
   const faq = document.querySelector("#faq .faq");

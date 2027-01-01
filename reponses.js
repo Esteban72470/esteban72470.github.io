@@ -3,7 +3,7 @@
    Chaque fiche : m = débuts de mots (« mot:poids », 2 par défaut ; « a+b » exige les deux), q et r = [français, anglais], l = lien.
    Les prix, les requêtes et la FAQ restent lus dans la page (attributs data-mots). N'écrire ici que des faits vérifiés. */
 const Reponses = (() => {
-  const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.4.0/DataKy-FX-Studio-Setup-2.4.0.exe";
+  const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.4.0/DustFX-Setup-2.4.0.exe";
   const FICHES = [
     { id: "quoi", m: "app:1 ap:1 ser:1 appli:1 application:1 logiciel:1 software:1 program:1 tool:1 outil:1 dustfx:1 dust:1 dustx:1 dusfx:1 site:.8 website:.8 atelier:.8 workshop:.8 sert:1.6 servir:1.6 quoi:.7 koi:.7 what:.6 cest:.3 purpose:2 defini:2 expliqu:1.2 explain:1.2 presente:1.6 describe:1.2 about:.6",
       q: ["C’est quoi DustFX ?", "What is DustFX?"], l: "#fonctions",
