@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const API = "https://dataky-fx-commercial.onrender.com";
 const STRIPE_JS = "https://js.stripe.com/endive/stripe.js"; /* même version que billing.PAGE_VERSION */
 const SELLAUTH_JS = "https://static.sellauth.com/embed/v3.min.js";
-const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.4.0/DustFX-Setup-2.4.0.exe";
+const INSTALLEUR = window.DUSTFX_MAC?.PUCE || "https://github.com/Esteban72470/Dataky-FX-Downloads/releases/download/v2.5.0/DustFX-Setup-2.5.0.exe";
 const FORMULES = { plus: { prix: 990, requetes: 7500, effets: 250 }, pro: { prix: 1990 }, lifetime: { prix: 5990, unique: true } }; /* sans « requetes » : illimité */
 const VENDUES = ["pro", "lifetime"]; /* Plus n’est plus vendu : sa fiche sert aux liens privés */
 const demandes = new URLSearchParams(location.search);
