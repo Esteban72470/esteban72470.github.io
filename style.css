@@ -256,3 +256,10 @@ h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
 @keyframes logo-assemble{from{opacity:0;transform:translate(calc(var(--x)*3),calc(var(--y)*2.4)) rotate(calc(var(--r)*3)) scale(.2)}}
 @keyframes logo-flotte{0%,45%,100%{transform:none}72%{transform:translate(calc(var(--x)*.38),calc(var(--y)*.38)) rotate(calc(var(--r)*.4))}}
 .systeme{display:flex;width:100%;gap:4px;padding:4px;border-radius:14px;background:#26262b}.systeme a{flex:1;padding:9px 0;border-radius:10px;color:var(--gris);font-weight:600;text-decoration:none;text-align:center}.systeme a:hover{color:#fff}.systeme a[aria-current]{background:#3a3a41;color:#fff}
+/* Lien partagé : accord pour le retenir, puis page privée du partenaire */
+.memoire{position:fixed;left:16px;bottom:16px;z-index:60;width:min(400px,calc(100% - 32px));padding:20px;border-radius:22px;background:#222226;box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:15px}.memoire p{margin:0 0 14px}.memoire div{display:flex;flex-wrap:wrap;gap:8px}.memoire .bouton{flex:1 1 130px}
+.oubli{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.partenaire{padding-block:clamp(56px,7vw,96px) 96px}.partenaire>.chapo{margin:14px 0 0;max-width:640px}.partenaire h2{margin:56px 0 18px;font-size:26px}
+.partenaire .lien-a-copier{display:flex;gap:8px;max-width:640px;margin-top:28px}.lien-a-copier input{flex:1;min-width:0;padding:0 18px;border:1px solid #3A3A40;border-radius:16px;background:var(--pan);color:#fff;font:inherit}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:28px 0 0}.chiffres div{padding:22px 24px;border-radius:24px;background:var(--pan)}.chiffres dt{color:var(--gris);font-size:15px}.chiffres dd{margin:6px 0 0;font:650 32px/1.1 var(--titre);font-variant-numeric:tabular-nums}
+.defile{overflow-x:auto}.partenaire table{width:100%;min-width:520px;border-collapse:collapse;font-variant-numeric:tabular-nums}.partenaire th,.partenaire td{padding:14px 12px;border-bottom:1px solid #2A2A2F;text-align:left;font-weight:400}.partenaire thead th{color:var(--gris);font-size:15px}

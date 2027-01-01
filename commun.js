@@ -1,9 +1,20 @@
-"use strict";/* Langue : anglais par défaut, ?lang=fr ou le bouton FR pour le français. Rien n'est enregistré, comme promis dans les conditions. */
+"use strict";/* Langue : anglais par défaut, ?lang=fr ou le bouton FR pour le français. Rien n'est enregistré sans accord, comme promis dans les conditions. */
 const demande = new URLSearchParams(location.search).get("lang");
 let langue = demande === "fr" ? "fr" : "en";
-/* Lien partagé (?ref=…) : il suit la visite dans l'adresse, jusqu'au paiement. */
-const REF = (r => /^[a-z0-9][a-z0-9-]{1,29}$/.test(r) ? r : "")((new URLSearchParams(location.search).get("ref") || "").toLowerCase());
-const SUITE = (REF ? "&ref=" + REF : "") + (window.DUSTFX_CHOIX || "");
+/* Lien partagé (?ref=…) : il suit la visite dans l'adresse, jusqu'au paiement. Il n'est gardé 30 jours dans le navigateur
+   que si la personne dit oui : voir proposerMemoire plus bas et la partie Vie privée des conditions. */
+const MEMOIRE = "dustfx-lien", codeLien = r => /^[a-z0-9][a-z0-9-]{1,29}$/.test(r) ? r : "";
+const LIEN_ADRESSE = codeLien((new URLSearchParams(location.search).get("ref") || "").toLowerCase());
+const LIEN_GARDE = (() => {
+  try {
+    const m = JSON.parse(localStorage.getItem(MEMOIRE));
+    if (m && m.fin > Date.now() && m.fin < Date.now() + 31 * 864e5) return codeLien(String(m.code));
+    localStorage.removeItem(MEMOIRE);
+  } catch {}
+  return "";
+})();
+const REF = LIEN_ADRESSE || LIEN_GARDE;
+const SUITE = (LIEN_ADRESSE ? "&ref=" + LIEN_ADRESSE : "") + (window.DUSTFX_CHOIX || "");
 const ACCUEIL = location.protocol === "file:" ? "index.html" : "./";
 const boutonLangue = document.getElementById("locale");
 const apresTraduction = [];
@@ -26,6 +37,25 @@ boutonLangue.addEventListener("click", () => {
   try { const u = new URL(location.href); u.searchParams.set("lang", langue); history.replaceState(null, "", u); } catch {}
   traduire();
 });
+/* Demandé une fois, à l'arrivée sur le site par le lien : pas en passant d'une page à l'autre, ni si le navigateur refuse le suivi. */
+(function proposerMemoire() {
+  let interne = false;
+  try { interne = new URL(document.referrer).host === location.host; } catch {}
+  if (!LIEN_ADRESSE || LIEN_ADRESSE === LIEN_GARDE || interne || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+  const boite = document.createElement("section"), texte = document.createElement("p"), choix = document.createElement("div");
+  boite.className = "memoire"; boite.dataset.ariaFr = "Lien partagé"; boite.dataset.ariaEn = "Shared link";
+  texte.dataset.fr = "Tu viens d’un lien partagé. Le retenir 30 jours sur cet appareil, pour que la personne touche sa part si tu achètes plus tard ?";
+  texte.dataset.en = "You came through a shared link. Remember it for 30 days on this device, so the person gets their share if you buy later?";
+  [["Retenir le lien", "Remember it", true], ["Non merci", "No thanks", false]].forEach(([fr, en, oui]) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "bouton gris petit"; b.dataset.fr = fr; b.dataset.en = en;
+    b.addEventListener("click", () => {
+      if (oui) try { localStorage.setItem(MEMOIRE, JSON.stringify({ code: LIEN_ADRESSE, fin: Date.now() + 30 * 864e5 })); } catch {}
+      boite.remove();
+    });
+    choix.append(b);
+  });
+  boite.append(texte, choix); document.body.append(boite);
+})();
 const menu = document.querySelector(".menu");
 document.addEventListener("click", e => { if (menu.open && (!menu.contains(e.target) || e.target.closest(".menu nav a"))) menu.open = false; });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
