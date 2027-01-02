@@ -51,7 +51,7 @@
   const echanges = []; let ia = true, occupe = false;
 
   /* Seules les adresses connues deviennent des liens. */
-  const SUR = /(https:\/\/(?:dataky-fx\.onrender\.com|discord\.gg\/jjjh46dxhR|github\.com\/Esteban72470\/Dataky-FX-Downloads)[^\s)]*|datakyfx\.sales@gmail\.com)/;
+  const SUR = /(https:\/\/(?:dust-fx\.com|(?:dustfx|dataky-fx)\.onrender\.com|discord\.gg\/jjjh46dxhR|github\.com\/Esteban72470\/Dataky-FX-Downloads)(?![\w@-]|[.:][\w@])[^\s)]*|datakyfx\.sales@gmail\.com)/;
   function lien(adresse, libelle) {
     const a = document.createElement("a"); a.textContent = libelle; a.href = adresse.includes("@") ? "mailto:" + adresse : adresse;
     if (/^https:/.test(a.href) && a.origin !== location.origin) { a.target = "_blank"; a.rel = "noopener"; } return a;
